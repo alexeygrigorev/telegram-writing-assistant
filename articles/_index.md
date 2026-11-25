@@ -118,6 +118,7 @@ Recorded content, project, and workflow ideas for later development.
 
 | Title | Status | Last Updated | Description |
 |-------|--------|--------------|-------------|
+| [Product Shipping Course (January 2027)](ideas/content/product-shipping-course.md) | draft | 2026-11-25 | Idea collection page for a course on shipping products, focused on the operational side: promotion, niche selection, Reddit analysis, content plans. |
 | [Million Dollar Weekend - Book Notes](ideas/million-dollar-weekend-book-notes.md) | draft | 2026-10-01 | Notes on committing to 100 repetitions, making repetition easy, and choosing a marketing goal. |
 | [ChatGPT for Kleinanzeigen Listings](ideas/content/chatgpt-kleinanzeigen-listings.md) | draft | 2026-10-01 | A friend asks ChatGPT to create second-hand listings from photos and choose prices. |
 | [Personal Scheduler Deployment](ideas/projects/personal-scheduler-deployment.md) | draft | 2026-10-01 | Agent deployment report covering shared authentication and TLS certificate fixes. |
