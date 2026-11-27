@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="600" viewBox="0 0 1180 600" role="img" aria-labelledby="title desc">
   <title id="title">Before and after the move</title>
-  <desc id="desc">On AWS, every app had its own load balancer and managed database. On Contabo, one Traefik proxy routes to all four apps, and each app&#x27;s Postgres runs as a container on the same servers.</desc>
+  <desc id="desc">On AWS, every app had its own load balancer and managed database. On Contabo, Traefik, app containers and Postgres containers replace all of that on two servers for one fixed price.</desc>
   <defs>
     <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
       <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08"/>
@@ -66,7 +66,7 @@
   </g>
   <g class="node-boundary node-blue" transform="translate(280 360)">
     <rect width="880" height="186" rx="22" fill="none" stroke="#2563eb"/>
-    <text class="boundary-title" x="20" y="31">Two Contabo servers · Coolify · €70/month</text>
+    <text class="boundary-title" x="20" y="31">Two Contabo servers · Coolify · €70/month for everything</text>
   </g>
   <line class="divider" x1="20" y1="298" x2="1180" y2="298"/>
 
@@ -107,18 +107,18 @@
     <rect width="240" height="96" rx="18" fill="#f5f3ff" stroke="#7c3aed"/>
     <use href="#icon-api" x="16" y="18" width="34" height="34" color="#7c3aed"/>
     <text class="node-title icon-copy" x="62" y="41.84" font-size="19">Traefik</text>
-    <text class="node-subtitle" x="120" y="73" font-size="16">One proxy for all apps</text>
+    <text class="node-subtitle" x="120" y="73" font-size="16">Replaces load balancers</text>
   </g>
   <g class="node node-amber" transform="translate(600 420)" filter="url(#shadow)">
     <rect width="240" height="96" rx="18" fill="#fff7ed" stroke="#c2410c"/>
     <use href="#icon-container" x="16" y="18" width="34" height="34" color="#c2410c"/>
     <text class="node-title icon-copy" x="62" y="41.84" font-size="19">App containers</text>
-    <text class="node-subtitle" x="120" y="73" font-size="16">All four apps</text>
+    <text class="node-subtitle" x="120" y="73" font-size="16">Replace ECS</text>
   </g>
   <g class="node node-green" transform="translate(900 420)" filter="url(#shadow)">
     <rect width="240" height="96" rx="18" fill="#ecfdf5" stroke="#15803d"/>
     <use href="#icon-database" x="16" y="18" width="34" height="34" color="#15803d"/>
     <text class="node-title icon-copy" x="62" y="41.84" font-size="19">Postgres</text>
-    <text class="node-subtitle" x="120" y="73" font-size="16">A container per app</text>
+    <text class="node-subtitle" x="120" y="73" font-size="16">Replaces RDS</text>
   </g>
 </svg>

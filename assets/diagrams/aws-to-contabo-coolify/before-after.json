@@ -1,6 +1,6 @@
 {
   "title": "Before and after the move",
-  "description": "On AWS, every app had its own load balancer and managed database. On Contabo, one Traefik proxy routes to all four apps, and each app's Postgres runs as a container on the same servers.",
+  "description": "On AWS, every app had its own load balancer and managed database. On Contabo, Traefik, app containers and Postgres containers replace all of that on two servers for one fixed price.",
   "canvas": {"width": 1180, "height": 600},
   "layout": {"type": "manual", "card_width": 240, "card_height": 96},
   "nodes": [
@@ -10,10 +10,10 @@
     {"id": "ecs", "title": "ECS service", "subtitle": "About $15/month each", "icon": "container", "color": "amber", "x": 600, "y": 140},
     {"id": "rds", "title": "RDS database", "subtitle": "About $57/month each", "icon": "database", "color": "green", "x": 900, "y": 140},
     {"id": "after_label", "variant": "plain", "title": "After", "subtitle": "Contabo", "icon": "environment", "x": 40, "y": 420, "width": 200},
-    {"id": "contabo_box", "variant": "boundary", "title": "Two Contabo servers · Coolify · €70/month", "contains": ["traefik", "apps", "pg"]},
-    {"id": "traefik", "title": "Traefik", "subtitle": "One proxy for all apps", "icon": "api", "color": "purple", "x": 300, "y": 420},
-    {"id": "apps", "title": "App containers", "subtitle": "All four apps", "icon": "container", "color": "amber", "x": 600, "y": 420},
-    {"id": "pg", "title": "Postgres", "subtitle": "A container per app", "icon": "database", "color": "green", "x": 900, "y": 420}
+    {"id": "contabo_box", "variant": "boundary", "title": "Two Contabo servers · Coolify · €70/month for everything", "contains": ["traefik", "apps", "pg"]},
+    {"id": "traefik", "title": "Traefik", "subtitle": "Replaces load balancers", "icon": "api", "color": "purple", "x": 300, "y": 420},
+    {"id": "apps", "title": "App containers", "subtitle": "Replace ECS", "icon": "container", "color": "amber", "x": 600, "y": 420},
+    {"id": "pg", "title": "Postgres", "subtitle": "Replaces RDS", "icon": "database", "color": "green", "x": 900, "y": 420}
   ],
   "dividers": [{"after_node": "before_label"}],
   "edges": [

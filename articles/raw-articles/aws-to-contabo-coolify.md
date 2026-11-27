@@ -150,7 +150,7 @@ So I needed a way to do something similar on the new servers. I didn't want to u
 AI suggested a few options and I decided to go with [Coolify](https://coolify.io/). Coolify is an open-source, self-hosted platform for deploying apps. It runs Docker containers and puts a Traefik reverse proxy in front of them, which handles routing and TLS certificates - this is what ELBs were doing for me in AWS.
 
 <figure>
-  <img src="../../assets/images/aws-to-contabo-coolify/before-after.png" alt="Before and after diagram. Before, on AWS: a separate stack for each app, with a load balancer at $30 per month, an ECS service at about $15 per month and an RDS database at about $57 per month. After, on two Contabo servers running Coolify for €70 per month: one Traefik proxy for all apps, the app containers for all four apps, and a Postgres container per app">
+  <img src="../../assets/images/aws-to-contabo-coolify/before-after.png" alt="Before and after diagram. Before, on AWS: a separate stack for each app, with a load balancer at $30 per month, an ECS service at about $15 per month and an RDS database at about $57 per month. After, on two Contabo servers running Coolify for €70 per month in total: Traefik replaces the load balancers, app containers replace ECS, and Postgres containers replace RDS">
   <figcaption>On AWS, each app had its own load balancer and database. On Contabo, one proxy serves all four apps</figcaption>
 </figure>
 
