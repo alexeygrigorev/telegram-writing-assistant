@@ -298,6 +298,10 @@ The CRM data I moved from Airtable became pipelines here too:
 
 ## Dropbox
 
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/dropbox-logo.png" alt="Dropbox logo: a blue open-box icon made of diamonds next to the word Dropbox in black">
+</figure>
+
 I used Dropbox for storing invoices and preparing reports for my bookkeeping. Zapier automated that part, with the invoice automations from the Zapier section. Podcast recordings also went to a shared Dropbox folder.
 
 I didn't pay for Dropbox, so this one wasn't about the subscription.
