@@ -14,7 +14,7 @@ INBOX_USED_DIR = ROOT / "inbox" / "used"
 IMAGES_DIR = ROOT / "assets" / "images"
 
 # Patterns to extract references from markdown files
-INBOX_RE = re.compile(r"inbox/(?:used|raw)/([^)\"\s]+)")
+INBOX_RE = re.compile(r"inbox/(?:used|raw)/([^)\"\s`']+)")
 IMAGE_RE = re.compile(r"assets/images/([^)\"\s]+)")
 
 
