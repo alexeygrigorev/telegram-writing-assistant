@@ -8,7 +8,7 @@ status: draft
 
 For years, I ran DataTalks.Club on a stack of SaaS products. In 2026 I replaced most of them with my own tools that cost a lot less and are better integrated with each other.
 
-Together, those subscriptions used to cost me roughly €9.8k per year. Now the infra for running them costs around €1.6k per year. Which means, I save around €8.2k per year, and I can finally have a justification for paying $$$ for all these AI subscriptions.
+Together, those subscriptions used to cost me roughly €9.8k per year. Now the infra for running them costs around €1.6k per year. Which means, I save around €8.2k per year, and I can finally have a justification for paying $$$ for all the AI subscriptions.
 
 Here's the list of tools I replaced:
 
@@ -23,11 +23,11 @@ Here's the list of tools I replaced:
 
 In total, roughly €9.8k per year.
 
-I also moved off Trello and Dropbox. I wasn't paying for them, but the free versions weren't enough, but and instead of upgrading, I implemented my own solutions. 
+I also moved off Trello and Dropbox. I wasn't paying for them, but the free versions weren't enough, and instead of upgrading, I implemented my own solutions. 
 
 Most of my services are pretty lean and run on AWS Serverless (Lambda, API Gateway, DynamoDB, SQS), so I only pay for them when I actually use it. I put them all behind a custom SSO service, and make sure they have APIs and CLIs so that my agents can easily interact with them. 
 
-In this article, I go through each of the tools I replaced: why I replaced it and what I built instead.
+In this article, I go through each of the tools, how I used it and how I went about replacing them.
 
 
 ## Airtable
@@ -36,11 +36,9 @@ In this article, I go through each of the tools I replaced: why I replaced it an
   <img src="../../assets/images/replacing-saas-tools/airtable-logo.png" alt="Airtable logo: a yellow, red and blue cube icon next to the word Airtable">
 </figure>
 
-TOOD add logo
-
 Airtable is a very convenient service when you want to create a form, share it with others, and programmatically pull data out of it.
 
-I used it extensively ever since I started DataTalks.Club in 2020:
+I used it extensively since I started DataTalks.Club in 2020:
 
 - All signups for our courses were collected via Airtable 
 - I used it as an internal CRM for sponsors, companies, deals as well as for managing podcast guests 
@@ -117,10 +115,10 @@ It took me a long time to migrate to SES fully. It started in May 2026 as DataMa
 From there, it went step by step:
 
 - May 2026: DataMailer could already import my MailChimp audience from an export
-- July: it synced contacts and tags back to MailChimp, so both stayed in agreement while I tested
+- July: it synced contacts and tags back to MailChimp, so MailChimp stayed up to date while I tested
 - August: I renamed it to Relay, added background jobs and wrote down the plan for moving the newsletter
 - September and October: I set up the production environment and moved it to my Contabo server
-- 16 November: the first full weekly newsletter went out through Relay
+- 9 November: the first weekly newsletter, #302, went out through Relay, and #303 and #304 followed
 
 The service I use now is [Relay](https://github.com/DataTalksClub/relay).
 
@@ -137,7 +135,7 @@ I moved the emails over one step at a time:
 - Then the AI Shipping Labs emails
 - And finally the weekly newsletter
 
-The last three weekly newsletters went out through Relay, each to about 131,000 subscribers. The latest one, #304, went out on 23 November.
+The last three weekly newsletters, #302, #303 and #304, went out through Relay, each to about 131,000 subscribers.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/relay-newsletter-304.png" alt="DataTalks.Club Weekly #304 from November 23, 2026 in a Gmail inbox, with the subject 'Product Shipping with AI: from idea to real users', an Unsubscribe link next to the sender, the DTC logo, a short summary of the week and a sponsored block">
