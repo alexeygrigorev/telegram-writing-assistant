@@ -346,12 +346,10 @@ Another thing I noticed while writing this article: DataOps was costing me aroun
 
 None of this matters when the tables are small, so nobody noticed. These are the fixes I'm now applying:
 
-| Fix | Saving per month | Effort |
-| --- | --- | --- |
-| Guest-intake jobs: look up only pending items, half-price reads, run every 10-15 min | about $1.8 | small |
-| Sponsor CRM: half-price reads | about $1.7 | one line |
-| Sponsor CRM: index by record type, or move messages to their own table | about $2.5-3 total | medium |
-| Tasks: proper page cursor, lightweight search, history in separate items | about $1.5-2 | medium |
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/dataops-cost-fixes.png" alt="Terminal output from the agent's investigation: a table of DataOps fixes with savings per month and effort - guest-intake jobs about $1.8 (small), sponsor CRM half-price reads about $1.7 (one line), sponsor CRM index by record type about $2.5-3 total (medium), tasks page cursor and lightweight search about $1.5-2 (medium) - followed by a note that together this would bring DataOps from about $10 to roughly $2-3 a month">
+  <figcaption>The agent's summary of the DataOps fixes and how much each one saves</figcaption>
+</figure>
 
 Together that should bring DataOps from about $10 to roughly $2-3 per month. With SaaS, optimizing this is someone else's job. Now it's mine.
 
