@@ -247,13 +247,7 @@ It wasn't as straightforward to clone as Slido, but after a few iterations it wa
 
 I used DocuSign for freelancer agreements and sponsor contracts. I don't need to do it regularly, but I was still paying for the DocuSign subscription. I'd very much prefer a volume-based prices instead of a subscription, so I was already shopping for an alternative, when I realized that it's not that difficult to build an alternative. 
 
-In EU there's a regulation on electronic signatures called eIDAS. It defines three levels of electronic signatures:
-
-- Simple: any electronic way to show that a person agreed, like clicking "Sign" in a link sent to their email
-- Advanced: the signature is uniquely linked to the signer and any later change to the document is detectable
-- Qualified: an advanced signature made with a certificate from a trusted provider. Only this one has the same legal effect as a handwritten signature
-
-eIDAS says that a signature can't be rejected in court just because it's electronic. For freelancer agreements and sponsor contracts, a simple signature is enough. It only needs good evidence: who signed, when, and that the document didn't change after that. So my implementation sends a one-time signing link to the signer's email, records the time, IP address and browser of each signature, and adds an audit page and a hash to the final PDF.
+In EU there's a regulation on electronic signatures called eIDAS. The simplest level it describes is a simple electronic signature: the signer gets a one-time link to their email and clicks "Sign". That's enough for freelancer agreements and sponsor contracts, as long as you keep evidence of who signed, when, and that the document didn't change afterwards.
 
 So all I needed to do was to ask AI to implement it. Now I integrated it into my ops platform in early November.
 
