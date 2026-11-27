@@ -41,8 +41,8 @@ Airtable is a very convenient service when you want to create a form, share it w
 I used it extensively for DataTalks.Club:
 
 - Collecting signups for our courses
-- An internal CRM for sponsors, companies and deals, and for managing podcast guests
-- Managing the website content: my (human) assistant, who wasn't very tech-savvy, used it to enter people profiles, books, events, podcast episodes and all other content for [our website](https://datatalks.club/)
+- An internal CRM for sponsors, companies, deals, and for managing podcast guests
+- Managing [the website](https://datatalks.club/) content like people profiles, books, events, and podcast episodes
 - Slack registrations for people who had trouble joining our community
 
 <figure>
@@ -50,7 +50,7 @@ I used it extensively for DataTalks.Club:
   <figcaption>The Airtable table with people profiles. Scripts would automatically pull the data from Airtable for creating the website. </figcaption>
 </figure>
 
-Integrating Airtable was way easier than writing a custom backend for dealing with databases. But now I just ask AI to create a form and that's it - 20 minutes later I have an app. That's what I eventually did for all the cases where I used Airtable.
+Integrating Airtable was way easier than creating a custom backend. But now I just ask AI to create a form and that's it - 20 minutes later I have an app. That's what I eventually did for all the cases where I used Airtable.
 
 So now if you want to register for our course, you fill in a form on our course management platform and not on Airtable.
 
@@ -78,43 +78,48 @@ MailChimp allowed me to grow DataTalks.Club from 0 to more than 130,000 subscrib
 
 When you register in DataTalks.Club, you enter your email and get the invite to Slack in your inbox. From September 2020 until the middle of November 2026 this part was automated with MailChimp. 
 
-[The very first web page for DTC](https://web.archive.org/web/20201101141103/https://www.datatalks.club/) was created on MailChimp and stayed there until [I created a website in December 2020](https://web.archive.org/web/20201203220727/https://www.datatalks.club/). 
+[Even the very first web page for DTC](https://web.archive.org/web/20201101141103/https://www.datatalks.club/) was created on MailChimp! It stayed there until I created [the current version in December 2020](https://web.archive.org/web/20201203220727/https://www.datatalks.club/). 
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/dtc-first-website.png" alt="The first DataTalks.Club page: 'Do you want to: Talk about data science, machine learning, and engineering? Discuss career options? Get personalized mentoring? Join our slack community!' with an email address field and a Join Now button">
   <figcaption>The first DataTalks.Club page, made with MailChimp - enter your email and get a Slack invite</figcaption>
 </figure>
 
-It was also the tool that allowed me to make money with DataTalks.Club. Every Monday at 10:00 we send a weekly newsletter, and it contains a sponsored block. Because of that, I could leave my full-time job and make DataTalks.Club my main focus. 
+It was also the tool that allowed me to make money with DataTalks.Club. Every Monday we send a weekly newsletter, and it contains a sponsored block. Because of that, I could leave my full-time job and make DataTalks.Club my main focus. 
 
-But at some point it became too expensive. It was by far my most expensive subscription. The current plan I have costs $810 per month for 250,000 contacts, so almost $10k per year. And it was a very serious discount I managed to get from the MailChimp sales team. The standard rate for a newsletter of my size starts at $1,325 per month for 130,000-150,000 contacts, so almost $16k per year.
+But at some point it became too expensive. It was by far my most expensive subscription. The current plan I have is $810/month, or almost $10k/year. I was also lucky to get a serious discount - the standard rate for a list of this size is $1,325/month.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/mailchimp-pricing-130k.png" alt="Mailchimp Compare Marketing plans page with Contacts set to 130,001-150,000 and USD selected. Premium starts at $1,325 per month; Standard, Essentials and Free show 'Contact limit exceeded'">
   <figcaption>MailChimp's list price for 130,000-150,000 contacts: Premium only, starting at $1,325 per month</figcaption>
 </figure>
 
-Yes, MailChimp was making it possible for me to earn money. But at the same time I was always tempted by AWS SES - the email service from Amazon. 
+Yes, MailChimp was making it possible for me to earn money. But at the same time I was always tempted by AWS SES - the email service from Amazon. It's cheap, but with SES, you can only send emails. There's nothing on top of it.
 
-But SES only sends emails, there's nothing on top of it. If you want to send via SES, you need to:
+If you want to send via SES, you need to:
 
 - Get your account approved and get out of the SES sandbox
 - Handle bounces and spam complaints, and keep a suppression list so you don't email these people again
 - Constantly ask AWS to increase your limits
-- Add unsubscribe links and the one-click unsubscribe headers Gmail and Yahoo now require
-- Set up SPF, DKIM and DMARC for the domain - DNS records that prove to Gmail and other providers that the emails really come from you, otherwise they end up in spam
+- Add unsubscribe links and one-click unsubscribe headers
+- Set up SPF, DKIM and DMARC for the domain - DNS records that prove that the emails really come from you, otherwise they end up in spam
 - Track opens and clicks
 - Build signup forms, double opt-in and manage the lists themselves
 
-But the price was very tempting: in eu-west-1 you pay $0.10 per 1,000 emails, so an email campaign with 130k subscribers costs only $12-13. That's roughly $60 per month, so more than 10x cheaper than the deal I got. 
+But the price difference was very very tempting: in eu-west-1 you pay $0.10 per 1,000 emails. This means, an email campaign with 130k subscribers costs only $13, or $65/month.
 
-But it took me a long time to migrate to SES fully.
+I started using SES a few years ago, but because of this extra overhead, I never did much. Until 2026, when I started working on other projects that also required emails. 
 
-In addition to DataTalks.Club I have other projects that require emails. My vision was to create a common service for them.
+In April 2026 we launched AI Shipping Labs and I already used SES for its emails. Then in May I decided to create a common service for handing emails across all my projects, so I pulled the SES code from AI Shipping Labs into a separate service. 
+Then it was included in course management platform and a few internal tools. 
 
-I started it in May 2026. I already used SES for AI Shipping Labs, so I ported this code into a separate service, and then included the course management platform and a few small internal tools. 
+In September I started preparing the big migration from Mailchimp:
 
-In September I started preparing the big migration: setting up a proper production environment, making sure all the limits are in place, and testing it on smaller campaigns. On November 9 I could finally send the entire newsletter #302 to all 130k subscribers through this service. After that, #303 and #304 also went through it. 
+- setting up a proper production environment that can handle 130k emails
+- making sure all the limits are in place
+- testing it on smaller campaigns
+
+On November 9 I could finally send the entire newsletter #302 to all 130k subscribers through this service. After that, #303 and #304 also went through it as well.
 
 I call this service [Relay](https://github.com/DataTalksClub/relay).
 
@@ -123,16 +128,14 @@ I call this service [Relay](https://github.com/DataTalksClub/relay).
   <figcaption>The Relay dashboard for the newsletter - three weekly issues sent to about 131,000 subscribers each, with delivery issues and complaints in one place</figcaption>
 </figure>
 
-Relay now runs email and background jobs for all DataTalks.Club services. The clients use the HTTP API to submit a task, get the task ID and can check the status. 
-
-
+Relay now runs email for all DataTalks.Club services. The clients use the HTTP API to submit a task, get the task ID and check the status of the task. 
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/relay-newsletter-304.png" alt="DataTalks.Club Weekly #304 from November 23, 2026 in a Gmail inbox, with the subject 'Product Shipping with AI: from idea to real users', an Unsubscribe link next to the sender, the DTC logo, a short summary of the week and a sponsored block">
   <figcaption>DataTalks.Club Weekly #304, sent on 23 November 2026 through Relay instead of MailChimp</figcaption>
 </figure>
 
-MailChimp has a convenient drag&drop interface for designing emails, but Relay has an API and a CLI, so AI can prepare the newsletter, and I only check the results. 
+MailChimp has a convenient Drag&Drop interface for designing emails, but Relay has an API and a CLI. This means my agents can prepare the newsletter, and I only need to the results.
 
 ## Slido
 
@@ -142,27 +145,23 @@ MailChimp has a convenient drag&drop interface for designing emails, but Relay h
 
 I used Slido for Q&A during events, podcasts and course launch streams. 
 
-Around September, I got an email from the Slido team saying that my plan was expiring and I needed to renew it. 
+Around September, I got an email from Slido saying that my plan was expiring. 
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/slido-renewal-email.png" alt="Email from Slido: 'Your Slido Engage plan linked to your account expires today. To continue using Slido, simply go to your account and renew your plan now.' with a Renew now button and a note that the account will not renew automatically">
   <figcaption>The email from Slido that prompted me to clone it</figcaption>
 </figure>
 
-I thought, "It's just a page with a QR code and a list of questions". One hour later I had a replacement. It was the easiest service to replace.
+I thought, "It's just a page with a QR code and a list of questions". I opened Claude and one hour later I had a replacement. It was the easiest service to replace.
 
-I called it [DataQnA](https://github.com/DataTalksClub/dataqna). It works in the same way as Slido: attendees join a room by link or QR code, ask questions and upvote the questions from others. I answer the top-ranked ones from a presentation view that I share on stream.
-
-So it's a 100% clone of Slido but with better integration with my other tools.
+I called it [DataQnA](https://github.com/DataTalksClub/dataqna). It works in the same way as Slido: attendees join a room, ask and upvote questions. I answer the top-ranked ones.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/dataqna-office-hours.png" alt="YouTube stream 'Production AI Agents for Generative Media: Office Hours Week 2' showing the DataQnA presentation view: a QR code and the join link qna.dtcdev.click/r/production-ai-agents-for-generative-media on the left, and a list of attendee questions ranked by upvotes on the right, each with answer buttons. A 'Marked answered - Undo' toast is visible, with '+5 more in the queue' and a footer with Undo, Spotlight, QR code, Dark and Fullscreen controls. Alexey's webcam is in the corner">
   <figcaption>DataQnA during office hours for the Production AI Agents for Generative Media course - the room link and QR code stay on screen, questions are sorted by upvotes, and "answered" can be undone</figcaption>
 </figure>
 
-As with Relay, I made sure it has an API, so I can fully automate the process of creating and archiving rooms there, and pulling out questions.
-
-I didn't need live polls, quizzes, word clouds and gamification, so I didn't implement them. I only needed the Q&A part.
+Yes, it's a 100% clone of Slido, but with better integrations. As with Relay, I made sure it has an API, so I can fully automate the process of creating and archiving rooms there. 
 
 ## Zapier
 
@@ -170,31 +169,26 @@ I didn't need live polls, quizzes, word clouds and gamification, so I didn't imp
   <img src="../../assets/images/replacing-saas-tools/zapier-logo.png" alt="Zapier logo: an orange underscore followed by the word zapier in black">
 </figure>
 
-I used Zapier a lot for automating many parts of DataTalks.Club operations. It has been with me since 2020 as well. At the beginning I got very excited about all these automations, but soon I discovered that I very quickly hit the plan limits. So I had to scale many of my automations down, but I still used it for many things, including:
+I used Zapier a lot for automating many parts of DataTalks.Club operations. I started using it in 2020 and I got very excited about all these automations. But soon I discovered that I hit the plan limits very quickly, so I had to scale it down.
+
+I still used it for many things, including:
 
 - Reposting new YouTube videos to the announcements channel
-- A /todo command in my Telegram group that posted a task into a Google spreadsheet
+- A /todo command in my Telegram group that created a row in a Google spreadsheet
 - Multiple invoice automations that saved invoices to Dropbox for my bookkeeping reports
 
 I tried to replace Zapier multiple times, but with no luck: other services in this space cost roughly the same, and self-hosting open-source tools like n8n would be $30 per month too.
 
 But in July 2026 I decided to ask my agents to reimplement Zapier. I'm very creative with names, so I called the alternative ["Dapier"](https://github.com/DataTalksClub/dapier).
 
-I knew that renting a server for hosting it would cost money, so I decided to run it completely serverless. It also integrates with Relay, so I can build email automations too. 
-
-<figure>
-  <img src="../../assets/images/replacing-saas-tools/dapier-workflows.png" alt="Dapier Workflows page listing published workflows with their apps, latest run and an On toggle - for example 'Zoom → Upload to S3, hub session', 'Email to agents → Hub session', 'Render finished invoice → DataOps, upload to Dropbox', 'Email to invoice → Merge PDFs, DataOps +2 more' and 'Drive file created → Upload to S3'. Tabs for Workflows, Schedules, Hooks and Polls, with Import YAML and Export all buttons">
-  <figcaption>The Dapier workflow list - each workflow is named after its trigger and actions, and can be imported and exported as YAML</figcaption>
-</figure>
-
-I added a visual designer, but the actual workflows are stored in git as YAML files.
+I knew that renting a server for hosting it would cost money, so I decided to run it completely serverless.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/dapier-email-to-invoice.png" alt="Dapier workflow designer for 'Email to invoice → Merge PDFs, DataOps +2 more' in Canvas mode. The flow starts with 'Email arrives' (route equals invoice), then a Python code step, then an IF/ELSE condition on has_attachment, branching to a Date/time step and another Python code step. The side panel shows the email trigger and sample fields such as trigger.from, trigger.subject, trigger.s3 and trigger.dkim_signatures. Buttons for Duplicate, Test run, Publish draft and Revert, and a Canvas/YAML switch">
   <figcaption>The invoice workflow in the Dapier designer - an email trigger, Python code steps and a condition. The same workflow can be edited as YAML</figcaption>
 </figure>
 
-All my Zapier automations now run through Dapier.
+All my Zapier automations now run through Dapier. I also integrated it with Relays, so I could build email automations too.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/youtube-slack-before-after.png" alt="Two Slack messages side by side from the YouTube app. Left, with the Zapier icon: 'New video on our YouTube channel! Building an AI Platform: SDK Design, Model Routing, Vector Search & Evals' with a link and the video preview. Right, with a tomato icon for Dapier: 'New video on our YouTube channel! Navigating the Maze of Production Machine Learning' with a link and the video preview">
@@ -219,13 +213,11 @@ In total, Dapier has 18 trigger connectors and 105 actions across about a dozen 
 
 Dapier also has a CLI, which lets me do a lot of ad-hoc automations directly from my terminal:
 
-- Sending emails via Gmail
-- Sending messages in Slack
-- Pulling data from Zoom for ad-hoc processing
+- Sending and reading emails via Gmail
+- Sending and reading messages in Slack
+- Pulling data from Zoom
 - Publishing social media posts 
 - Getting files from GDrive and Dropbox 
-
-It gets a bit expensive with all these automations I run (around $5 per month, mostly DynamoDB), so I will probably soon migrate it to a small server outside of AWS.
 
 
 ## Calendly
@@ -236,16 +228,16 @@ It gets a bit expensive with all these automations I run (around $5 per month, m
 
 Calendly is a very convenient tool for booking calls with sponsors, collaborators and AI Shipping Labs members.
 
-Like with Slido, I got a notification saying that my plan will renew soon. I cancelled it and replaced it with [personal-scheduler](https://github.com/alexeygrigorev/personal-scheduler). 
+A few months ago I needed to configure something in Calendly and saw that it would renew in May 2027. I was inspired by the Slido rewrite, I cancelled my Calendly subscription and replaced it with [personal-scheduler](https://github.com/alexeygrigorev/personal-scheduler). 
 
-It has multiple public booking links, integration with Calendar and Zoom via Dapier, and runs on AWS Serverless.
+It has multiple public booking links, integration with Google Calendar and Zoom via Dapier, and runs on AWS Serverless.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/personal-scheduler-booking.png" alt="personal-scheduler booking page 'DataTalks.Club - General Chat', hosted by Alexey Grigorev, 30 min, online meeting, confirmed instantly on the host's calendar. A timezone selector set to Europe/Berlin, a December 2026 calendar with dots on days that have open times, a 'Next available day' button, and available times 11:00, 11:30, 14:00 and 16:00 for Tuesday, December 15. A 'Your details' panel on the right says no time is selected yet">
   <figcaption>The personal-scheduler booking page that replaced Calendly - pick a day, pick a time, and the meeting is confirmed on my calendar</figcaption>
 </figure>
 
-It wasn't as straightforward to clone as Slido, but after a few iterations it was working. And now it's integrated into the AI Shipping Labs platform for the community members to book a call with me.
+It wasn't as straightforward to clone as Slido, but after a few iterations it was working. And now it's integrated into the AI Shipping Labs platform, so the the community members to book a call with me.
 
 ## DocuSign
 
@@ -253,11 +245,10 @@ It wasn't as straightforward to clone as Slido, but after a few iterations it wa
   <img src="../../assets/images/replacing-saas-tools/docusign-logo.png" alt="DocuSign logo: a red and purple overlapping square icon next to the word docusign in black">
 </figure>
 
-I used DocuSign for freelancer agreements and sponsor contracts. I don't have a lot of them, but to use DocuSign I had to have a subscription. I always wanted to switch to a different service that would provide volume-based prices, but eventually I just included it in our own ops system, and it's been working since early November. 
+I used DocuSign for freelancer agreements and sponsor contracts. I don't need to do it regularly, but I was still paying for the DocuSign subscription. I'd very much prefer a volume-based prices instead of a subscription, so I was already shopping for an alternative, when I realized that it's not that difficult to build an alternative. 
 
-It's even more convenient because everything is a part of one flow, so I can keep sponsors, deals and the contracts together in one place. 
+In EU there's a regulation on electronic signatures called eIDAS. TODO explain how it works. So all I needed to do was to ask AI to implement it. Now I integrated it into my ops platform in early November.
 
-I use a simple electronic signature - eIDAS, the EU regulation on electronic signatures. All I needed was to ask AI to implement it and that was it. 
 
 ## Trello
 
