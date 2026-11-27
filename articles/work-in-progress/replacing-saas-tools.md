@@ -142,7 +142,7 @@ MailChimp has a convenient drag&drop interface for desinigng emails, but Relay h
 
 I used Slido for Q&A during events, podcasts and course launch streams. 
 
-Around September, I got an email from the Slido team saying that my plan expires and I need to renew it:
+Around September, I got an email from the Slido team saying that my plan expires and I need to renew it. 
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/slido-renewal-email.png" alt="Email from Slido: 'Your Slido Engage plan linked to your account expires today. To continue using Slido, simply go to your account and renew your plan now.' with a Renew now button and a note that the account will not renew automatically">
@@ -151,35 +151,24 @@ Around September, I got an email from the Slido team saying that my plan expires
 
 I thought, "It's just a page with a QR code and a list of questions". One hour later I had a replacement. It was the easiest service to replace.
 
-The replacement is [DataQnA](https://github.com/DataTalksClub/dataqna), a self-hosted Slido clone running serverless on AWS at qna.dtcdev.click. Attendees join a room by link or QR code, ask questions and upvote each other's. I answer the top-ranked ones from a presentation view that I share on stream.
+I called it [DataQnA](https://github.com/DataTalksClub/dataqna). It works in the same way as Slido: Attendees join a room by link or QR code, ask questions and upvote the questions from others. I answer the top-ranked ones from a presentation view that I share on stream.
 
-So it's a 100% clone of the Slido Q&A, with extra features and better integration on top.
+So it's a 100% clone of Slido but with better integration with my other tools.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/dataqna-office-hours.png" alt="YouTube stream 'Production AI Agents for Generative Media: Office Hours Week 2' showing the DataQnA presentation view: a QR code and the join link qna.dtcdev.click/r/production-ai-agents-for-generative-media on the left, and a list of attendee questions ranked by upvotes on the right, each with answer buttons. A 'Marked answered - Undo' toast is visible, with '+5 more in the queue' and a footer with Undo, Spotlight, QR code, Dark and Fullscreen controls. Alexey's webcam is in the corner">
   <figcaption>DataQnA during office hours for the Production AI Agents for Generative Media course - the room link and QR code stay on screen, questions are sorted by upvotes, and "answered" can be undone</figcaption>
 </figure>
 
-Two decisions made it simpler than Slido:
+As with Relay, I made sure it has an API, so I can fully automate the process of creating and archiving rooms there, and pulling out quesitons.
 
-- There's no join code. Slido needs one so participants can find the room. In DataQnA the link is the room
-- I can create and run every room through a REST API, so recurring events are scripted rather than clicked
-
-I didn't need live polls, quizzes, word clouds and gamification, so I didn't clone them. I only needed the Q&A part.
-
-These are the extras that Slido didn't have:
-
-- A permanent `/live` link that always opens the room that's live right now. I put it once into a podcast description or a course syllabus and never update it
-- Rooms created by scripts. A script can create one room per podcast episode weeks ahead, and each room closes automatically after the stream. The API returns the public link and a QR code
-- Co-host codes instead of accounts. A guest host gets a passcode for one room, with no email and no account
-- A presentation view made for the projector, with undo on "answered" and a big QR code while the room is still empty
-- Data I control. Each room has its own retention period, there's no tracking, and IP addresses are stored only as hashes for rate limiting
-- Questions are capped at 234 characters, so every question fits on one card
-- Lower hosting costs. DataQnA is serverless, so I pay for actual usage instead of a yearly plan. Its database costs about $0.10 per month
-
-A day after the first version, I removed a moderation queue, join codes and exports. I moderate by deleting a question after the fact.
+I didn't need live polls, quizzes, word clouds and gamification, so I didn't implement them. I only needed the Q&A part.
 
 ## Zapier
+
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/zapier-logo.png" alt="Zapier logo: an orange underscore followed by the word zapier in black">
+</figure>
 
 I used Zapier a lot for automating many parts of DataTalks.Club operations. But they charge per run, so I'd quickly hit my plan limits and had to scale many automations down. Still, it was quite convenient.
 
