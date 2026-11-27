@@ -217,7 +217,7 @@ I used Zapier a lot for automating many parts of DataTalks.Club operations. But 
 I used it for:
 
 - Reposting new YouTube videos to the announcements channel
-- A /todo command in my Telegram group that posted a task into a TODO spreadsheet
+- A /todo command in my Telegram group that posted a task into a Google spreadsheet
 - Multiple invoice automations that saved invoices to Dropbox for my bookkeeping reports
 
 I tried to replace Zapier multiple times, but with no luck. At some point I tried n8n. It was good, but self-hosting it would cost around $30 per month, so it didn't make much sense.
