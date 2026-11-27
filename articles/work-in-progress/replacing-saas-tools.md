@@ -297,7 +297,7 @@ And I pay for all that AI work, so all the money I save go to Anthropic, OpenAI,
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/still-not-rich-slide.png" alt="Hand-drawn slide: a sad stick figure labeled 'Me (still not rich)' next to a line chart where money goes down from €10,000 in January to below zero in August">
-  <figcaption>A slide from my talk "Scaling AI Agent Teams Without Quality Compromises"</figcaption>
+  <figcaption>A slide from my talk <a href="https://docs.google.com/presentation/d/1wrH2we0J4atE3Dt2afbhygyoyATCLybGIBdfj84IMYM/edit?usp=sharing">"Scaling AI Agent Teams Without Quality Compromises"</a></figcaption>
 </figure>
 
 ## Costs
