@@ -295,6 +295,11 @@ Finally, I pay $720/year for Meetup. Yes, it's not cheap, but they make it possi
 
 And I pay for all that AI work, so all the money I save go to Anthropic, OpenAI, Grok, Gemini, Z.ai, and OpenCode.
 
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/still-not-rich-slide.png" alt="Hand-drawn slide: a sad stick figure labeled 'Me (still not rich)' next to a line chart where money goes down from €10,000 in January to below zero in August">
+  <figcaption>A slide from my talk "Scaling AI Agent Teams Without Quality Compromises"</figcaption>
+</figure>
+
 ## Costs
 
 All the subscriptions I replaced roughly add up to €9.8k per year. Most of it was MailChimp, but others contributed there too. 
