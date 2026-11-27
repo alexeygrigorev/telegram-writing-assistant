@@ -109,7 +109,12 @@ From there, it went step by step:
 - September and October: I set up the production environment and moved it to my Contabo server
 - 16 November: the first full weekly newsletter went out through Relay
 
-The service I use now is [Relay](https://github.com/DataTalksClub/relay). 
+The service I use now is [Relay](https://github.com/DataTalksClub/relay).
+
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/relay-dashboard.png" alt="Relay dashboard in dark theme for the Maven client, with status cards for complaints (none above 0.1%), delivery incidents (none recent), waiting emails (0) and background processing, a Recent Campaign Activity list with a draft and a sent campaign 'An update on your Product Shipping with AI application', a Deliverability Attention panel with no recent incidents, and an SES complaints panel with no complaints recorded. The sidebar has Dashboard, Campaigns, Newsletters, Email activity, Transactional queue, Contacts, Audiences, Templates and Settings">
+  <figcaption>The Relay dashboard - campaigns, delivery issues and SES complaints in one place</figcaption>
+</figure>
 
 Relay now runs email and background jobs for all DataTalks.Club services. A client app calls the HTTP API, gets a task ID and checks the status later. The client apps don't need their own worker.
 
