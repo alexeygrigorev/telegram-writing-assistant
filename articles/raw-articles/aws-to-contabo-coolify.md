@@ -116,8 +116,10 @@ At the same time, I remembered reading that 37signals, the company behind Baseca
 
 I also rent a dedicated server on Hetzner. It has an AMD Ryzen 5 3600 with 6 cores and 12 threads, 64 GB of RAM and two 512 GB disks. It's quite a powerful machine - much better than the containers I used for hosting the apps. 
 
-![alt text](image.png)
-my hetzner
+<figure>
+  <img src="../../assets/images/aws-to-contabo-coolify/hetzner-htop.png" alt="htop on my Hetzner server: 12 CPU threads, 27.5 GB of 62.7 GB memory in use, uptime 92 days, with several agent processes running">
+  <figcaption>My Hetzner server in htop</figcaption>
+</figure>
 
 So I asked AI if all these services would fit a machine like that. It said yes, with room to spare. And I pay only €30/month for it. 
 
@@ -129,8 +131,10 @@ So I decided to explore the bare metal option.
 
 The problem was that I rented my server in January 2026. If you check Hetzner now, you won't find prices like €30/month anymore: the same server costs around €70/month. I wanted to find a cheaper alternative.
 
-![alt text](image-1.png)
-hetzner prices
+<figure>
+  <img src="../../assets/images/aws-to-contabo-coolify/hetzner-ax41-price.png" alt="Hetzner dedicated server list sorted by price: AX41 with AMD Ryzen 5 3600, 6 cores and 12 threads, 64 GB DDR4, 2x 512 GB NVMe, from 70.21 euros per month including 19% VAT and no setup fee; AX42 with Ryzen 7 PRO 8700GE from 117.81 euros per month">
+  <figcaption>The same server on Hetzner today: €70.21/month including VAT</figcaption>
+</figure>
 
 So I asked the agents to look for hosting alternatives. I created a Revolut card with a limit of €100/month and gave them a task - find two machines with 64 GB RAM each with the total budget of €70-80. If it was 4 machines with 32 GB each, it would also work for me.
 
@@ -261,7 +265,7 @@ This is the daily cost of the main AWS account around the cutover:
 
 Of course we need to add €70 per month on top of that for Contabo.
 
-Also, now I regularly send the newsletter via SES, which adds $13 on these days.
+Also, now I regularly send the newsletter via SES, which adds $13 on these days. You can read more about it in [I Replaced 6 SaaS Subscriptions with Vibe-Coded Tools](https://aishippingblog.com/p/i-replaced-6-saas-subscriptions-with).
 
 On a regular November day, the main AWS account costs about $3.78. Together with Contabo, that's about $6.38 per day, compared with $17.25 per day before the move.
 
@@ -293,8 +297,6 @@ Business Support+ costs $29/month. I'm still thinking if I should keep it or not
 
 Also, I have to pay for RDS backups. I was very obsessed with creating backups - you'd be too if you dropped a production database. So obsessed that I created literally undeletable RDS backups. Some of these backups have a 90-day retention policy, and that costs around $1.27 per day. The latest ones are from October 22, so I'll have to pay for them until January 20 when they expire.
 
-Route 53, the AWS DNS service, also grew. Until November 10, it cost about $0.40 per day, almost all of it for DNS queries, and the queries cost the same before and after the move. On November 11, we added Route 53 health checks, which check from AWS that our sites respond. They cost about $0.67 per day, so Route 53 now costs between $1.00 and $1.40 per day.
-
 While I moved a lot of things from AWS, I'll keep using it for:
 
 - SES for sending email
@@ -306,8 +308,8 @@ While I moved a lot of things from AWS, I'll keep using it for:
 
 Now on a regular day, my bills went down from $17.25 to about $3.78 on AWS plus $2.60 for Contabo. That's $6.38 per day in total, a 63% reduction.
 
-I also did most of this work from my phone by talking to my dev assistant. The assistant can connect to my Hetzner and create an agent session there, and then watch it complete. It can also receive email, including alerts, and quickly iterate. Setting the alerts from the very beginning and making the agent handle them was one of the most important parts of making this migration possible. 
+I also did most of this work from my phone by talking to my dev assistant. The assistant can connect to my Hetzner and create an agent session there, and then watch it complete. It can also receive emails, wake up to alerts, and quickly iterate. Setting the alerts from the very beginning and making the agent handle them was the most important part of making this migration possible. 
 
-And I had a lot of certainty in my backups. I was very certain I can recover my data if things go wrong, so I was not afraid to let agents handle this completely when I didn't even have access to my computer, and the phone internet connection was great too. In the worst case, I'd re-route the traffic back to AWS and finish the migration when I'm back home in front of the computer. But I didn't need any of that and the migration went smoothly. Most of you didn't even notice any changes.
+And I had a lot of certainty in my backups. I was very certain I can recover my data if things go wrong. I was not afraid to let agents handle this, even though I didn't even have access to my computer, and the phone internet connection wasn't great too. In the worst case, I'd re-route the traffic back to AWS and finish the migration when I'm back home. But I didn't need any of that and the migration went smoothly. Most of you didn't even notice any changes.
 
-I will describe my dev-assistant setup in some future posts, so don't forget to subscribe. 
+I will describe my dev assistant setup in some future posts, so don't forget to subscribe. 
