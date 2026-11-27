@@ -106,20 +106,20 @@ If you want to send via SES, you need to:
 - Track opens and clicks
 - Build signup forms, double opt-in and manage the lists themselves
 
-But the price difference was very very tempting: in eu-west-1 you pay $0.10 per 1,000 emails. This means, an email campaign with 130k subscribers costs only $13, or $65/month.
+But the price difference was very very tempting: in eu-west-1 you pay $0.10 per 1,000 emails. This means an email campaign with 130k subscribers costs only $13, or $65/month.
 
 I started using SES a few years ago, but because of this extra overhead, I never did much. Until 2026, when I started working on other projects that also required emails. 
 
-In April 2026 we launched AI Shipping Labs and I already used SES for its emails. Then in May I decided to create a common service for handing emails across all my projects, so I pulled the SES code from AI Shipping Labs into a separate service. 
-Then it was included in course management platform and a few internal tools. 
+In April 2026 we launched AI Shipping Labs and I already used SES for its emails. Then in May I decided to create a common service for handling emails across all my projects, so I pulled the SES code from AI Shipping Labs into a separate service. 
+Then it was included in the course management platform and a few internal tools. 
 
-In September I started preparing the big migration from Mailchimp:
+In September I started preparing the big migration from MailChimp:
 
 - setting up a proper production environment that can handle 130k emails
 - making sure all the limits are in place
 - testing it on smaller campaigns
 
-On November 9 I could finally send the entire newsletter #302 to all 130k subscribers through this service. After that, #303 and #304 also went through it as well.
+On November 9 I could finally send the entire newsletter #302 to all 130k subscribers through this service. After that, #303 and #304 went through it as well.
 
 I call this service [Relay](https://github.com/DataTalksClub/relay).
 
@@ -135,7 +135,7 @@ Relay now runs email for all DataTalks.Club services. The clients use the HTTP A
   <figcaption>DataTalks.Club Weekly #304, sent on 23 November 2026 through Relay instead of MailChimp</figcaption>
 </figure>
 
-MailChimp has a convenient Drag&Drop interface for designing emails, but Relay has an API and a CLI. This means my agents can prepare the newsletter, and I only need to the results.
+MailChimp has a convenient Drag&Drop interface for designing emails, but Relay has an API and a CLI. This means my agents can prepare the newsletter, and I only need to check the results.
 
 ## Slido
 
@@ -188,7 +188,7 @@ I knew that renting a server for hosting it would cost money, so I decided to ru
   <figcaption>The invoice workflow in the Dapier designer - an email trigger, Python code steps and a condition. The same workflow can be edited as YAML</figcaption>
 </figure>
 
-All my Zapier automations now run through Dapier. I also integrated it with Relays, so I could build email automations too.
+All my Zapier automations now run through Dapier. I also integrated it with Relay, so I could build email automations too.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/youtube-slack-before-after.png" alt="Two Slack messages side by side from the YouTube app. Left, with the Zapier icon: 'New video on our YouTube channel! Building an AI Platform: SDK Design, Model Routing, Vector Search & Evals' with a link and the video preview. Right, with a tomato icon for Dapier: 'New video on our YouTube channel! Navigating the Maze of Production Machine Learning' with a link and the video preview">
@@ -228,7 +228,7 @@ Dapier also has a CLI, which lets me do a lot of ad-hoc automations directly fro
 
 Calendly is a very convenient tool for booking calls with sponsors, collaborators and AI Shipping Labs members.
 
-A few months ago I needed to configure something in Calendly and saw that it would renew in May 2027. I was inspired by the Slido rewrite, I cancelled my Calendly subscription and replaced it with [personal-scheduler](https://github.com/alexeygrigorev/personal-scheduler). 
+A few months ago I needed to configure something in Calendly and saw that it would renew in May 2027. Inspired by the Slido rewrite, I cancelled my Calendly subscription and replaced it with [personal-scheduler](https://github.com/alexeygrigorev/personal-scheduler). 
 
 It has multiple public booking links, integration with Google Calendar and Zoom via Dapier, and runs on AWS Serverless.
 
@@ -237,7 +237,7 @@ It has multiple public booking links, integration with Google Calendar and Zoom 
   <figcaption>The personal-scheduler booking page that replaced Calendly - pick a day, pick a time, and the meeting is confirmed on my calendar</figcaption>
 </figure>
 
-It wasn't as straightforward to clone as Slido, but after a few iterations it was working. And now it's integrated into the AI Shipping Labs platform, so the the community members to book a call with me.
+It wasn't as straightforward to clone as Slido, but after a few iterations it was working. And now it's integrated into the AI Shipping Labs platform, so the community members can book a call with me.
 
 ## DocuSign
 
@@ -245,11 +245,11 @@ It wasn't as straightforward to clone as Slido, but after a few iterations it wa
   <img src="../../assets/images/replacing-saas-tools/docusign-logo.png" alt="DocuSign logo: a red and purple overlapping square icon next to the word docusign in black">
 </figure>
 
-I used DocuSign for freelancer agreements and sponsor contracts. I don't need to do it regularly, but I was still paying for the DocuSign subscription. I'd very much prefer a volume-based prices instead of a subscription, so I was already shopping for an alternative, when I realized that it's not that difficult to build an alternative. 
+I used DocuSign for freelancer agreements and sponsor contracts. I don't need to do it regularly, but I was still paying for the DocuSign subscription. I'd very much prefer volume-based pricing instead of a subscription, so I was already shopping for an alternative, when I realized that it's not that difficult to build an alternative. 
 
-In EU there's a regulation on electronic signatures called eIDAS.
+In the EU there's a regulation on electronic signatures called eIDAS.
 
-In the simplest form, the signer gets a one-time link to their email and clicks "Sign". It's legally recognized and that's enough for freelancer agreements and sponsor contracts. All you need to do is keep track of who signed, when, and that the document didn't change afterwards. So I asked AI to implement it and now it's integrated into my ops platform since early November.
+In the simplest form, the signer gets a one-time link to their email and clicks "Sign". It's legally recognized and that's enough for freelancer agreements and sponsor contracts. All you need to do is keep track of who signed, when, and that the document didn't change afterwards. So I asked AI to implement it and it's been integrated into my ops platform since early November.
 
 ## Trello
 
@@ -293,7 +293,7 @@ I'm also paying for Google Workspace for 3 DataTalks.Club accounts. I can't vibe
 
 Finally, I pay $720/year for Meetup. Yes, it's not cheap, but they make it possible for people to discover events without me promoting them. 
 
-And I pay for all that AI work, so all the money I save go to Anthropic, OpenAI, Grok, Gemini, Z.ai, and OpenCode.
+And I pay for all that AI work, so all the money I save goes to Anthropic, OpenAI, Grok, Gemini, Z.ai, and OpenCode.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/still-not-rich-slide.png" alt="Hand-drawn slide: a sad stick figure labeled 'Me (still not rich)' next to a line chart where money goes down from €10,000 in January to below zero in August">
@@ -304,7 +304,7 @@ And I pay for all that AI work, so all the money I save go to Anthropic, OpenAI,
 
 All the subscriptions I replaced roughly add up to €9.8k per year. Most of it was MailChimp, but others contributed too. 
 
-The replacements is free*, with an asterisk. I have to host them somewhere. 
+The replacements are free*, with an asterisk. I have to host them somewhere. 
 
 This is how much I pay for that:
 
@@ -325,7 +325,7 @@ Here's the breakdown of the AWS costs:
 - API Gateway cost $0.39
 - The domain costs $3 per year, and its DNS zone $0.50 per month
 
-Relay doesn't run on AWS. I rent two private servers that cost €70.44/month. These servers also run the DataTalks.Club and AI Shipping Labs websites, so I count only half of it as Relay.
+Relay doesn't run on AWS. I rent two private servers that cost €70.44/month. These servers also run the DataTalks.Club and AI Shipping Labs websites, so I count only half of it as Relay's cost.
 
 ## The downside: it's my infrastructure now
 
@@ -335,7 +335,7 @@ These services are essential for running DataTalks.Club as a business, so I have
 
 There are also surprises. On 16 November, AWS cost $8.66 instead of the usual $1. I was testing Relay to make sure we can send emails fast. We sent 60,000 emails, but the inbox was monitored by Dapier and triggered 60,000 automations. So that was a lot of writes and reads to DynamoDB. 
 
-Extra $7.66 is not a big deal, and It could have been worse. But because I'm managing my infra for these services, I should be more careful and monitor usage to avoid future surprises.
+An extra $7.66 is not a big deal, and it could have been worse. But because I'm managing my infra for these services, I should be more careful and monitor usage to avoid future surprises.
 
 As I was writing this article, I asked Claude if we can optimize how we use DynamoDB. It's now being fixed - but I will need to keep an eye on it and do it periodically. If I don't do this, $2 here and $3 there will amount to $500/month that will be difficult to untangle. 
 
