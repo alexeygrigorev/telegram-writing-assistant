@@ -85,7 +85,12 @@ Even the very first web page for DTC was created on MailChimp:
 
 It also allowed me to make money with DataTalks.Club. Every Monday at 10:00 we send a weekly newsletter, and it contains a sponsored block. Because of that, I could leave my full-time job and make DataTalks.Club my main focus. 
 
-But at some point it became too expensive. It was by far my most expensive subscription. The current plan I have costs $810 per month for 250,000 contacts, so almost $10k per year. And it was a very serious discount I managed to get from the MailChimp sales team. The standard rate for the newsletter of my size would be (TODO include)
+But at some point it became too expensive. It was by far my most expensive subscription. The current plan I have costs $810 per month for 250,000 contacts, so almost $10k per year. And it was a very serious discount I managed to get from the MailChimp sales team. The standard rate for a newsletter of my size starts at $1,325 per month for 130,000-150,000 contacts, so almost $16k per year:
+
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/mailchimp-pricing-130k.png" alt="Mailchimp Compare Marketing plans page with Contacts set to 130,001-150,000 and USD selected. Premium starts at $1,325 per month; Standard, Essentials and Free show 'Contact limit exceeded'">
+  <figcaption>MailChimp's list price for 130,000-150,000 contacts: Premium only, starting at $1,325 per month</figcaption>
+</figure>
 
 Yes, MailChimp was making it possible for me to earn money. But at the same time I was always tempted by AWS SES - the email service from Amazon. But SES only sends emails, and I didn't want to deal with everything around it myself:
 
