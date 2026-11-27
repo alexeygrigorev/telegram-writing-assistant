@@ -102,7 +102,7 @@ But SES only sends emails, there's nothing on top of it. If you want to send via
 - Handle bounces and spam complaints, and keep a suppression list so you don't email these people again
 - Constantly ask AWS to increase your limits
 - Add unsubscribe links and the one-click unsubscribe headers Gmail and Yahoo now require
-- Set up SPF, DKIM and DMARC for the domain (TODO explain)
+- Set up SPF, DKIM and DMARC for the domain - DNS records that prove to Gmail and other providers that the emails really come from you, otherwise they end up in spam
 - Track opens and clicks
 - Build signup forms, double opt-in and manage the lists themselves
 
@@ -205,7 +205,8 @@ Since I'm not restricted by Zapier's limits, I can automate much more than previ
 
 - Automating Telegram messages
 - Monitoring all AI and Data newsletters to see if there's a new potential sponsor
-- ...
+- Backing up new files from Google Drive to S3
+- Forwarding emails to my coding agents, so they can work on them
 
 And I can add my own integrations easily, like:
 
@@ -224,7 +225,7 @@ Dapier also has a CLI, which lets me do a lot of ad-hoc automations directly fro
 - Publishing social media posts 
 - Getting files from GDrive and Dropbox 
 
-It gets a bit expensive with all these automations I run (TODO Cost) so I will probably soon migrate it to a small server outside of AWS.
+It gets a bit expensive with all these automations I run (around $5 per month, mostly DynamoDB), so I will probably soon migrate it to a small server outside of AWS.
 
 
 ## Calendly
@@ -275,7 +276,7 @@ Inside each card, we have a description with links to the process documents and 
 
 Trello is great, but I didn't like that I had to go through each of the cards to tick the tasks. I wanted to have one work queue that was coming from all the cards, plus some ad-hoc tasks on top of that in the same queue. 
 
-I attempted to do it multiple times. My first more-or-less successful attempt was called "DataTasks for DataTalks" and I described it in ... (todo find it). Eventually I merged it with my system for managing all the process documents, and added bookkeeping, CRM and other things on top. Now all the DataTalks.Club operations are run in this system. I call it [DataOps](https://github.com/DataTalksClub/dataops). 
+I attempted to do it multiple times. My first more-or-less successful attempt was called "DataTasks for DataTalks" and I described it in [I Built an AI Agent Team for Software Development and Tested on 5 Real Projects](https://aishippingblog.com/p/i-built-an-ai-agent-team-for-software). Eventually I merged it with my system for managing all the process documents, and added bookkeeping, CRM and other things on top. Now all the DataTalks.Club operations are run in this system. I call it [DataOps](https://github.com/DataTalksClub/dataops). 
 
 Like all the other tools, DataOps has an API and a CLI, so it integrates easily with the rest of the tools via Dapier, and my agents can use it for running day-to-day ops. 
 
@@ -323,7 +324,7 @@ That's about €130-145 per month, or €1,600-1,750 per year. So I save around 
 
 Here's the breakdown of the AWS costs:
 
-- DynamoDB is the biggest expense. In total? Almost all of it comes from DataOps reading its CRM and task tables. DataQnA's table costs about $0.10 per month, and the scheduler's about $0.01
+- DynamoDB is the biggest expense: about $15 in November, not counting the incident below. Almost all of it comes from DataOps reading its CRM and task tables. DataQnA's table costs about $0.10 per month, and the scheduler's about $0.01
 - Encryption keys and CloudWatch alarms cost a few dollars each. They're fixed and don't grow with usage
 - Lambda, which runs all the code, cost $0.02 for the whole of November. API Gateway cost $0.39
 - The dtcdev.click domain costs $3 per year, and its DNS zone $0.50 per month
@@ -343,7 +344,7 @@ Extra $7 is not a big deal. It could have been worse. But because I'm managing m
 
 ## Keeping apps manageable
 
-I have to manage a lot of different apps now. Just in this article I mentioned X of them, but there are more. 
+I have to manage a lot of different apps now. Just in this article I mentioned six of them, but there are more. 
 
 To keep it manageable I have a few shared resources.
 
