@@ -146,12 +146,12 @@ Around September, I got an email from the Slido team saying that my plan expires
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/slido-renewal-email.png" alt="Email from Slido: 'Your Slido Engage plan linked to your account expires today. To continue using Slido, simply go to your account and renew your plan now.' with a Renew now button and a note that the account will not renew automatically">
-  <figcaption>The email from Slido that made me replace it</figcaption>
+  <figcaption>The email from Slido that promted me to clone it</figcaption>
 </figure>
 
 I thought, "It's just a page with a QR code and a list of questions". One hour later I had a replacement. It was the easiest service to replace.
 
-I called it [DataQnA](https://github.com/DataTalksClub/dataqna). It works in the same way as Slido: Attendees join a room by link or QR code, ask questions and upvote the questions from others. I answer the top-ranked ones from a presentation view that I share on stream.
+I called it [DataQnA](https://github.com/DataTalksClub/dataqna). It works in the same way as Slido: attendees join a room by link or QR code, ask questions and upvote the questions from others. I answer the top-ranked ones from a presentation view that I share on stream.
 
 So it's a 100% clone of Slido but with better integration with my other tools.
 
@@ -170,43 +170,24 @@ I didn't need live polls, quizzes, word clouds and gamification, so I didn't imp
   <img src="../../assets/images/replacing-saas-tools/zapier-logo.png" alt="Zapier logo: an orange underscore followed by the word zapier in black">
 </figure>
 
-I used Zapier a lot for automating many parts of DataTalks.Club operations. But they charge per run, so I'd quickly hit my plan limits and had to scale many automations down. Still, it was quite convenient.
-
-I used it for:
+I used Zapier a lot for automating many parts of DataTalks.Club operations. It has been with me since 2020 as well. At the beginnign I got very exited about all these automatins, but soon I disovered that I very quicly hit the plan limits. So I had to scale many of my automations down, but I still used it for many things, incuding:
 
 - Reposting new YouTube videos to the announcements channel
 - A /todo command in my Telegram group that posted a task into a Google spreadsheet
 - Multiple invoice automations that saved invoices to Dropbox for my bookkeeping reports
 
-I tried to replace Zapier multiple times, but with no luck. At some point I tried n8n. It was good, but self-hosting it would cost around $30 per month, so it didn't make much sense.
+I tried to replace Zapier multiple times, but with no luck: other services in this space cost roughtly the same, and self-hosting open-source tools like n8n would be $30 per months too.
 
-That changed in July 2026, when I started building my own automation tool with coding agents.
+But in July 2026 I decided to ask my agents to reimplement Zapier. I'm very creative with names, so I called the alternative ["Dapier"](https://github.com/DataTalksClub/dapier).
 
-It's called [Dapier](https://github.com/DataTalksClub/dapier), and it runs on AWS serverless. Connectors turn external events into a common format, YAML workflows match those events, and actions call webhooks or my other tools. YouTube videos come in through push notifications, and emails come in through Relay.
+I knew that renting a server for hosting it would cost money, so I decided to run it completely serverless. It also integrates with Relay, so I can build email automations too. 
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/dapier-workflows.png" alt="Dapier Workflows page listing published workflows with their apps, latest run and an On toggle - for example 'Zoom → Upload to S3, hub session', 'Email to agents → Hub session', 'Render finished invoice → DataOps, upload to Dropbox', 'Email to invoice → Merge PDFs, DataOps +2 more' and 'Drive file created → Upload to S3'. Tabs for Workflows, Schedules, Hooks and Polls, with Import YAML and Export all buttons">
   <figcaption>The Dapier workflow list - each workflow is named after its trigger and actions, and can be imported and exported as YAML</figcaption>
 </figure>
 
-Workflows are YAML files, and I save one with `dapier workflows save file.yaml` and publish it with `dapier workflows publish`.
-
-This small workflow calls a webhook when a new file appears in Dropbox:
-
-```yaml
-id: new-dropbox-pdf
-enabled: true
-actions:
-  - type: webhook
-    url: https://example.com/hooks/new-file
-    secret_id: dapier/webhooks/example
-    timeout_seconds: 10
-trigger:
-  connector: dropbox
-  event: file.created
-```
-
-There's also a visual designer for the same workflows:
+I added a visual designer, but the actual workflows are stored in git as Yaml files.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/dapier-email-to-invoice.png" alt="Dapier workflow designer for 'Email to invoice → Merge PDFs, DataOps +2 more' in Canvas mode. The flow starts with 'Email arrives' (route equals invoice), then a Python code step, then an IF/ELSE condition on has_attachment, branching to a Date/time step and another Python code step. The side panel shows the email trigger and sample fields such as trigger.from, trigger.subject, trigger.s3 and trigger.dkim_signatures. Buttons for Duplicate, Test run, Publish draft and Revert, and a Canvas/YAML switch">
@@ -215,18 +196,11 @@ There's also a visual designer for the same workflows:
 
 All my Zapier automations now run through Dapier. The /todo command and the invoice automations changed on the way. With Zapier they wrote rows into a Google spreadsheet. Now they create tasks in my task tracker in DataOps. I cancelled Zapier.
 
-The YouTube repost is the simplest example. When a new video comes out, a message appears in our Slack announcements channel. This is how it looked with Zapier:
+The YouTube repost is the simplest example. When a new video comes out, a message appears in our Slack announcements channel. This is how it looked with Zapier (left) and how it looks now with Dapier (right):
 
 <figure>
-  <img src="../../assets/images/replacing-saas-tools/youtube-slack-zapier.png" alt="Slack message from the YouTube app with the Zapier icon: 'New video on our YouTube channel! Building an AI Platform: SDK Design, Model Routing, Vector Search & Evals - Suhas Suresha' with a link and the video preview">
-  <figcaption>Before: the new-video post in Slack, sent by Zapier</figcaption>
-</figure>
-
-And this is the same post sent by Dapier:
-
-<figure>
-  <img src="../../assets/images/replacing-saas-tools/youtube-slack-dapier.png" alt="Slack message from the YouTube app with a tomato icon: 'New video on our YouTube channel! Navigating the Maze of Production Machine Learning - Miguel Otero Pedrido @TheNeuralMaze' with a link and the video preview">
-  <figcaption>After: the same post, now sent by Dapier</figcaption>
+  <img src="../../assets/images/replacing-saas-tools/youtube-slack-before-after.png" alt="Two Slack messages side by side from the YouTube app. Left, with the Zapier icon: 'New video on our YouTube channel! Building an AI Platform: SDK Design, Model Routing, Vector Search & Evals' with a link and the video preview. Right, with a tomato icon for Dapier: 'New video on our YouTube channel! Navigating the Maze of Production Machine Learning' with a link and the video preview">
+  <figcaption>The new-video post in Slack: sent by Zapier before (left) and by Dapier now (right)</figcaption>
 </figure>
 
 Telegram shows the difference best. Zapier has a basic Telegram integration, but my workflows need more than "new message" and "send message".
