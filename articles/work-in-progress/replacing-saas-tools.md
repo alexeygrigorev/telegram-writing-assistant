@@ -70,7 +70,9 @@ I still haven't fully migrated the Slack invite form, but I'm rebuilding the Dat
 
 ## MailChimp
 
-TODO add logo
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/mailchimp-logo.png" alt="MailChimp logo: the Freddie chimp mascot and the word mailchimp on a yellow background">
+</figure>
 
 MailChimp allowed me to grow DataTalks.Club from 0 to more than 130,000 subscribers in the newsletter. 
 
