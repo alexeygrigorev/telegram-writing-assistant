@@ -264,14 +264,14 @@ I use a simple electronic signature - eIDAS, the EU regulation on electronic sig
   <img src="../../assets/images/replacing-saas-tools/trello-logo.png" alt="Trello logo: a blue board icon next to the word Trello in blue script">
 </figure>
 
-All the operational work in DataTalks.Club was managed in Trello. Every newsletter, podcast, webinar and book of the week was a card, created from a template card and moved through the columns:
+All the operational work in DataTalks.Club was managed in Trello. Every newsletter, podcast, webinar and book of the week was a card, created from a template card and moved through the columns. 
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/trello-board.png" alt="DataTalks.Club Trello board with columns Templates (11), Preparation (8), Announced (1), After event (0) and Done (105). Template cards for the weekly newsletter, book of the week, podcast and webinar; cards like '[Podcast] 2026-SEP-07 - Topic - Brett Coleman', '[Webinar] 2026-SEP-15 - Topic - Irina Krotova' and '[Newsletter] Weekly email #311 (11 JAN 2027) - Snowplow' with checklist counts such as 8/42 and 0/15">
   <figcaption>The DataTalks.Club Trello board: template cards on the left, then each event moving from Preparation to Done</figcaption>
 </figure>
 
-Each card had a description with links to the process documents and a checklist of steps:
+Inside each card, we have a description with links to the process documents and a bunch of checklist.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/trello-card.png" alt="Trello card '[Webinar] 2026-SEPT-07-Topic- Daan Di Scala' in the Announced column, with links to process documents, the guest email blurred, Luma, Meetup and YouTube links marked TODO, a 'Reach out to guest' checklist at 60%, and an activity log of checklist items completed by the operations manager, each linking to a Google Doc">
@@ -295,6 +295,13 @@ The tracker does a few things Trello couldn't:
 - When an event or a podcast release date moves, the open tasks move with it
 - Agents use the same API as the UI, plus the `dataops` CLI and an MCP server
 - Emails, the /todo command and other sources land in an intake queue, so nobody copies them over by hand
+
+The tasks from all the cards end up in one work queue, sorted by urgency. I can filter it by who does the work and by what access a task needs:
+
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/dataops-work-queue.png" alt="DataOps Work Queue filtered to one assignee, showing 25 of 64 actionable tasks, most urgent first. Filters for Assignee, Needs (any resource) and Browser (any execution need). Each row shows where the task comes from (a workshop, a newsletter issue, a podcast, a sponsor or a course cohort launch), the task itself, notes like 'Waiting for Alexey', and how late it is">
+  <figcaption>The DataOps work queue: every open task from every card in one list, most urgent first</figcaption>
+</figure>
 
 The CRM data I moved from Airtable became pipelines here too:
 
