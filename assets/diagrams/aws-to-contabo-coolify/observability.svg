@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="500" viewBox="0 0 1300 500" role="img" aria-labelledby="title desc">
+  <title id="title">The monitoring stack</title>
+  <desc id="desc">Instead of five separate tools, Vector ships logs and metrics from the app containers into one observability container with VictoriaMetrics and VictoriaLogs, and alerts come from the metrics.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#7c3aed"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#2563eb"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#c2410c"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#15803d"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#dc2626"/></marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+        <path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10 20h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+    <symbol id="icon-collector" viewBox="0 0 24 24">
+        <path d="M3 6h5M3 12h5M3 18h5M16 6h5M16 12h5M16 18h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="8" y="4" width="8" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M10.5 8h3M10.5 12h3M10.5 16h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+    <symbol id="icon-container" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M7 5v14M12 5v14M17 5v14" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+    <symbol id="icon-document" viewBox="0 0 24 24">
+        <path d="M6 2h8l4 4v16H6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v5h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+    <symbol id="icon-observability" viewBox="0 0 24 24">
+        <rect x="2" y="3" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M6 13v-3M10 13V7M14 13V9M7 21h7M10.5 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="18" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="18" cy="15" r="1" fill="currentColor"/>
+        <path d="m21 18 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+    <style>
+      text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      symbol [stroke] { vector-effect: non-scaling-stroke; }
+      .node rect { stroke-width: 2; }
+      .node-boundary rect { stroke-width: 2; stroke-dasharray: 8 8; }
+      .boundary-title { font-size: 16px; font-weight: 750; text-anchor: start; }
+      .node-title { font-weight: 750; text-anchor: middle; }
+      .node-title.icon-copy { text-anchor: start; }
+      .node-subtitle { font-weight: 500; fill: #475569; text-anchor: middle; }
+      .eyebrow { font-weight: 750; letter-spacing: 1px; fill: #475569; text-anchor: middle; }
+      .mention-icon { font-size: 27px; font-weight: 750; text-anchor: middle; }
+      .standalone-mention { font-size: 52px; font-weight: 750; text-anchor: middle; }
+      .icon-node-title { font-size: 16px; font-weight: 750; text-anchor: middle; }
+      .edge { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+      .edge-label rect { stroke-width: 2; }
+      .edge-label text { font-size: 14px; font-weight: 750; text-anchor: middle; dominant-baseline: central; }
+      .divider { stroke: #cbd5e1; stroke-width: 2; stroke-dasharray: 6 8; stroke-linecap: round; }
+      .center-annotation { fill: #f1f5f9; stroke: none; }
+      .center-title { font-weight: 800; letter-spacing: 0.08em; fill: #334155; text-anchor: middle; }
+      .center-detail { font-weight: 600; fill: #475569; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1300" height="500" fill="#ffffff"/>
+
+  <g class="node-boundary node-blue" transform="translate(700 50)">
+    <rect width="280" height="406" rx="22" fill="none" stroke="#2563eb"/>
+    <text class="boundary-title" x="20" y="31">One container</text>
+  </g>
+  <path class="edge" d="M280 268L340 268" stroke="#64748b" marker-end="url(#arrow-gray)"/>
+  <path class="edge-boundary-halo" d="M580 268H650V158H720" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="edge" d="M580 268H650V158H720" stroke="#64748b" marker-end="url(#arrow-gray)"/>
+  <path class="edge-boundary-halo" d="M580 268H650V378H720" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="edge" d="M580 268H650V378H720" stroke="#64748b" marker-end="url(#arrow-gray)"/>
+  <path class="edge-boundary-halo" d="M960 158L1020 158" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="edge" d="M960 158L1020 158" stroke="#64748b" marker-end="url(#arrow-gray)"/>
+
+  <g class="node node-amber" transform="translate(40 220)" filter="url(#shadow)">
+    <rect width="240" height="96" rx="18" fill="#fff7ed" stroke="#c2410c"/>
+    <use href="#icon-container" x="16" y="18" width="34" height="34" color="#c2410c"/>
+    <text class="node-title icon-copy" x="62" y="41.48" font-size="18">App containers</text>
+    <text class="node-subtitle" x="120" y="73" font-size="16">Logs and metrics</text>
+  </g>
+  <g class="node node-purple" transform="translate(340 220)" filter="url(#shadow)">
+    <rect width="240" height="96" rx="18" fill="#f5f3ff" stroke="#7c3aed"/>
+    <use href="#icon-collector" x="16" y="18" width="34" height="34" color="#7c3aed"/>
+    <text class="node-title icon-copy" x="62" y="41.48" font-size="18">Vector</text>
+    <text class="node-subtitle" x="120" y="73" font-size="16">Ships logs and metrics</text>
+  </g>
+  <g class="node node-green" transform="translate(720 110)" filter="url(#shadow)">
+    <rect width="240" height="96" rx="18" fill="#ecfdf5" stroke="#15803d"/>
+    <use href="#icon-observability" x="16" y="18" width="34" height="34" color="#15803d"/>
+    <text class="node-title icon-copy" x="62" y="41.48" font-size="18">VictoriaMetrics</text>
+    <text class="node-subtitle" x="120" y="73" font-size="16">Metrics</text>
+  </g>
+  <g class="node node-green" transform="translate(720 330)" filter="url(#shadow)">
+    <rect width="240" height="96" rx="18" fill="#ecfdf5" stroke="#15803d"/>
+    <use href="#icon-document" x="16" y="18" width="34" height="34" color="#15803d"/>
+    <text class="node-title icon-copy" x="62" y="41.48" font-size="18">VictoriaLogs</text>
+    <text class="node-subtitle" x="120" y="73" font-size="16">Logs</text>
+  </g>
+  <g class="node node-red" transform="translate(1020 110)" filter="url(#shadow)">
+    <rect width="240" height="96" rx="18" fill="#fef2f2" stroke="#dc2626"/>
+    <use href="#icon-alert" x="16" y="18" width="34" height="34" color="#dc2626"/>
+    <text class="node-title icon-copy" x="62" y="41.48" font-size="18">Alert email</text>
+    <text class="node-subtitle" x="120" y="73" font-size="16">To me and the agent</text>
+  </g>
+</svg>

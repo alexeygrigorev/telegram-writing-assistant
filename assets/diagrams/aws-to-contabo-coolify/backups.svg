@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="480" viewBox="0 0 1240 480" role="img" aria-labelledby="title desc">
+  <title id="title">Backups and restore checks</title>
+  <desc id="desc">Every database is copied off the server in two ways, a nightly dump and continuous WAL archiving, and a weekly drill restores the dumps. Monitoring alerts when a copy gets too old or a restore fails.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#7c3aed"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#2563eb"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#c2410c"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#15803d"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#dc2626"/></marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+        <path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10 20h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m7.5 12 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    <symbol id="icon-database" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M4 5v7c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12v7c0 1.66 3.58 3 8 3s8-1.34 8-3v-7" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+    <symbol id="icon-document" viewBox="0 0 24 24">
+        <path d="M6 2h8l4 4v16H6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v5h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+    <symbol id="icon-queue" viewBox="0 0 56 28">
+        <path d="M5 8h46M5 20h46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M5 8C.3 8 .3 20 5 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <ellipse cx="51" cy="14" rx="3.5" ry="6" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="1.8"/>
+      </symbol>
+    <symbol id="icon-volume" viewBox="0 0 24 24">
+        <path d="M3 4h18v16H3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M6 9h12M6 14h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="17" cy="14" r="1.2" fill="currentColor"/>
+      </symbol>
+    <style>
+      text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      symbol [stroke] { vector-effect: non-scaling-stroke; }
+      .node rect { stroke-width: 2; }
+      .node-boundary rect { stroke-width: 2; stroke-dasharray: 8 8; }
+      .boundary-title { font-size: 16px; font-weight: 750; text-anchor: start; }
+      .node-title { font-weight: 750; text-anchor: middle; }
+      .node-title.icon-copy { text-anchor: start; }
+      .node-subtitle { font-weight: 500; fill: #475569; text-anchor: middle; }
+      .eyebrow { font-weight: 750; letter-spacing: 1px; fill: #475569; text-anchor: middle; }
+      .mention-icon { font-size: 27px; font-weight: 750; text-anchor: middle; }
+      .standalone-mention { font-size: 52px; font-weight: 750; text-anchor: middle; }
+      .icon-node-title { font-size: 16px; font-weight: 750; text-anchor: middle; }
+      .edge { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+      .edge-label rect { stroke-width: 2; }
+      .edge-label text { font-size: 14px; font-weight: 750; text-anchor: middle; dominant-baseline: central; }
+      .divider { stroke: #cbd5e1; stroke-width: 2; stroke-dasharray: 6 8; stroke-linecap: round; }
+      .center-annotation { fill: #f1f5f9; stroke: none; }
+      .center-title { font-weight: 800; letter-spacing: 0.08em; fill: #334155; text-anchor: middle; }
+      .center-detail { font-weight: 600; fill: #475569; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1240" height="480" fill="#ffffff"/>
+
+  <path class="edge" d="M280 248H310V128H340" stroke="#64748b" marker-end="url(#arrow-gray)"/>
+  <path class="edge" d="M280 248H310V368H340" stroke="#64748b" marker-end="url(#arrow-gray)"/>
+  <path class="edge" d="M580 128H610V248H640" stroke="#64748b" marker-end="url(#arrow-gray)"/>
+  <path class="edge" d="M580 368H610V248H640" stroke="#64748b" marker-end="url(#arrow-gray)"/>
+  <path class="edge" d="M880 248H910V128H940" stroke="#64748b" marker-end="url(#arrow-gray)"/>
+  <path class="edge" d="M880 248H910V368H940" stroke="#64748b" stroke-dasharray="8 8" marker-end="url(#arrow-gray)"/>
+  <path class="edge" d="M1060 176L1060 320" stroke="#64748b" stroke-dasharray="8 8" marker-end="url(#arrow-gray)"/>
+
+  <g class="node node-green" transform="translate(40 200)" filter="url(#shadow)">
+    <rect width="240" height="96" rx="18" fill="#ecfdf5" stroke="#15803d"/>
+    <use href="#icon-database" x="16" y="18" width="34" height="34" color="#15803d"/>
+    <text class="node-title icon-copy" x="62" y="41.12" font-size="17">Postgres</text>
+    <text class="node-subtitle" x="120" y="73" font-size="16">Four databases</text>
+  </g>
+  <g class="node node-amber" transform="translate(340 80)" filter="url(#shadow)">
+    <rect width="240" height="96" rx="18" fill="#fff7ed" stroke="#c2410c"/>
+    <use href="#icon-document" x="16" y="18" width="34" height="34" color="#c2410c"/>
+    <text class="node-title icon-copy" x="62" y="41.12" font-size="17">Nightly dump</text>
+    <text class="node-subtitle" x="120" y="73" font-size="16">Full copy</text>
+  </g>
+  <g class="node node-amber" transform="translate(340 320)" filter="url(#shadow)">
+    <rect width="240" height="96" rx="18" fill="#fff7ed" stroke="#c2410c"/>
+    <use href="#icon-queue" x="16" y="18" width="34" height="34" color="#c2410c"/>
+    <text class="node-title icon-copy" x="62" y="41.12" font-size="17">WAL archive</text>
+    <text class="node-subtitle" x="120" y="73" font-size="16">Every few minutes</text>
+  </g>
+  <g class="node node-green" transform="translate(640 200)" filter="url(#shadow)">
+    <rect width="240" height="96" rx="18" fill="#ecfdf5" stroke="#15803d"/>
+    <use href="#icon-volume" x="16" y="18" width="34" height="34" color="#15803d"/>
+    <text class="node-title icon-copy" x="62" y="41.12" font-size="17">S3 + Storagebox</text>
+    <text class="node-subtitle" x="120" y="73" font-size="16">Off-server copies</text>
+  </g>
+  <g class="node node-purple" transform="translate(940 80)" filter="url(#shadow)">
+    <rect width="240" height="96" rx="18" fill="#f5f3ff" stroke="#7c3aed"/>
+    <use href="#icon-check" x="16" y="18" width="34" height="34" color="#7c3aed"/>
+    <text class="node-title icon-copy" x="62" y="41.12" font-size="17">Restore drill</text>
+    <text class="node-subtitle" x="120" y="73" font-size="16">Weekly, every dump</text>
+  </g>
+  <g class="node node-red" transform="translate(940 320)" filter="url(#shadow)">
+    <rect width="240" height="96" rx="18" fill="#fef2f2" stroke="#dc2626"/>
+    <use href="#icon-alert" x="16" y="18" width="34" height="34" color="#dc2626"/>
+    <text class="node-title icon-copy" x="62" y="41.12" font-size="17">Alert</text>
+    <text class="node-subtitle" x="120" y="73" font-size="16">Too old or failed</text>
+  </g>
+</svg>

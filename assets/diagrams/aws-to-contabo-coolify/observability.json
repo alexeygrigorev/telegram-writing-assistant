@@ -1,0 +1,89 @@
+{
+  "title": "The monitoring stack",
+  "description": "Instead of five separate tools, Vector ships logs and metrics from the app containers into one observability container with VictoriaMetrics and VictoriaLogs, and alerts come from the metrics.",
+  "canvas": {
+    "width": 1300,
+    "height": 500
+  },
+  "layout": {
+    "type": "manual",
+    "card_width": 240,
+    "card_height": 96
+  },
+  "nodes": [
+    {
+      "id": "apps",
+      "title": "App containers",
+      "subtitle": "Logs and metrics",
+      "icon": "container",
+      "color": "amber",
+      "x": 40,
+      "y": 220
+    },
+    {
+      "id": "vector",
+      "title": "Vector",
+      "subtitle": "Ships logs and metrics",
+      "icon": "collector",
+      "color": "purple",
+      "x": 340,
+      "y": 220
+    },
+    {
+      "id": "box",
+      "variant": "boundary",
+      "title": "One container",
+      "contains": [
+        "vm",
+        "vl"
+      ]
+    },
+    {
+      "id": "vm",
+      "title": "VictoriaMetrics",
+      "subtitle": "Metrics",
+      "icon": "observability",
+      "color": "green",
+      "x": 720,
+      "y": 110
+    },
+    {
+      "id": "vl",
+      "title": "VictoriaLogs",
+      "subtitle": "Logs",
+      "icon": "document",
+      "color": "green",
+      "x": 720,
+      "y": 330
+    },
+    {
+      "id": "alert",
+      "title": "Alert email",
+      "subtitle": "To me and the agent",
+      "icon": "alert",
+      "color": "red",
+      "x": 1020,
+      "y": 110
+    }
+  ],
+  "edges": [
+    {
+      "from": "apps",
+      "to": "vector"
+    },
+    {
+      "from": "vector",
+      "to": "vm",
+      "route": "orthogonal"
+    },
+    {
+      "from": "vector",
+      "to": "vl",
+      "route": "orthogonal"
+    },
+    {
+      "from": "vm",
+      "to": "alert"
+    }
+  ]
+}

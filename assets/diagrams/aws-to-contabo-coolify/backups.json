@@ -1,0 +1,23 @@
+{
+  "title": "Backups and restore checks",
+  "description": "Every database is copied off the server in two ways, a nightly dump and continuous WAL archiving, and a weekly drill restores the dumps. Monitoring alerts when a copy gets too old or a restore fails.",
+  "canvas": {"width": 1240, "height": 480},
+  "layout": {"type": "manual", "card_width": 240, "card_height": 96},
+  "nodes": [
+    {"id": "pg", "title": "Postgres", "subtitle": "Four databases", "icon": "database", "color": "green", "x": 40, "y": 200},
+    {"id": "dump", "title": "Nightly dump", "subtitle": "Full copy", "icon": "document", "color": "amber", "x": 340, "y": 80},
+    {"id": "wal", "title": "WAL archive", "subtitle": "Every few minutes", "icon": "queue", "color": "amber", "x": 340, "y": 320},
+    {"id": "s3", "title": "S3 + Storagebox", "subtitle": "Off-server copies", "icon": "volume", "color": "green", "x": 640, "y": 200},
+    {"id": "drill", "title": "Restore drill", "subtitle": "Weekly, every dump", "icon": "check", "color": "purple", "x": 940, "y": 80},
+    {"id": "alert", "title": "Alert", "subtitle": "Too old or failed", "icon": "alert", "color": "red", "x": 940, "y": 320}
+  ],
+  "edges": [
+    {"from": "pg", "to": "dump", "route": "orthogonal"},
+    {"from": "pg", "to": "wal", "route": "orthogonal"},
+    {"from": "dump", "to": "s3", "route": "orthogonal"},
+    {"from": "wal", "to": "s3", "route": "orthogonal"},
+    {"from": "s3", "to": "drill", "route": "orthogonal"},
+    {"from": "s3", "to": "alert", "route": "orthogonal", "dashed": true},
+    {"from": "drill", "to": "alert", "dashed": true}
+  ]
+}

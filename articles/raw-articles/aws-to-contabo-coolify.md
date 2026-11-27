@@ -1,6 +1,6 @@
 ---
 title: "AI Migrated My Apps from AWS to Bare Metal and Now I Pay 63% Less"
-subtitle: "How I migrated from AWS to Contabo from my phone while travelling in China"
+subtitle: "How I moved from AWS to Contabo from my phone while travelling in China"
 ---
 
 On October 21, I received an email from AWS saying that I had spent more than $500. My cloud bill was growing more and more, and on that day I decided to do something about it.
@@ -79,6 +79,11 @@ Next I looked into the production account. With $455.50 for October 1 to 21, the
 - EC2 instances: $7
 - KMS: $3
 - + Tax: $73
+
+<figure>
+  <img src="../../assets/images/aws-to-contabo-coolify/october-aws-bill.png" alt="Pie chart of the main AWS account for October 1 to 21, 2026, $455.50 in total: RDS databases $159.67 (35%), tax $72.73 (16%), load balancers $63.50 (14%), containers on ECS and EC2 $43.42 (10%), Business Support+ $31.61 (7%), NAT and other EC2 $27.16 (6%), public IPv4 $19.59 (4%), everything else $37.82 (8%)">
+  <figcaption>Where the October AWS money went: the containers running the apps were only 10% of it</figcaption>
+</figure>
 
 It was only 2/3 of the month and AWS was projecting $650-$700 by the end of October.
 
@@ -198,6 +203,11 @@ First the agents recommended the usual Grafana + Prometheus + Loki + Tempo + Ale
 
 So I asked AI to implement a simple one-container approach, and it used [VictoriaMetrics](https://victoriametrics.com/), [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/), and configured [Vector](https://vector.dev/) to ship logs and metrics into them. I use vmui, the built-in VictoriaMetrics web UI, for day-to-day checks. I put all the setup into [alexeygrigorev/coolify-observability](https://github.com/alexeygrigorev/coolify-observability).
 
+<figure>
+  <img src="../../assets/images/aws-to-contabo-coolify/observability.png" alt="Diagram: app containers send logs and metrics to Vector, which ships metrics to VictoriaMetrics and logs to VictoriaLogs, both inside one container. VictoriaMetrics triggers the alert email to me and the agent">
+  <figcaption>The whole monitoring stack: Vector plus one container with VictoriaMetrics and VictoriaLogs</figcaption>
+</figure>
+
 Once the stack was installed and alerts configured, I started getting them to my email. But my agent was also getting a copy, waking up and fixing the problem. This feedback loop was especially useful on the first days when the apps weren't working properly. It would immediately react to the problems and stabilize the setup.
 
 <figure>
@@ -216,6 +226,11 @@ If a backup job doesn't get triggered or the number of rows in the export is too
 I also learned that thinking that you have a backup is not enough, you also need to make sure that these backups can be used. So there's another job that I run weekly: we check how long it takes to restore a Postgres dump. On real data, it takes about 26 seconds.
 
 If this job doesn't get triggered, the monitoring system detects that too and fires an alert.
+
+<figure>
+  <img src="../../assets/images/aws-to-contabo-coolify/backups.png" alt="Diagram: Postgres with four databases is copied off the server in two ways, a nightly full dump and a WAL archive every few minutes, both going to S3 and a Storagebox. A weekly restore drill restores every dump. An alert fires when a copy is too old or a restore fails">
+  <figcaption>Two kinds of backups, a weekly restore drill, and an alert when either one goes wrong</figcaption>
+</figure>
 
 ## Problems
 
