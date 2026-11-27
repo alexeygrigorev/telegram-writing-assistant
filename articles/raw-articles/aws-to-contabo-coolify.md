@@ -22,9 +22,18 @@ Among other things, I had there:
 
 Each of these apps had both dev and prod environments. I used ECS as the container orchestrator for running these apps and RDS as the managed database.
 
-With this setup, each service cost around $150/month:
+With this setup, each app cost about $160 per month on average. I took the October 1 to 21 bill of the main account, scaled it to a full month and split it across the four apps.
 
-- TODO show the breakdown
+This is what each app cost per month:
+
+- Database (RDS): $57
+- Load balancer: $23
+- Containers (ECS and EC2): $15
+- NAT gateway, storage and other EC2 costs: $10
+- Public IPv4 addresses: $7
+- WAF, secrets and keys: $9
+- AWS support plan: $11
+- Tax: $26
 
 I moved all this to 2 VPS servers, costing €35 per month each, or €70 in total.
 
@@ -77,7 +86,7 @@ Public IPv4 was $20. Each public IP costs $3.60/month and I had 8 of them: for l
 
 Business Support+ comes from the night [I dropped our production database](https://aishippingblog.com/p/how-i-dropped-our-production-database). I upgraded to get faster help from AWS and for now I still keep it.
 
-Each service contributed a lot. Even though I don't pay a lot for ECS containers (TODO figure), we add load balancers, firewal and secrets on top, so it becomes .... And of course we also need RDS, which is additional X. 
+Each service contributed a lot. I didn't pay a lot for ECS containers, about $53 per month for all apps. But we add load balancers, public IP addresses, firewall and secrets on top, and it becomes about $200 per month. And of course we also need RDS, which is an additional $230 per month.
 
 Also when I dropped the database, I made sure I have backups in all possible places. One of these places was S3. Every day I'd create an RDS snapshot and then export it to S3, which cost around $1 per day or $30 per month.
 
@@ -94,19 +103,19 @@ So I gave my agents this task:
 
 The load balancers were quite annoying. I needed them for zero-downtime deployment: when I roll out a new version, ECS would spin up a new container, wait till it becomes healthy, and only then route traffic to it. After that it can safely kill the container with the previous version.
 
-But apart from that, there was no load to balance, and the cost of each is X TODO (expralopate). I had 3, so it was 3x/month. Plus each ELB also needs a public IP address, so it would add Y to it. Very annoying.
+But apart from that, there was no load to balance, and each one cost about $30 per month. I had 3, so it was about $90 per month. Plus each load balancer also needs public IP addresses, one per availability zone, which adds about $7 per month for each. Very annoying.
 
 So I thought: what if we replace them with a single nginx server?
 
 
 
-## Bare metal (TODO think if we should replae it with something else)
+## Bare metal
 
-At the same time I remember that I read that some company (basecamp?) moved from cloud to bare metal and saved a lot of money.
+At the same time, I remembered reading about 37signals, the company behind Basecamp and HEY. They moved from the cloud to their own servers and [expect to save more than $10 million over five years](https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd).
 
 I had some concerns about managing the database myself.
 
-And actually I realized that I pay only XX/month for my dedicated server on Hetzner. TODO list specs.
+And actually I realized that I pay only about €30 per month for my dedicated server on Hetzner. It has an AMD Ryzen 5 3600 with 6 cores and 12 threads, 64 GB of RAM and two 512 GB NVMe disks.
 
 It's quite a powerful machine - much better than the containers I used for hosting the apps. So I asked AI if all these services would fit a machine like that. It said yes, with room to spare.
 
@@ -114,7 +123,7 @@ My main concern with bare metal was running the database for that, but then I re
 
 So I decided to explore the bare metal option.
 
-The problem was that I rented this machine in January 2026 and pay X/month for that. You can't find prices like that anymore. I definitely didn't want to pay Y/mo (current price), so I wanted to find a cheaper alternative.
+The problem was that I rented this machine in January 2026 and pay about €30 per month for it. You can't find prices like that anymore. I definitely didn't want to pay Y/mo (current price), so I wanted to find a cheaper alternative.
 
 So I asked the agents to look for hosting alternatives. I created a Revolut card with a limit of €100 per month and gave them a task - find two machines with 64 GB RAM each with a budget of €70-80. If it was 4 machines with 32 GB each, it would also work for me.
 
@@ -123,6 +132,8 @@ I went to bed and asked the agents to be ready by the next morning, China time.
 In the end, they picked two Cloud VPS 16 instances from [Contabo](https://contabo.com/), each with 16 cores and 64 GB of RAM. The promo price was about €29.60 each, and the total came to €70.44 per month including VAT.
 
 This price already includes the machines and IP addresses, so I didn't need to pay for anything extra like load balancers.
+
+Technically, these are virtual servers, not bare metal. But the billing works the same way: I pay a fixed monthly price for the whole machine.
 
 
 ## Coolify
@@ -214,7 +225,7 @@ I have no idea what most of them even mean, so it's good that they were addresse
 
 But there were two noticeable problems where I had to intervene. The first was that the websites were serving dummy data for some time. Luckily I noticed that, and asked to fix it. But the users noticed it too and I had a few emails asking about missing data.
 
-Another one was the deployment. It wasn't zero-downtime: initially when we deployed I'd get 503 alerts and the dev agent would brush them off (todo find the corret word ) saying it was a deployment. So I asked for a proper zero-downtime setup like we had with ELB and ECS, and then it stopped happening.
+Another one was the deployment. It wasn't zero-downtime: initially when we deployed I'd get 503 alerts and the dev agent would dismiss them, saying it was a deployment. So I asked for a proper zero-downtime setup like we had with ELB and ECS, and then it stopped happening.
 
 ## The costs before and after
 
@@ -228,7 +239,11 @@ This is the daily cost of the main AWS account around the cutover:
 - October 24 to 31: between $2.36 and $3.74 per day
 - November 2 to 26: between $2.58 and $5.40 per day, $3.78 on average
 
-TODO turn it into a graph
+<figure>
+  <img src="../../assets/images/aws-to-contabo-coolify/daily-aws-cost.png" alt="Bar chart of the daily cost of the main AWS account from October 2 to November 26, 2026. Before the October 22 cutover, days cost between $16 and $21. After it, most days cost between $2.30 and $5.40, with three grey spikes on November 9, 16 and 23 at $16, $31 and $18 from Relay's email campaigns">
+  <figcaption>Daily cost of the main AWS account before and after the move. The grey bars are Relay's Monday email campaigns</figcaption>
+  <!-- Rendered from Cost Explorer daily UnblendedCost, main account, queried 2026-11-27. First day of each month left out -->
+</figure>
 
 Of course we need to add €70 per month on top of that for Contabo.
 
@@ -260,7 +275,7 @@ Business Support+ costs $29/month. I'm still thinking if I should keep it or not
 
 Also, I have to pay for RDS backups. I was very obsessed with creating backups - you'd be too if you dropped a production database. So obsessed that I created literally undeletable RDS backups. Some of these backups have a 90-day retention policy, and that costs around $1.27 per day. The latest ones are from October 22, so I'll have to pay for them until January 20 when they expire.
 
-Route 53 also grew. Before it was little (how much?), but now much more.  DNS queries cost about $0.40 per day before and after the move. TODO explain what it is 
+Route 53, the AWS DNS service, also grew. Until November 10, it cost about $0.40 per day, almost all of it for DNS queries. The queries cost the same before and after the move. On November 11, we added Route 53 health checks, which check from AWS that our sites respond. They cost about $0.67 per day, so Route 53 now costs between $1.00 and $1.40 per day.
 
 I'll keep using AWS for:
 
@@ -269,13 +284,11 @@ I'll keep using AWS for:
 - Route 53 DNS and the CloudFront distribution in front of Relay
 
 
-## 
+## Results
 
-Now on a regular day my bills went down from $17.25 to about $3.78 on AWS plus $2.60 for Contabo. That's X% reduction (Todo)
+Now on a regular day, my bills went down from $17.25 to about $3.78 on AWS plus $2.60 for Contabo. That's $6.38 per day in total, a 63% reduction.
 
 I also did most of this work from my phone by talking to my dev assistant. The assistant can connect to my Hetzner and create an agent session there, and then watch it complete. It can also receive email, including alerts, and quickly iterate. Setting the alerts from the very beginning and making the agent handle them was one of the most important parts of making this migration possible. 
 
 And I had a lot of certainty in my backups. I was very certain I can recover my data if things go wrong, so I was not afraid to let agents handle this completely when I didn't even have access to my computer, and the phone internet connection was great too. In the worst case, I'd re-route the traffic back to AWS and finish the migration when I'm back home in front of the computer. But I didn't need any of that and the migration went smoothly. Most of you didn't even notice any changes.
-
-TODO finish?
 
