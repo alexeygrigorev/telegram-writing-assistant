@@ -215,6 +215,20 @@ There's also a visual designer for the same workflows:
 
 All my Zapier automations now run through Dapier. The /todo command and the invoice automations changed on the way. With Zapier they wrote rows into a Google spreadsheet. Now they create tasks in my task tracker in DataOps. I cancelled Zapier.
 
+The YouTube repost is the simplest example. When a new video comes out, a message appears in our Slack announcements channel. This is how it looked with Zapier:
+
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/youtube-slack-zapier.png" alt="Slack message from the YouTube app with the Zapier icon: 'New video on our YouTube channel! Building an AI Platform: SDK Design, Model Routing, Vector Search & Evals - Suhas Suresha' with a link and the video preview">
+  <figcaption>Before: the new-video post in Slack, sent by Zapier</figcaption>
+</figure>
+
+And this is the same post sent by Dapier:
+
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/youtube-slack-dapier.png" alt="Slack message from the YouTube app with a tomato icon: 'New video on our YouTube channel! Navigating the Maze of Production Machine Learning - Miguel Otero Pedrido @TheNeuralMaze' with a link and the video preview">
+  <figcaption>After: the same post, now sent by Dapier</figcaption>
+</figure>
+
 Telegram shows the difference best. Zapier has a basic Telegram integration, but my workflows need more than "new message" and "send message".
 
 With Dapier, my Telegram workflows can do this:
