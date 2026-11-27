@@ -271,7 +271,7 @@ I used DocuSign for contracts: freelancer agreements and sponsor contracts. I ha
 
 Contracts are signed inside [DataOps](https://github.com/DataTalksClub/dataops). This has worked since early November 2026. DataOps creates a contract from a sponsor deal, emails the signers in order and keeps the signed document with the deal.
 
-This one wasn't about money. DocuSign Personal costs €9 per month, and at my volume that's probably cheaper than building and maintaining my own signing flow. I built it because I wanted the contract connected to the deal, without a second service to keep in sync.
+The subscription was inconvenient, because I had to pay for DocuSign every month, even in months when I didn't sign anything. I'd much rather pay per contract than for a subscription. With DataOps, I don't pay anything extra for signing. And I keep the contract next to the deal, without a second service to keep in sync.
 
 DataOps uses a simple electronic signature under eIDAS, the EU regulation on electronic signatures. If a sponsor or the law ever needs a stronger signature, I'll go back to a provider for that case.
 
