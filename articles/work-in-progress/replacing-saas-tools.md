@@ -357,27 +357,11 @@ Initially all my apps were different, so I'd spend time polishing the designs fo
 
 Another one is the shared single sign-on service that I use for all the apps. I can log in only using a Google account from a verified `@datatalks.club` address. It has two parts: the web part for signing in and the device flow part for making sure I can authenticate all the CLI tools. 
 
-## Final thoughts
+## Saving money and time
 
-I started this to save money, and I did: around €8k per year. But the bigger win turned out to be time, because all these tools are now part of one flow.
+I started replacing these tools because I wanted to save money. But now all these tools are a part of one flow, so I'm also saving a lot of time. 
 
-This is what happens for a podcast episode:
+And it's probably a difficult time for SaaS businesses. Anyone with access to AI can rebuild an app in one afternoon, unless it has a real moat, like infra that's expensive to run (Loom), network effect and reliability (Zoom), or access to the community (Meetup).
 
-- The guest gets a card in DataOps
-- The calendar invite goes out through Dapier
-- Questions from the audience come in through DataQnA
-- The newsletter announcing the episode goes out through Relay
+And if you're paying for a SaaS subscription, check if it's something you can easily replace. That's actually quite fun.
 
-Before, I had to copy things between six different products by hand.
-
-My agents use these tools more than I do. They work through the CLIs and APIs, and I mostly check the results. With SaaS products, I was always limited by what the vendor decided to expose.
-
-I think it's a difficult time for SaaS businesses. Many products are just a form, a list or a simple workflow. Anyone with a coding agent can now rebuild the part they need in an afternoon. A SaaS product now needs a real moat.
-
-The services that are hard to replace are protected by expensive infrastructure, network effects or reputation:
-
-- Infrastructure that's expensive to run, like video in Loom and Zoom
-- A network effect, like people discovering events on Meetup
-- Reputation that takes years to build, like MailChimp's deliverability
-
-If you're paying for a SaaS subscription that sends you a renewal email soon, check if it's one of the easy ones. Subscribe to see what I replace next.
