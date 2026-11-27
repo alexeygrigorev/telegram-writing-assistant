@@ -78,7 +78,7 @@ MailChimp allowed me to grow DataTalks.Club from 0 to more than 130,000 subscrib
 
 When you register in DataTalks.Club, you enter your email and get the invite to Slack in your inbox. Since September 2020 till the middle of November 2026 this part was automated with MailChimp. 
 
-Even the very first web page for DTC was created on MailChimp
+Even the very first web page for DTC was created on MailChimp. You can still see it in the [Wayback Machine](https://web.archive.org/web/20201101141103/https://www.datatalks.club/), though the email form isn't visible there:
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/dtc-first-website.png" alt="The first DataTalks.Club page: 'Do you want to: Talk about data science, machine learning, and engineering? Discuss career options? Get personalized mentoring? Join our slack community!' with an email address field and a Join Now button">
