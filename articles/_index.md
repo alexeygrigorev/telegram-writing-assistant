@@ -94,8 +94,6 @@ Draft articles and talk material whose core substance has already been collected
 | Title | Status | Last Updated | Description |
 |-------|--------|--------------|-------------|
 | [GitHub Actions Minutes Ran Out, So We're Putting Runners on a Contabo VPS](raw-articles/github-actions-minutes-self-hosted-runners.md) | draft | 2026-11-23 | GitHub Actions minutes hit 100%, DataTalksClub CI stopped, and a Contabo VPS was bought for free self-hosted runners instead of paying GitHub. |
-| [A Free Course on Production AI Agents for Generative Media Starts Monday](raw-articles/production-ai-agents-generative-media.md) | draft | 2026-11-13 | Substack draft for the free Production AI Agents for Generative Media course that starts Monday 16 November, covering the factory project, modules, capstone, stack, and how to join |
-| [Specs First: Building a Full-Stack App with AI Coding Agents](raw-articles/devmio-spec-driven-full-stack-app.md) | draft | 2026-10-02 | Guest article for devmio on spec-driven full-stack development with coding agents, based on the AI Shipping Labs full-stack workshop |
 | [Roles in an AI Team](raw-articles/roles-in-ai-team.md) | draft | 2026-09-03 | Updated version of the Data Team Roles article with the AI Engineer role added |
 | [Interview Experiment](raw-articles/interview-experiment.md) | draft | 2026-08-11 | Running log of the experiment of interviewing at different companies, starting with the first interview at Deriv |
 | [Diagram Creator: Declarative SVG and PNG Workflows](raw-articles/diagram-generator.md) | complete | 2026-08-09 | How the deterministic diagram creator turns JSON specifications into editable SVG and PNG diagrams. |
