@@ -8,20 +8,20 @@ status: draft
 
 For years, I ran DataTalks.Club on a stack of SaaS products. In 2026 I replaced most of them with my own tools that cost a lot less and are better integrated with ....
 
-Together, those subscriptions used to cost me roughly €9.5k per year. Now the infra for running them costs around €1.6k per year. So I save around €7.7k per year - so I can finally have a justification for paying $$$ for all these AI subscriptions.
+Together, those subscriptions used to cost me roughly €9.6k per year. Now the infra for running them costs around €1.6k per year. So I save around €8k per year - so I can finally have a justification for paying $$$ for all these AI subscriptions.
 
 Here's the list of tools I replaced:
 
 | Service | Price |
 | --- | --- |
-| MailChimp | €700 per month |
+| MailChimp | €710 per month |
 | Zapier | $40 per month |
 | Airtable | $240 per year |
 | Slido | €180 per year |
-| Calendly | $144 per year |
+| Calendly | $171 per year |
 | DocuSign | €96 per year |
 
-In total, roughly €9.5k per year.
+In total, roughly €9.6k per year.
 
 I also moved off Trello and Dropbox. I wasn't paying for them, but the free versions weren't enough, but and instead of upgrading, I implemented my own solutions. 
 
@@ -86,7 +86,7 @@ The website generator is also stricter than the old import. I run one command pe
 
 MailChimp sent the DataTalks.Club weekly newsletter. That's around 130,000 subscribers and one send every Monday at 10:00 Berlin time, so 5-7 sends per month.
 
-It was by far my most expensive subscription. I paid around €700 per month, about €13,600 over 19 months in 2025-2026.
+It was by far my most expensive subscription. I paid around €710 per month, about €13,600 over 19 months in 2025-2026.
 
 I replaced it with [Relay](https://github.com/DataTalksClub/relay). It started in May 2026 as DataMailer, a small email service on top of Amazon Simple Email Service (SES). Emails already worked in AI Shipping Labs, and I wanted the course management platform to use the same logic. So I moved it into a separate service.
 
@@ -363,7 +363,7 @@ Then there's the infrastructure: AWS, Hetzner, Contabo and Cloudflare. I'm movin
 
 ## Running costs
 
-The subscriptions I replaced added up to roughly €9.5k per year, about €790 per month. Most of it was MailChimp.
+The subscriptions I replaced added up to roughly €9.6k per year, about €800 per month. Most of it was MailChimp.
 
 Here's what the replacements cost in a normal month:
 
@@ -373,7 +373,7 @@ Here's what the replacements cost in a normal month:
 | Newsletter sends through SES - around $12 per send, 5-7 sends | $60-85 |
 | Relay's half of the Contabo server | about €35 |
 
-That's about €130-145 per month, or €1,600-1,750 per year. So I save around €7,700-7,900 per year.
+That's about €130-145 per month, or €1,600-1,750 per year. So I save around €7,850-8,000 per year.
 
 I'd treat the AWS number as an upper bound. A normal day costs about $1.20, plus $3 per month for DNS. The same account also hosts a few of my side projects, so these tools cost a bit less.
 
