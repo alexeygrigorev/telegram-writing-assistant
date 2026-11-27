@@ -6,24 +6,11 @@ tags: [saas, automation, agents, datatalks-club, infrastructure, costs]
 status: draft
 ---
 
+For years, I ran DataTalks.Club on a stack of SaaS products. In 2026 I replaced most of them with my own tools that cost a lot less and are better integrated with ....
 
+Together, those subscriptions used to cost me roughly €9.5k per year. Now the infra for running them costs around €1.6k per year. So I save around €7.7k per year - which I can now use to cover all these AI subscriptions. 
 
-For years, I ran DataTalks.Club on a stack of SaaS subscriptions. In 2026 I replaced six of them with small tools of my own, built with coding agents.
-
-Together, those subscriptions cost me roughly €9.5k per year. The replacements cost about €1,600-1,750 per year to run. So I save around €7,700-7,900 per year, and most of it comes from MailChimp.
-
-Part of the saving goes back into AI. I pay for six AI subscriptions, and the agents running on them built these tools. So the money I used to spend on SaaS now partly pays for them.
-
-These are the six AI subscriptions:
-
-- Claude
-- Codex
-- Grok
-- Gemini
-- Z.ai
-- OpenCode Go
-
-Here's what I paid for each tool:
+Here's the list of tools I replaced:
 
 | Service | Price |
 | --- | --- |
@@ -36,9 +23,12 @@ Here's what I paid for each tool:
 
 In total, roughly €9.5k per year.
 
-I also moved off Trello and Dropbox. I didn't pay for either of them, so they aren't in the table, and I describe them at the end.
+I also moved off Trello and Dropbox. I wasn't paying for them, but the free versions weren't enough, but and instead of upgrading, I implemented my own solutions. 
 
-Most of the replacements look the same inside. They're Python apps on AWS serverless (Lambda, API Gateway, DynamoDB, SQS). Each one has an admin side behind a shared DataTalks.Club login. And each one has an API, so agents and scripts can use them instead of clicking through a UI.
+Most of my services are pretty lean and run on AWS Serverless (Lambda, API Gateway, DynamoDB, SQS), so I only pay for them when I actually use it. In addition to that, I put them all behind a custom SSO service, and make sure they have APIs and CLIs so that my agents can easily interact with them. 
+
+In this article I want to describe each of the 
+
 
 ## Airtable
 
@@ -330,6 +320,33 @@ This setup does more than Dropbox and Zapier did together:
 - File names are fixed and never overwritten, and every written file is read back and checked
 - DataOps also parses bank statements, builds export packages for my accountant and estimates German taxes
 
+## Services I couldn't replace
+
+Some services I couldn't replace, or it didn't make sense to.
+
+Loom is the first one. It's a video recorder: I record a video, and people can watch it through a link.
+
+I calculated how much I'd pay for storing the videos and for letting people play them. The main cost was storage plus a content delivery network (CDN). When I record something, I want to make sure people can actually watch it.
+
+A good CDN turned out to be expensive, and the Loom subscription was cheaper. So I don't need to replace it, because my own version would just cost me more.
+
+Zoom is the second one. Zoom is just reliable, it just works. I don't even want to imagine writing something like Zoom. Everyone has Zoom, and asking people to use something else wouldn't work.
+
+I use it for many things, like lessons and streams. The alternatives cost about the same, so it doesn't make sense for me to build my own.
+
+And I'm still paying for Google Workspace, of course. I can't vibe-code that.
+
+My bookkeeping shows that I also still pay for these services:
+
+- Meetup Pro, $360 every six months
+- Luma Plus for events
+- Typefully for social media posts
+- A custom domain on Substack, $50 per month
+- ElevenLabs, about €196 per year
+- Domains at GoDaddy
+
+Then there's the infrastructure: AWS, Hetzner, Contabo and Cloudflare. I'm moving more and more of the AWS services to self-hosting too.
+
 ## Running costs
 
 The subscriptions I replaced added up to roughly €9.5k per year, about €790 per month. Most of it was MailChimp.
@@ -424,89 +441,5 @@ Each app handles its own sign-in flow and its own session. So a new app gets log
 
 The same package handles CLI login. Agents and I use these tools from the terminal, so that matters. The CLI shows a code, I approve it in the browser where I'm already signed in, and the app gives the CLI its own credential. That's how `dataops`, `dapier` and the other CLIs log in.
 
-## The FAQ assistant
 
-Alex Litvinov built and hosted the DataTalks.Club FAQ assistant on Fly, with a managed vector database. Every time it broke, I had to ask him to fix it, and he was paying for it. So I started a replacement that runs within free tiers on Lambda or Cloudflare. It uses plain text search instead of a vector database.
-
-## Open questions
-
-- Airtable - what will replace the Slack invite form?
-- MailChimp - is the MailChimp subscription cancelled now that the newsletter goes through Relay?
-- Dapier - the repo copies of the Telegram todo and YouTube workflows are marked as disabled drafts; the live ones are in Dapier's managed store. Confirm they are the ones running
-- What else broke or took longer than expected? (The 16 November load test is one example)
-
-## Sources
-
-- Typefully posts with Airtable registration links, e.g. 2026-06-18 and 2026-06-29 (LLM Zoomcamp, ids 9549104, 9549329)
-- [20260720_164822_AlexeyDTC_msg4784_transcript.txt](../../inbox/used/20260720_164822_AlexeyDTC_msg4784_transcript.txt)
-- [datatalks-club-playbooks-and-agents.md](../datatalksclub/datatalks-club-playbooks-and-agents.md)
-- [20260619_090339_AlexeyDTC_msg4619_transcript.txt](../../inbox/used/20260619_090339_AlexeyDTC_msg4619_transcript.txt)
-- [20260619_085045_AlexeyDTC_msg4605_transcript.txt](../../inbox/used/20260619_085045_AlexeyDTC_msg4605_transcript.txt)
-- Bookkeeping export, ~/prod/dataops/bookkeeping-20261016/transactions.json (covers Jan 2025 - Aug 2026)
-- [20260619_085722_AlexeyDTC_msg4612.md](../../inbox/used/20260619_085722_AlexeyDTC_msg4612.md)
-- Telegram chat with Valeriia, 2024-09-23 (~/prod/telegram-exports/valeriia/messages12.html)
-- Telegram chat with Valeriia, 2026-08-06 (~/prod/telegram-exports/valeriia/messages36.html)
-- Telegram chat with Valeriia (~/prod/telegram-exports/valeriia/messages28.html)
-- [20260213_171420_AlexeyDTC_msg1637_transcript.txt](../../inbox/used/20260213_171420_AlexeyDTC_msg1637_transcript.txt)
-- DataOps git history, 2026-10-11 to 2026-10-19 (Airtable import of companies, deals, podcast episodes; Airtable content fields on sponsor deliverables); Airtable base export at ~/prod/dataops-airtable
-- course-management-platform git history: "Add course registration campaigns" (2026-06-08), "Add registration landing-page admin to cadmin" (2026-06-15)
-- Source: https://github.com/DataTalksClub/relay/blob/main/docs/mailchimp-migration.md
-- Source: https://github.com/DataTalksClub/relay/blob/main/README.md
-- Source: https://github.com/DataTalksClub/dataqna/blob/main/README.md and https://github.com/DataTalksClub/dataqna/blob/main/docs/specification.md
-- Telegram chat with Valeriia (~/prod/telegram-exports/valeriia/messages.html)
-- Source: https://github.com/DataTalksClub/dapier/blob/main/README.md and https://github.com/DataTalksClub/dapier/blob/main/docs/connector-coverage-matrix.md
-- Telegram chat with Valeriia, 2025-2026 (~/prod/telegram-exports/valeriia/messages14.html, messages17.html, messages18.html, messages34.html, messages36.html)
-- Source: https://github.com/alexeygrigorev/personal-scheduler/blob/main/README.md
-- Source: https://github.com/alexeygrigorev/personal-scheduler/blob/main/docs/personal-scheduling-specification.md
-- Telegram chat with Valeriia (~/prod/telegram-exports/valeriia/messages15.html, messages31.html, messages37.html)
-- DataOps git history: "feat(frontend): contract dialog on deal page and standalone e-signing page" (2026-11-02), "verify built-in eIDAS-SES contract e-signing is live" (2026-11-05)
-- Source: https://github.com/DataTalksClub/dataops/blob/main/docs/sponsor-contract-esigning.md
-- Alexey, chat message, 2026-11-27
-- Alexey, chat message, 2026-11-27 (newsletter via Relay; Airtable and Zapier cancelled; moved off Trello)
-- Trello export, ~/prod/trello/20261014-212224-01-trello-october.json
-- Source: https://github.com/DataTalksClub/dataops/blob/main/README.md
-- DataOps git history: "Import active Trello cards as workflow work" (2026-06-28), "Trello import links each Card to its Template or refuses" (2026-10-15)
-- Alexey, chat message, 2026-11-27 (stopped using Dropbox, was not paying for it)
-- Source: https://github.com/DataTalksClub/dataops/blob/main/backend/docs/templates/part-2-event-templates.md and https://github.com/DataTalksClub/dataops/blob/main/backend/docs/templates/part-3-periodic-operations-templates.md
-- Alexey, chat message, 2026-11-27 (Dropbox was for invoices and reports, automated via Zapier, now in DataOps)
-- Source: https://github.com/DataTalksClub/dataops/blob/main/docs/invoice-publication.md
-- DataOps git history: "feat: review and publish forwarded invoice expenses" (2026-10-02), "Redesign the Finance overview as one calm annual report" (2026-11-12)
-- Course management platform: Source: https://github.com/DataTalksClub/course-management-platform/blob/main/docs/datamailer-integration.md and https://github.com/DataTalksClub/course-management-platform/blob/main/docs/cross-sell.md; git history 2026-10-28 to 2026-11-16
-- Source: https://github.com/DataTalksClub/relay/blob/main/docs/data-model.md and https://github.com/DataTalksClub/relay/blob/main/docs/business-metrics.md
-- Source: https://github.com/DataTalksClub/relay/blob/main/docs/api.md
-- Source: https://github.com/DataTalksClub/relay/blob/main/docs/inbound-routing.md
-- Source: https://github.com/DataTalksClub/relay/blob/main/cli/README.md
-- Source: https://github.com/DataTalksClub/dataqna/blob/main/docs/specification.md
-- Source: https://github.com/DataTalksClub/dataqna/blob/main/docs/api.md
-- Source: https://github.com/DataTalksClub/dapier/blob/main/plugins/telegram/README.md and https://github.com/DataTalksClub/dapier/blob/main/workflows/ods-berlin-breakfast.yaml
-- Source: https://github.com/DataTalksClub/dapier/blob/main/plugins/hub/README.md
-- Source: https://github.com/DataTalksClub/dapier/blob/main/docs/branching-and-conditions.md and https://github.com/DataTalksClub/dapier/blob/main/docs/connectors/ai.md
-- Source: https://github.com/DataTalksClub/dapier/blob/main/docs/builtin-mailboxes-webhooks.md
-- Source: https://github.com/DataTalksClub/dapier/blob/main/docs/connector-coverage-matrix.md
-- Source: https://github.com/DataTalksClub/dataops/blob/main/docs/v1-workflow-data-model.md
-- DataOps git history, 2026-10-10 to 2026-11-15
-- Source: https://github.com/DataTalksClub/dataops/blob/main/docs/email-document-intake.md
-- Source: https://github.com/DataTalksClub/dataops/blob/main/docs/invoice-extraction.md
-- Source: https://github.com/alexeygrigorev/personal-scheduler/blob/main/src/scheduler/availability.py
-- Source: https://github.com/DataTalksClub/dataops/blob/main/backend/src/sponsorContracts/types.ts; DataOps git history 2026-11-02 to 2026-11-05
-- Source: https://github.com/DataTalksClub/dakit/blob/main/README.md
-- Source: https://github.com/DataTalksClub/dakit/blob/main/docs/family.md
-- Source: https://github.com/DataTalksClub/dakit/blob/main/docs/principles.md
-- Source: https://github.com/DataTalksClub/dakit/blob/main/docs/adoption.md
-- Source: https://github.com/DataTalksClub/auth/blob/main/README.md
-- Alexey, chat message, 2026-11-27 (DataQnA is serverless, so hosting costs significantly less)
-- AWS Cost Explorer for the dtcdev account, monthly cost by service, August - November 2026 (November covers 1-26 November)
-- DynamoDB cost split by each table's consumed read and write capacity units in CloudWatch, 1-26 November 2026
-- Route 53 domain list: dtcdev.click registered through Amazon Registrar, $3 charge in May 2026
-- Alexey, chat message, 2026-11-27 (SES costs around $12 per send for the entire mailing list)
-- DataOps bookkeeping, Contabo "Cloud VPS Hosting", 70.44 EUR, 2026-10-21
-- Alexey, chat message, 2026-11-27 (Relay shares the Contabo server with the DTC and AISL sites, about half of it is Relay)
-- Alexey, chat message, 2026-11-27 (Airtable was used for CMP registrations, the internal CRM, and managing website uploads)
-- Source: https://github.com/DataTalksClub/datatalksclub.github.io/blob/main/scripts/dataops.py; commit "Generate website pages from DataOps instead of Airtable" (2026-10-17); the old Airtable import (scripts/airtable.py, generate_all.yaml) is removed in https://github.com/DataTalksClub/datatalksclub.github.io/pull/131
-- Alexey, chat message, 2026-11-27 (the Airtable scripts in the website repo are not used anymore)
-- Alexey, chat message, 2026-11-27 (the Slack invite form still uses Airtable on the free plan, to be removed soon)
-- Investigation of the 2026-11-16 spike: CloudWatch metrics and Dapier worker logs for 08:25-09:50 UTC (59,602 'inbound email refused: sender not allowed' log lines for dev@dtcdev.click from relay@datatalks.club), Relay capacity-test report /home/alexey/tmp/agent-reports/2026-11-16-relay-131k-readiness.md, Dapier engine/worker.py and inbox.py
-- Source: https://github.com/DataTalksClub/relay/pull/167
-- Safeguard proposal from the 2026-11-16 investigation: Relay mailing/services/campaigns.py (queue_campaign), Dapier engine/worker.py and triggers/email_refusals.py, dapier/template.yaml alarms, aws-infra cost anomaly monitor
-- Alexey, chat message, 2026-11-27 (sending emails with Dapier, using its CLI for ad-hoc automation because it holds all the tokens)
-- Alexey, chat message, 2026-11-27 (pays for six AI subscriptions: Claude, Codex, Grok, Gemini, Z.ai, OpenCode Go)
+## Zoom and Loom
