@@ -252,21 +252,11 @@ It wasn't as straighforward to clone it as Slido, but after a few iterations it 
   <img src="../../assets/images/replacing-saas-tools/docusign-logo.png" alt="DocuSign logo: a red and purple overlapping square icon next to the word docusign in black">
 </figure>
 
-I used DocuSign for contracts: freelancer agreements and sponsor contracts. I had the paid version.
+I used DocuSign for freelancer agreements and sponsor contracts. I don't have a log of them, but to use DocuSign I had to have a subscription. I always wanted to switch to a different service that would provide volume-based prices, but eventually I just included it into our own ops system, and it's been working since early november. 
 
-Contracts are signed inside [DataOps](https://github.com/DataTalksClub/dataops). This has worked since early November 2026. DataOps creates a contract from a sponsor deal, emails the signers in order and keeps the signed document with the deal.
+It's even more convenient because eveyrthing is a part of one flow, so I can keep sponsors, deals and the contracts together in one place. 
 
-The subscription was inconvenient, because I had to pay for DocuSign every month, even in months when I didn't sign anything. I'd much rather pay per contract than for a subscription. With DataOps, I don't pay anything extra for signing. And I keep the contract next to the deal, without a second service to keep in sync.
-
-DataOps uses a simple electronic signature under eIDAS, the EU regulation on electronic signatures. If a sponsor or the law ever needs a stronger signature, I'll go back to a provider for that case.
-
-Signing in DataOps does a few things DocuSign didn't:
-
-- The contract is part of the deal. It stores a copy of the deal terms, so editing the deal later can't change a contract I already sent
-- Signing needs 30 days' notice. DataOps refuses to sign unless the sponsorship starts at least 30 days later
-- Signing links work once, expire and are bound to the signer's email. The sponsor signs first, then me
-- The final PDF has an audit page and a hash, and a `verify` command checks it for tampering
-- Everything works from the CLI, like `dataops sponsors contract send`
+I use a simple electronic signature - eIDAS, the EU regulation on electronic signatures. All I needed was to ask AI to implement it and that was it. 
 
 ## Trello
 
@@ -274,7 +264,19 @@ Signing in DataOps does a few things DocuSign didn't:
   <img src="../../assets/images/replacing-saas-tools/trello-logo.png" alt="Trello logo: a blue board icon next to the word Trello in blue script">
 </figure>
 
-I used Trello for the DataTalks.Club board, with all my recurring work as cards.
+All the operational work in DataTalks.Club was managed in Trello. Every newsletter, podcast, webinar and book of the week was a card, created from a template card and moved through the columns:
+
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/trello-board.png" alt="DataTalks.Club Trello board with columns Templates (11), Preparation (8), Announced (1), After event (0) and Done (105). Template cards for the weekly newsletter, book of the week, podcast and webinar; cards like '[Podcast] 2026-SEP-07 - Topic - Brett Coleman', '[Webinar] 2026-SEP-15 - Topic - Irina Krotova' and '[Newsletter] Weekly email #311 (11 JAN 2027) - Snowplow' with checklist counts such as 8/42 and 0/15">
+  <figcaption>The DataTalks.Club Trello board: template cards on the left, then each event moving from Preparation to Done</figcaption>
+</figure>
+
+Each card had a description with links to the process documents and a checklist of steps:
+
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/trello-card.png" alt="Trello card '[Webinar] 2026-SEPT-07-Topic- Daan Di Scala' in the Announced column, with links to process documents, the guest email blurred, Luma, Meetup and YouTube links marked TODO, a 'Reach out to guest' checklist at 60%, and an activity log of checklist items completed by the operations manager, each linking to a Google Doc">
+  <figcaption>A webinar card in Trello: links to the process docs, placeholders for the event links and a checklist</figcaption>
+</figure>
 
 Now I use the task tracker in [DataOps](https://github.com/DataTalksClub/dataops), the same one the /todo command and the invoice automations write to. I imported the active Trello cards in June 2026, and I don't use Trello anymore.
 
