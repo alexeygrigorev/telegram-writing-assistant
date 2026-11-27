@@ -90,7 +90,7 @@
     <rect width="240" height="96" rx="18" fill="#fff7ed" stroke="#c2410c"/>
     <use href="#icon-container" x="16" y="18" width="34" height="34" color="#c2410c"/>
     <text class="node-title icon-copy" x="62" y="41.84" font-size="19">ECS service</text>
-    <text class="node-subtitle" x="120" y="73" font-size="16">Containers</text>
+    <text class="node-subtitle" x="120" y="73" font-size="16">About $15/month each</text>
   </g>
   <g class="node node-green" transform="translate(900 140)" filter="url(#shadow)">
     <rect width="240" height="96" rx="18" fill="#ecfdf5" stroke="#15803d"/>

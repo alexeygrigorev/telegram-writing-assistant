@@ -114,7 +114,12 @@ So I decided to replace them with a single nginx server, and AI confirmed that i
 
 At the same time, I remembered reading that 37signals, the company behind Basecamp and HEY, moved from the cloud to its own servers and [expected to save more than $2 million per year](https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd).
 
-I also rent a dedicated server on Hetzner. It has an AMD Ryzen 5 3600 with 6 cores and 12 threads, 64 GB of RAM and two 512 GB disks. It's quite a powerful machine - much better than the containers I used for hosting the apps. So I asked AI if all these services would fit a machine like that. It said yes, with room to spare. And I pay only €30/month for it. 
+I also rent a dedicated server on Hetzner. It has an AMD Ryzen 5 3600 with 6 cores and 12 threads, 64 GB of RAM and two 512 GB disks. It's quite a powerful machine - much better than the containers I used for hosting the apps. 
+
+![alt text](image.png)
+my hetzner
+
+So I asked AI if all these services would fit a machine like that. It said yes, with room to spare. And I pay only €30/month for it. 
 
 It was eventually a no-brainer decision to move the apps to a dedicated server.
 
@@ -122,7 +127,10 @@ But my main concern was the databases. I know that running and managing a databa
 
 So I decided to explore the bare metal option.
 
-The problem was that I rented my server in January 2026. If you check Hetzner now, you won't find prices like €30/month anymore: the same server costs €59/month before VAT. I wanted to find a cheaper alternative.
+The problem was that I rented my server in January 2026. If you check Hetzner now, you won't find prices like €30/month anymore: the same server costs around €70/month. I wanted to find a cheaper alternative.
+
+![alt text](image-1.png)
+hetzner prices
 
 So I asked the agents to look for hosting alternatives. I created a Revolut card with a limit of €100/month and gave them a task - find two machines with 64 GB RAM each with the total budget of €70-80. If it was 4 machines with 32 GB each, it would also work for me.
 
@@ -130,7 +138,7 @@ I went to bed and asked the agents to be ready by the next morning, China time.
 
 In the end, they picked two Cloud VPS 16 instances from [Contabo](https://contabo.com/), each with 16 cores and 64 GB of RAM. The promo price was about €29.60 each, and the total came to €70.44 per month including VAT.
 
-Technically, these are virtual servers, not dedicated ones, but it didn't really matter, as long as I pay fixed price for them.
+Technically, these are virtual servers, not dedicated ones. But it didn't really matter, as long as I pay fixed price for them.
 
 
 ## Coolify
@@ -142,7 +150,7 @@ So I needed a way to do something similar on the new servers. I didn't want to u
 AI suggested a few options and I decided to go with [Coolify](https://coolify.io/). Coolify is an open-source, self-hosted platform for deploying apps. It runs Docker containers and puts a Traefik reverse proxy in front of them, which handles routing and TLS certificates - this is what ELBs were doing for me in AWS.
 
 <figure>
-  <img src="../../assets/images/aws-to-contabo-coolify/before-after.png" alt="Before and after diagram. Before, on AWS: a separate stack for each app, with a load balancer at $30 per month, an ECS service and an RDS database at about $57 per month. After, on two Contabo servers running Coolify for €70 per month: one Traefik proxy for all apps, the app containers for all four apps, and a Postgres container per app">
+  <img src="../../assets/images/aws-to-contabo-coolify/before-after.png" alt="Before and after diagram. Before, on AWS: a separate stack for each app, with a load balancer at $30 per month, an ECS service at about $15 per month and an RDS database at about $57 per month. After, on two Contabo servers running Coolify for €70 per month: one Traefik proxy for all apps, the app containers for all four apps, and a Postgres container per app">
   <figcaption>On AWS, each app had its own load balancer and database. On Contabo, one proxy serves all four apps</figcaption>
 </figure>
 
