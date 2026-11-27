@@ -337,21 +337,12 @@ There are also surprises. On 16 November, AWS cost $8.66 instead of the usual $1
 
 Extra $7.66 is not a big deal, and It could have been worse. But because I'm managing my infra for these services, I should be more careful and monitor usage to avoid future surprises.
 
-Another thing I noticed while writing this article: DataOps was costing me around $10 per month, way more than everything else. I asked an agent to investigate, and it turned out that the code wasn't optimal. The agents who wrote it took the easy route:
-
-- Two background jobs read the whole artifacts table every 2 minutes, day and night, just to check if there's something pending
-- Every page with sponsors read the whole CRM table, including all the emails and history stored there
-- The task list re-read the whole task table for every page of results
-- Most of these reads were strongly consistent, which costs twice as much
-
-None of this matters when the tables are small, so nobody noticed. These are the fixes I'm now applying:
+As I was writing this article, I asked Claude if we can optimize how we use DynamoDB. It's now being fixed - but I will need to keep an eye on it and do it periodically. If I don't do this, $2 here and $3 there will amount to $500/month that will be difficult to untangle. 
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/dataops-cost-fixes.png" alt="Terminal output from the agent's investigation: a table of DataOps fixes with savings per month and effort - guest-intake jobs about $1.8 (small), sponsor CRM half-price reads about $1.7 (one line), sponsor CRM index by record type about $2.5-3 total (medium), tasks page cursor and lightweight search about $1.5-2 (medium) - followed by a note that together this would bring DataOps from about $10 to roughly $2-3 a month">
   <figcaption>The agent's summary of the DataOps fixes and how much each one saves</figcaption>
 </figure>
-
-Together that should bring DataOps from about $10 to roughly $2-3 per month. With SaaS, optimizing this is someone else's job. Now it's mine.
 
 
 ## Keeping apps manageable
