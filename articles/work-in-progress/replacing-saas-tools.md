@@ -6,9 +6,9 @@ tags: [saas, automation, agents, datatalks-club, infrastructure, costs]
 status: draft
 ---
 
-For years, I ran DataTalks.Club on a stack of SaaS products. In 2026 I replaced most of them with my own tools that cost a lot less and are better integrated with ....
+For years, I ran DataTalks.Club on a stack of SaaS products. In 2026 I replaced most of them with my own tools that cost a lot less and are better integrated with each other.
 
-Together, those subscriptions used to cost me roughly €9.8k per year. Now the infra for running them costs around €1.6k per year. So I save around €8.2k per year - so I can finally have a justification for paying $$$ for all these AI subscriptions.
+Together, those subscriptions used to cost me roughly €9.8k per year. Now the infra for running them costs around €1.6k per year. Which means, I save around €8.2k per year, and I can finally have a justification for paying $$$ for all these AI subscriptions.
 
 Here's the list of tools I replaced:
 
@@ -25,38 +25,34 @@ In total, roughly €9.8k per year.
 
 I also moved off Trello and Dropbox. I wasn't paying for them, but the free versions weren't enough, but and instead of upgrading, I implemented my own solutions. 
 
-Most of my services are pretty lean and run on AWS Serverless (Lambda, API Gateway, DynamoDB, SQS), so I only pay for them when I actually use it. In addition to that, I put them all behind a custom SSO service, and make sure they have APIs and CLIs so that my agents can easily interact with them. 
+Most of my services are pretty lean and run on AWS Serverless (Lambda, API Gateway, DynamoDB, SQS), so I only pay for them when I actually use it. I put them all behind a custom SSO service, and make sure they have APIs and CLIs so that my agents can easily interact with them. 
 
-In this article I want to describe each of the 
+In this article, I go through each of the tools I replaced: why I replaced it and what I built instead.
 
 
 ## Airtable
 
-I used Airtable for three things:
+TOOD add logo
 
-1. Collecting registrations for the course management platform. All course registration forms ran on Airtable, and course announcements linked to them
-2. My internal CRM for sponsors, companies, deals and podcast guests
-3. Managing the website content. I entered people profiles, book of the week, events and podcast episodes in Airtable. A daily script pulled the records, generated the website pages and marked them as "Done"
+Airtable is a very convenient service when you want to create a form, share it with others, and programmatically pull data out of it.
 
-This is what adding a speaker to the website looked like. I filled in an Airtable form:
+I used it extensively ever since I started DataTalks.Club in 2020:
 
-<figure>
-  <img src="../../assets/images/replacing-saas-tools/airtable-person-form.png" alt="Airtable form titled 'Adding a person - Creating a person profile to DataTalks.Club website' with fields for Speaker's email, Name (in the First name Last name format) and Biography">
-  <figcaption>The old Airtable form for adding a person profile to the DataTalks.Club website</figcaption>
-</figure>
-
-The form saved each person as a row in an Airtable table, and the daily script turned the rows into profile pages:
+- All signups for our courses were collected via Airtable 
+- I used it as an internal CRM for sponsors, companies, deals as well as for managing podcast guests 
+- Also I used it for managing the website content: my (human) assistant, who wasn't very tech-savy, would use it for entering people progiles, books, events, podcast episodes and all other content that would eventually go to https://datatalks.club/
+- Slack registraitons for people who had troubles joining our community
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/airtable-people-table.png" alt="Airtable table of people profiles with columns for email, biography, picture, picture_url, github and linkedin. Emails, GitHub and LinkedIn handles are blurred">
-  <figcaption>The Airtable table with people profiles that the website was generated from</figcaption>
+  <figcaption>The Airtable table with people profiles. Scripts would automatically pull the data from Airtable for creating the website. </figcaption>
 </figure>
 
-Airtable is an easy way to create a form and then pull the data from it programmatically. That's why I used it. But everything went through Airtable, and integrating with it was a lot of pain.
+Integraing Airtable was way easier than writing a custom backend for dealing with databases. But now I just ask an agent to create a form and that's it - 20 minutes later I have an app. 
 
-With agents, the easy forms stopped being an advantage. I can connect any custom database quickly. When I need a new form, I ask AI to create it in my app, and 20 minutes later I have it. It's already connected to the right data, with no sync script in between. So there's no need for Airtable anymore.
+That's what I eventually did for all the cases where I used Airtable and now it's a part of the application.
 
-It's also more integrated for the people who register. The form is part of the course platform. Someone who's already signed in doesn't need to type their email or details again, so registering for the next course takes a few clicks.
+That's why now people who want to register to our course fill in a form on our course management platform.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/cmp-registration-form.png" alt="Course registration form in the course management platform, dark theme, with the Email field pre-filled from the signed-in account ('Using your account email. Log out to use a different email address'), and fields for Name, Company name, Country, Role, and Role and experience">
@@ -66,29 +62,54 @@ It's also more integrated for the people who register. The form is part of the c
 I moved things off Airtable one part at a time:
 
 1. Registration moved into the [course management platform](https://github.com/DataTalksClub/course-management-platform) in June 2026
-2. The CRM moved into [DataOps](https://github.com/DataTalksClub/dataops), my operations portal, in October 2026. It imported companies, deals and podcast episodes from Airtable, merging duplicates by domain and email
-3. Website content moved into DataOps too. Since October 2026, the website pages are generated from the DataOps API, and the old Airtable import is gone
+2. The CRM moved into [DataOps](https://github.com/DataTalksClub/dataops), my platorm for ops, in October 2026
+3. The form for managing content is no longer needed because agents can push content directly to the website
 
-I cancelled the Airtable subscription. One form is still there: the Slack invite form. The free plan is enough for it, and I'll replace it soon too.
+I still haven't fully migrated the Slack invite form, but I'm rebuilding the DataTalks.Club website right now and I won't need it there.
 
-Registration in the course platform now does more than an Airtable form could:
-
-- Staff approve or reject applicants, and an approved applicant is enrolled even if they create their account later
-- People have to confirm their email. The form checks the domain, sends two reminders, and the registration expires after 7 days
-- Newsletter consent is part of the form, and approved registrants get a personal invite link
-- After registering, people see up to three other courses and can sign up for them in one click
-- I see where each registration came from through UTM and referrer tracking
-- Staff get one daily digest instead of an email for each registration
-
-The website generator is also stricter than the old import. I run one command per page, like `python scripts/dataops.py podcast <episode>`. It never commits anything, so I review the diff, build the site and push myself. It refuses to overwrite an existing page, and it won't link to a speaker who doesn't have a profile yet.
 
 ## MailChimp
 
-MailChimp sent the DataTalks.Club weekly newsletter. That's around 130,000 subscribers and one send every Monday at 10:00 Berlin time, so 5-7 sends per month.
+TODO add logo
 
-It was by far my most expensive subscription. The plan cost $810 per month for 250,000 contacts, so almost $10k per year.
+MailChimp allowed me to grow DataTalks.Club from 0 to more than 130,000 subscribers in the newsletter. 
 
-I replaced it with [Relay](https://github.com/DataTalksClub/relay). It started in May 2026 as DataMailer, a small email service on top of Amazon Simple Email Service (SES). Emails already worked in AI Shipping Labs, and I wanted the course management platform to use the same logic. So I moved it into a separate service.
+When you register in DataTalks.Club, you enter your email and get the invite to slack in your inbox. Since September 2020 till the middle of November 2026 this part was automated with MailChimp. 
+
+Even the very first web page for DTC was created on MailChimp:
+
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/dtc-first-website.png" alt="The first version of the DataTalks.Club website from 2020, a simple page with an email sign-up form">
+  <figcaption>The first version of the DataTalks.Club website, made with MailChimp</figcaption>
+</figure>
+
+It also allowed me to make money with DataTalks.Club. Every Monday at 10:00 we send a weekly newsletter, and it contains a sponsored block. Because of that, I could leave my full-time job and make DataTalks.Club my main focus. 
+
+But at some point it became too expensive. It was by far my most expensive subscription. The current plan I have costs $810 per month for 250,000 contacts, so almost $10k per year. And it was a very serious discount I managed to get from the MailChimp sales team. The standard rate for the newsletter of my size would be (TODO include)
+
+Yes, MailChimp was making it possible for me to earn money. But at the same time I was always tempted by AWS SES - the email service from Amazon. But SES only sends emails, and I didn't want to deal with everything around it myself:
+
+- Getting out of the SES sandbox and asking AWS for higher sending limits
+- Handling bounces and spam complaints, and keeping a suppression list so I don't email those people again
+- Unsubscribe links and the one-click unsubscribe headers Gmail and Yahoo now require
+- Setting up SPF, DKIM and DMARC for the domain
+- Tracking opens and clicks
+- Signup forms, double opt-in and managing the lists themselves
+
+
+But eventually I switched to SES. The price in eu-west-1 is $0.10 per 1,000 emails, so a send to 130k subscribers costs around $12-13. 
+
+It took me a long time to migrate to SES fully. It started in May 2026 as DataMailer, a small email service on top of SES. Emails already worked in AI Shipping Labs, and I wanted the course management platform to use the same logic. So I moved it into a separate service.
+
+From there, it went step by step:
+
+- May 2026: DataMailer could already import my MailChimp audience from an export
+- July: it synced contacts and tags back to MailChimp, so both stayed in agreement while I tested
+- August: I renamed it to Relay, added background jobs and wrote down the plan for moving the newsletter
+- September and October: I set up the production environment and moved it to my Contabo server
+- 16 November: the first full weekly newsletter went out through Relay
+
+The service I use now is [Relay](https://github.com/DataTalksClub/relay). 
 
 Relay now runs email and background jobs for all DataTalks.Club services. A client app calls the HTTP API, gets a task ID and checks the status later. The client apps don't need their own worker.
 
