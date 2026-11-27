@@ -369,8 +369,8 @@ And if you're paying for a SaaS subscription, check if it's something you can ea
 
 ## AI Engineering Buildcamp
 
+Today is Black Friday, so everyone is running discount campaings. So I'll do the same. 
+
 If you want to learn more about building AI agents, I teach that in my course [AI Engineering Buildcamp: From RAG to Agents](https://maven.com/alexey-grigorev/from-rag-to-agents). It covers RAG, agents, evaluation and monitoring with real code, and you finish with your own end-to-end project.
 
 For Black Friday, use code "BF" to get 30% off.
-
-[Join AI Engineering Buildcamp with 30% off](https://maven.com/alexey-grigorev/from-rag-to-agents)
