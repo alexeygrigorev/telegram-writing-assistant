@@ -8,7 +8,7 @@ status: draft
 
 For years, I ran DataTalks.Club on a stack of SaaS products. In 2026 I replaced most of them with my own tools that cost a lot less and are better integrated with ....
 
-Together, those subscriptions used to cost me roughly €9.5k per year. Now the infra for running them costs around €1.6k per year. So I save around €7.7k per year - which I can now use to cover all these AI subscriptions. 
+Together, those subscriptions used to cost me roughly €9.5k per year. Now the infra for running them costs around €1.6k per year. So I save around €7.7k per year - so I can finally have a justification for paying $$$ for all these AI subscriptions.
 
 Here's the list of tools I replaced:
 
@@ -37,6 +37,20 @@ I used Airtable for three things:
 1. Collecting registrations for the course management platform. All course registration forms ran on Airtable, and course announcements linked to them
 2. My internal CRM for sponsors, companies, deals and podcast guests
 3. Managing the website content. I entered people profiles, book of the week, events and podcast episodes in Airtable. A daily script pulled the records, generated the website pages and marked them as "Done"
+
+This is what adding a speaker to the website looked like. I filled in an Airtable form:
+
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/airtable-person-form.png" alt="Airtable form titled 'Adding a person - Creating a person profile to DataTalks.Club website' with fields for Speaker's email, Name (in the First name Last name format) and Biography">
+  <figcaption>The old Airtable form for adding a person profile to the DataTalks.Club website</figcaption>
+</figure>
+
+The form saved each person as a row in an Airtable table, and the daily script turned the rows into profile pages:
+
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/airtable-people-table.png" alt="Airtable table of people profiles with columns for email, biography, picture, picture_url, github and linkedin. Emails, GitHub and LinkedIn handles are blurred">
+  <figcaption>The Airtable table with people profiles that the website was generated from</figcaption>
+</figure>
 
 Airtable is an easy way to create a form and then pull the data from it programmatically. That's why I used it. But everything went through Airtable, and integrating with it was a lot of pain.
 
