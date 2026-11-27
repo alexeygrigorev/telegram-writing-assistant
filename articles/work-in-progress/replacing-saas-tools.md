@@ -23,7 +23,7 @@ Here's the list of tools I replaced:
 
 In total, roughly €9.8k per year.
 
-I also moved off Trello and Dropbox. I wasn't paying for them, but the free versions weren't enough, and instead of upgrading, I implemented my own solutions. 
+I also moved off Trello. I wasn't paying for it, but the free version wasn't enough, and instead of upgrading, I implemented my own solution.
 
 Most of my services are pretty lean and run on AWS Serverless (Lambda, API Gateway, DynamoDB, SQS), so I only pay for them when I actually use it. I put them all behind a custom SSO service, and make sure they have APIs and CLIs so that my agents can easily interact with them. 
 
@@ -264,7 +264,7 @@ I use a simple electronic signature - eIDAS, the EU regulation on electronic sig
   <img src="../../assets/images/replacing-saas-tools/trello-logo.png" alt="Trello logo: a blue board icon next to the word Trello in blue script">
 </figure>
 
-All the operational work in DataTalks.Club was managed in Trello. Every newsletter, podcast, webinar and book of the week was a card, created from a template card and moved through the columns. 
+All the operational work in DataTalks.Club was managed in Trello. For every newsletter, podcast, webinar and book of the week, we created a card from a tempalte and moved it though columns (stages of the process). 
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/trello-board.png" alt="DataTalks.Club Trello board with columns Templates (11), Preparation (8), Announced (1), After event (0) and Done (105). Template cards for the weekly newsletter, book of the week, podcast and webinar; cards like '[Podcast] 2026-SEP-07 - Topic - Brett Coleman', '[Webinar] 2026-SEP-15 - Topic - Irina Krotova' and '[Newsletter] Weekly email #311 (11 JAN 2027) - Snowplow' with checklist counts such as 8/42 and 0/15">
@@ -273,185 +273,82 @@ All the operational work in DataTalks.Club was managed in Trello. Every newslett
 
 Inside each card, we have a description with links to the process documents and a bunch of checklist.
 
-<figure>
-  <img src="../../assets/images/replacing-saas-tools/trello-card.png" alt="Trello card '[Webinar] 2026-SEPT-07-Topic- Daan Di Scala' in the Announced column, with links to process documents, the guest email blurred, Luma, Meetup and YouTube links marked TODO, a 'Reach out to guest' checklist at 60%, and an activity log of checklist items completed by the operations manager, each linking to a Google Doc">
-  <figcaption>A webinar card in Trello: links to the process docs, placeholders for the event links and a checklist</figcaption>
-</figure>
+Trello is great, but I didn't like that I had to go trhoug each of the card to tick the tasks. I wanted to have one work queue that was coming from all the cards, plus some ad-hoc tasks on top of that in the same queue. 
 
-Now I use the task tracker in [DataOps](https://github.com/DataTalksClub/dataops), the same one the /todo command and the invoice automations write to. I imported the active Trello cards in June 2026, and I don't use Trello anymore.
+I attempted to do it mulitple tasks. My first more-or-less successful atempt was called "DataTasks for DataTalks" and I desciebd it in ... (todo find it). eventually i merged it with my system for managing all the process documents, and added bookkeeping, CRM abd other things on top. Now all the DataTalks.Club operateions are run in this system. I call it [DataOps](https://github.com/DataTalksClub/dataops). 
 
-<figure>
-  <img src="../../assets/images/replacing-saas-tools/dataops-cards.png" alt="DataOps Cards board in dark theme with three columns - Preparation (43), Announced (6) and After event (7). Cards for course cohort launches, podcasts, newsletters and workshops each show a type label, date, task progress like 5/9 tasks, the next step, and chips such as '3 waiting', '6 missing proof' and '3 overdue'. The left sidebar has sections for Tasks, Operations (Newsletter, Calendar, Podcast, CRM, Finance, Bookkeeping, Inventory), Marketing and Knowledge">
-  <figcaption>The DataOps Cards board that replaced Trello - every course launch, podcast, newsletter and workshop is a card built from a template, with its tasks, the next step, and how many tasks are still missing proof</figcaption>
-</figure>
-
-Every course launch, podcast, newsletter and workshop is a card built from a template.
-
-The tracker does a few things Trello couldn't:
-
-- Tasks know what access they need. A template step lists the accounts it requires, like YouTube or Luma. An agent without that access leaves the task to someone who has it
-- A task can require proof before it's closed, like a link or an uploaded file
-- Recurring tasks follow rules. A date that falls on a weekend moves to Monday, and I get an alarm if a daily run is missed
-- When an event or a podcast release date moves, the open tasks move with it
-- Agents use the same API as the UI, plus the `dataops` CLI and an MCP server
-- Emails, the /todo command and other sources land in an intake queue, so nobody copies them over by hand
-
-The tasks from all the cards end up in one work queue, sorted by urgency. I can filter it by who does the work and by what access a task needs:
+Like all the other tools, DataOps has API and CLI, so it integrates easily with the rest of the tools via Dapier, and my agents can use it for running day-to-day ops. 
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/dataops-work-queue.png" alt="DataOps Work Queue filtered to one assignee, showing 25 of 64 actionable tasks, most urgent first. Filters for Assignee, Needs (any resource) and Browser (any execution need). Each row shows where the task comes from (a workshop, a newsletter issue, a podcast, a sponsor or a course cohort launch), the task itself, notes like 'Waiting for Alexey', and how late it is">
   <figcaption>The DataOps work queue: every open task from every card in one list, most urgent first</figcaption>
 </figure>
 
-The CRM data I moved from Airtable became pipelines here too:
+The CRM data from Airtable moved here too. 
 
-- A sponsor deal is one record from the first contact to payment. When a payment arrives, DataOps creates a task to mark the invoice as paid
-- Podcast episodes have release slots, and an episode's tasks move with its release date
-- Creating an event card invites the guest automatically
+## Services I can't replace
 
-## Dropbox
+There are services that I can't replace with a vibe-coded solution. 
 
-<figure>
-  <img src="../../assets/images/replacing-saas-tools/dropbox-logo.png" alt="Dropbox logo: a blue open-box icon made of diamonds next to the word Dropbox in black">
-</figure>
+Loom is a video recorder: I record a video, and immediately get a link that I can share with others. I use it a lot for recoding videos for my courses. 
 
-I used Dropbox for storing invoices and preparing reports for my bookkeeping. Zapier automated that part, with the invoice automations from the Zapier section. Podcast recordings also went to a shared Dropbox folder.
+I calculated how much I'd pay for storing the videos and for letting people play them. The main cost was storage plus a content delivery network (CDN). A good CDN turned out to be more expensive than money I pay for the Loom subscription. Perhaps later I can automate YouTube integration, but it's not straigtforward and can get me banned.
 
-I didn't pay for Dropbox, so this one wasn't about the subscription.
+Zoom is another one. I might eventually replace Loom, but I have doubts I'll ever be able to do it with Zoom. Zoom is reliable and everyone has it, and I use it a lot. Building it would take ages. There are alternatives that I can potentially use, but they cost around the same. 
 
-Invoices and reports now live in DataOps. Invoice emails come in through Dapier, and DataOps imports each PDF as an expense draft. For AWS and Stripe invoices it extracts the fields from the PDF, and anything it can't read reliably stays a manual draft.
+I'm also paying for Google Workspace. I can't vibe-code that.
 
-Nothing goes into the books on extraction alone. I have to verify the invoice, the actual payment date and the actual amount in euros. A receipt in dollars doesn't prove what the bank charged me. Until I check, the invoice stays pending.
+I pay $720/year for Meetup. Yes it's not cheap, but they make it possible for people to discover events without me promoting them. 
 
-The same review actions work in the Finance screen, through the API and in the `dataops invoices` CLI. So an agent can process invoices the same way I do. The reports come from the bookkeeping ledger in the Finance section.
+And of course I can't vibe-code an alternative to Anthropic and OpenAI. 
 
-This setup does more than Dropbox and Zapier did together:
+## Costs
 
-- Extraction has cross-checks. Known invoice layouts use templates with arithmetic checks. Other layouts use an LLM plus an independent check, and any doubt sends the invoice to review
-- Missing VAT is never guessed
-- File names are fixed and never overwritten, and every written file is read back and checked
-- DataOps also parses bank statements, builds export packages for my accountant and estimates German taxes
+All the subscriptions I replaced roughly add up to €9.8k per year. Most of it was mailchimp, but others contributed there too. 
 
-## Services I couldn't replace
+The replacements aren't free though. Yes, I don't pay the SaaS company, but I have to host them somwhere. 
 
-Some services I couldn't replace, or it didn't make sense to.
+This is how much I pay for that:
 
-Loom is the first one. It's a video recorder: I record a video, and people can watch it through a link.
-
-I calculated how much I'd pay for storing the videos and for letting people play them. The main cost was storage plus a content delivery network (CDN). When I record something, I want to make sure people can actually watch it.
-
-A good CDN turned out to be expensive, and the Loom subscription was cheaper. So I don't need to replace it, because my own version would just cost me more.
-
-Zoom is the second one. Zoom is just reliable, it just works. I don't even want to imagine writing something like Zoom. Everyone has Zoom, and asking people to use something else wouldn't work.
-
-I use it for many things, like lessons and streams. The alternatives cost about the same, so it doesn't make sense for me to build my own.
-
-And I'm still paying for Google Workspace, of course. I can't vibe-code that.
-
-My bookkeeping shows that I also still pay for these services:
-
-- Meetup Pro, $360 every six months
-- Luma Plus for events
-- Typefully for social media posts
-- A custom domain on Substack, $50 per month
-- ElevenLabs, about €196 per year
-- Domains at GoDaddy
-
-Then there's the infrastructure: AWS, Hetzner, Contabo and Cloudflare. I'm moving more and more of the AWS services to self-hosting too.
-
-## Running costs
-
-The subscriptions I replaced added up to roughly €9.8k per year, about €820 per month. Most of it was MailChimp.
-
-Here's what the replacements cost in a normal month:
 
 | Replacement | Per month |
 | --- | --- |
-| AWS account - Dapier, DataOps, DataQnA, personal-scheduler and the domain | about $38 before tax |
-| Newsletter sends through SES - around $12 per send, 5-7 sends | $60-85 |
-| Relay's half of the Contabo server | about €35 |
+| Domain
+| AWS SES | $60-85 |
+| AWS (without SES) | about $38 |
+| Relay's VPS | €35 |
 
 That's about €130-145 per month, or €1,600-1,750 per year. So I save around €8,050-8,200 per year.
 
-I'd treat the AWS number as an upper bound. A normal day costs about $1.20, plus $3 per month for DNS. The same account also hosts a few of my side projects, so these tools cost a bit less.
 
-Here's where the AWS money goes:
+Here's the breakdown of the AWS costs:
 
-- DynamoDB is the biggest line. Almost all of it comes from DataOps reading its CRM and task tables. DataQnA's table costs about $0.10 per month, and the scheduler's about $0.01
+- DynamoDB is the biggest expense. In total? Almost all of it comes from DataOps reading its CRM and task tables. DataQnA's table costs about $0.10 per month, and the scheduler's about $0.01
 - Encryption keys and CloudWatch alarms cost a few dollars each. They're fixed and don't grow with usage
 - Lambda, which runs all the code, cost $0.02 for the whole of November. API Gateway cost $0.39
 - The dtcdev.click domain costs $3 per year, and its DNS zone $0.50 per month
 
-Relay doesn't run on AWS. It runs with Coolify on a Contabo server that costs €70.44. The same server also runs the DataTalks.Club and AI Shipping Labs websites, so I count half of it as Relay.
+Relay doesn't run on AWS. It runs on two private servers that cost €70.44. The same server also runs the DataTalks.Club and AI Shipping Labs websites, so I count only half of it as Relay.
+
+DataOps contributes a significant amount to the costs, so soon I'll be moving it off Serverless.
 
 ## The downside: it's my infrastructure now
 
-With SaaS, someone else runs the infrastructure and deals with the surprises. Now the surprises are mine.
+I save a lot of money, but I have to deal with all this infrastructure and with the suprizes that come with it. These services are essential for running DataTalks.Club as a business, so I have to make sure they are running. That means contant monitoring and fixing things when they break. Agents make it easier though and a small delay if something is down is not the end of the world.
 
-On 16 November, AWS cost me $8.66 in one day instead of the usual $1. Before the first full newsletter send through Relay, an agent ran a capacity test in production. It sent about 60,000 test emails to addresses on my dev domain, dtcdev.click.
+But there are alos suprizes. On 16 November, AWS cost was $8.66 of the usual $1. I was testing Relay to make sure we can send emails fast. we sent 60,000 emails, but the inbox was monitored by Dapier and triggered 60,000 automations. So that was a lot of writes and reads to the DynamoDB. 
 
-Nobody thought about who else receives mail for that domain, and Dapier does. It refused every one of those emails because the sender wasn't on the allowlist. But before refusing, it saved each email to its inbox table and read the workflow configuration. That's about 60,000 large writes and millions of reads in an hour and a half.
-
-The test also counted against my SES sending quota, and it left 50,000 junk rows in Dapier's inbox table.
-
-$7 isn't a lot of money. But it shows the kind of problem I own now: two of my own tools interacting in a way I didn't plan. No alarm went off, and the account had no budget alert either.
-
-Here's what I did about it:
-
-- I added a rule to Relay's agent instructions: no load tests against production SES or real mailboxes. Agents should use a fake SES backend, or the SES mailbox simulator for a few real checks
-- I deleted the junk rows instead of waiting a month for them to expire
-
-Agents don't always follow instructions, so the next step is checks in code:
-
-- Relay should refuse a campaign with more than a few recipients on my own domains, unless it's marked as a test that never reaches real SES
-- Dapier should check the sender before storing anything
-- Alarms on email volume, DynamoDB usage and AWS costs should alert me within an hour
-
-## Keeping eight apps manageable
-
-With eight replacements, I run eight small apps. Without shared parts, each would have its own look and its own login. Two shared pieces prevent that: a design system and an auth package.
-
-## dakit
-
-[dakit](https://github.com/DataTalksClub/dakit) is the design system for my internal tools: DataOps, Dapier, DataQnA, Relay and whatever comes next. It has tokens, base styles, a small set of components and guidelines.
-
-I didn't design it from scratch. I merged the two best styles I already had. DataOps had neutral, GitHub-like surfaces with one blue accent, and Dapier had strict status colors and a good dark theme.
-
-I use the DataOps look as the reference. When the spec and an app disagree, the app changes.
-
-It's plain CSS and JSON with no dependencies.
-
-An app includes one stylesheet:
-
-```html
-<link rel="stylesheet" href="path/to/dakit/dist/dakit.css">
-```
-
-I wrote the principles down so the agents building my apps follow them:
-
-- Calm surfaces with one accent. Gray does the work, and color goes to the accent and to status
-- Green, amber and red appear only to report a state
-- Numbers, IDs and code use IBM Plex Mono, and regular text uses Inter
-- No vanity metrics. Instead of KPI tiles, a screen shows the list of things that need attention
-- The build checks color contrast in both themes and fails if a pair is too weak
-- The dark theme remaps the same colors instead of redesigning the app
-- Everything is self-hosted, with no dependencies
-
-dakit also has the shared app shell with the sidebar, top bar and account menu. It includes dialogs, list-detail views, tag inputs and the device-login code display too.
-
-## auth
-
-[auth](https://github.com/DataTalksClub/auth) is the shared login for all these tools, at auth.dtcdev.click.
-
-The policy is short:
-
-- Google is the only way to sign in. There are no usernames or passwords
-- Only verified `@datatalks.club` Google accounts get in
-- The check runs on the first sign-up and on every sign-in after that
-
-Each app handles its own sign-in flow and its own session. So a new app gets login by registering a client, without building auth.
-
-The same package handles CLI login. Agents and I use these tools from the terminal, so that matters. The CLI shows a code, I approve it in the browser where I'm already signed in, and the app gives the CLI its own credential. That's how `dataops`, `dapier` and the other CLIs log in.
+Extra $7 is not a big deal. It could have been worse. But because I'm managing my infra for these services, I should be more careful and have a lot of monitoring to make sure these surpizes don't come often. 
 
 
-## Zoom and Loom
+## Keeping apps manageable
+
+I have to manage a lot of different aps now. Just in this article I mentioend X of them, but there are more. 
+
+To keep it manageable I have a few shared resources.
+
+The first one is [dakit](https://github.com/DataTalksClub/dakit) - the design system for all my internal tools. It has design tokens, base styles, a small set of components and guidelines.
+
+Initially all my apps were different, so I'd spend time polishing the desings for each. Eventually I combined that into one design system, and all new projects use it for its UI. 
+
+Another one is the shared single sing-on service that I use for all the apps. I can log in only uisng a google account from verified `@datatalks.club` address. It has two parts: the web part for signing it and the device flow part for making sure I can authenticate all the CLI tools. 
