@@ -8,7 +8,7 @@ status: draft
 
 For years, I ran DataTalks.Club on a stack of SaaS products. In 2026 I replaced most of them with my own tools that cost a lot less and are better integrated with each other.
 
-Together, those subscriptions used to cost me roughly €9.8k per year. Now the infra for running them costs around €1.6k per year. This means I save around €8.2k per year, and I can finally have a justification for paying $$$ for all the AI subscriptions.
+Together, these services used to cost me roughly €9.8k per year and now it's down to €1.6k per year. So I save around €8.2k per year that I can use as a justification for paying $$$ for all the AI subscriptions.
 
 Here's the list of tools I replaced:
 
@@ -21,11 +21,11 @@ Here's the list of tools I replaced:
 | Calendly | $171 per year |
 | DocuSign | €96 per year |
 
-In total, roughly €9.8k per year.
+In total, the cost is roughly €9.8k per year.
 
 I also moved off Trello. I wasn't paying for it, but the free version wasn't enough, and instead of upgrading, I implemented my own solution.
 
-Most of my services are pretty lean and run on AWS Serverless (Lambda, API Gateway, DynamoDB, SQS), so I only pay for them when I actually use them. I put them all behind a custom SSO service and make sure they have APIs and CLIs so that my agents can easily interact with them. 
+Most of my services are pretty lean and run on AWS Serverless (Lambda, API Gateway, DynamoDB, SQS), so I only pay for them when I actually use them. I put them behind a custom SSO service and make sure they have APIs and CLIs so that my agents can easily interact with them.
 
 In this article, I go through each of the tools, how I used them and how I went about replacing them.
 
@@ -38,11 +38,11 @@ In this article, I go through each of the tools, how I used them and how I went 
 
 Airtable is a very convenient service when you want to create a form, share it with others, and programmatically pull data out of it.
 
-I used it extensively since I started DataTalks.Club in 2020:
+I used it extensively for DataTalks.Club:
 
-- All signups for our courses were collected via Airtable 
-- I used it as an internal CRM for sponsors, companies, deals as well as for managing podcast guests 
-- Also I used it for managing the website content: my (human) assistant, who wasn't very tech-savvy, would use it for entering people profiles, books, events, podcast episodes and all other content for [our website](https://datatalks.club/)
+- Collecting signups for our courses
+- An internal CRM for sponsors, companies and deals, and for managing podcast guests
+- Managing the website content: my (human) assistant, who wasn't very tech-savvy, used it to enter people profiles, books, events, podcast episodes and all other content for [our website](https://datatalks.club/)
 - Slack registrations for people who had trouble joining our community
 
 <figure>
