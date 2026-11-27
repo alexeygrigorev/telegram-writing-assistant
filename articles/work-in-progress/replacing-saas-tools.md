@@ -362,9 +362,9 @@ Another one is the shared single sign-on service that I use for all the apps. I 
 
 I started replacing these tools because I wanted to save money. But now all these tools are a part of one flow, so I'm also saving a lot of time. 
 
-And it's probably a difficult time for SaaS businesses. Anyone with access to AI can rebuild an app in one afternoon, unless it has a real moat, like infra that's expensive to run (Loom), network effect and reliability (Zoom), or access to the community (Meetup).
+If you're paying for a SaaS subscription, check if it's something you can easily replace. That's actually quite fun.
 
-And if you're paying for a SaaS subscription, check if it's something you can easily replace. That's actually quite fun.
+I do realize that it's very a difficult time for SaaS businesses now. Anyone with access to AI can rebuild an app in one afternoon, unless it has a real moat, like infra that's expensive to run (Loom), network effect and reliability (Zoom), or access to the community (Meetup). If you're running a business, think what your moat is.
 
 
 ## AI Engineering Buildcamp
