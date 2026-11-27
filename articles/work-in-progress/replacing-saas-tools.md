@@ -14,7 +14,7 @@ Here's the list of tools I replaced:
 
 | Service | Price |
 | --- | --- |
-| MailChimp | €710 per month |
+| MailChimp | $810 per month |
 | Zapier | $40 per month |
 | Airtable | $240 per year |
 | Slido | €180 per year |
@@ -86,7 +86,7 @@ The website generator is also stricter than the old import. I run one command pe
 
 MailChimp sent the DataTalks.Club weekly newsletter. That's around 130,000 subscribers and one send every Monday at 10:00 Berlin time, so 5-7 sends per month.
 
-It was by far my most expensive subscription. I paid around €710 per month, about €13,600 over 19 months in 2025-2026.
+It was by far my most expensive subscription. The plan cost $810 per month for 250,000 contacts. I paid in dollars, so in euros it moved between about €690 and €730 per month, about €13,600 over 19 months in 2025-2026.
 
 I replaced it with [Relay](https://github.com/DataTalksClub/relay). It started in May 2026 as DataMailer, a small email service on top of Amazon Simple Email Service (SES). Emails already worked in AI Shipping Labs, and I wanted the course management platform to use the same logic. So I moved it into a separate service.
 
