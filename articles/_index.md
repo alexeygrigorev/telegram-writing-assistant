@@ -27,7 +27,7 @@ Repository-wide indexes and long-running collections with special underscore-pre
 | Title | Status | Last Updated | Description |
 |-------|--------|--------------|-------------|
 | [Interesting Resources](_interesting-resources.md) | draft | 2026-11-13 | Curated collection of tools, resources, and project ideas for the newsletter |
-| [Substack Archive Index](_substack-archive-index.md) | draft | 2026-11-09 | Lookup table of all published Substack posts (title, description, URL), used to insert direct links to things Alexey has already shared |
+| [Substack Archive Index](_substack-archive-index.md) | draft | 2026-11-27 | Lookup table of all published Substack posts (title, description, URL), used to insert direct links to things Alexey has already shared |
 | [Weekly Log](_weekly-log.md) | draft | 2026-07-09 | Running log of what was done each week. Topics with their own dedicated article appear as short summaries with links; smaller items stay inline |
 
 ## Metadata
@@ -137,7 +137,6 @@ Articles currently being developed from a researched outline.
 
 | Title | Status | Last Updated | Description |
 |-------|--------|--------------|-------------|
-| [I Replaced 6 SaaS Subscriptions with Vibe-Coded Tools and Save €8k a Year](work-in-progress/replacing-saas-tools.md) | draft | 2026-11-27 | Airtable, MailChimp (Relay), Slido (DataQnA), Zapier (Dapier), Calendly (personal-scheduler), DocuSign (DataOps e-signing), Trello (DataOps tasks), Dropbox, n8n and the FAQ assistant, plus the shared dakit design system and auth - what each was used for, what replaced it, and what it cost. |
 | [How I Automated My Business with a Mini PC and AI Agents](work-in-progress/business-automation-setup.md) | draft | 2026-10-16 | Physical and software setup for automating business tasks with a ThinkCentre mini PC, Grok Bot, and VPN-routed AI agents. |
 | [Cloudflare Git for Agents Competition](work-in-progress/cloudflare-git-for-agents-competition.md) | draft | 2026-10-16 | Daily log of participating in Cloudflare's competition to build a git alternative for agentic workloads. |
 | [Organizational Agents - Progress Report](work-in-progress/organizational-agents-progress-report.md) | draft | 2026-10-08 | Experiment with multi-team AI agent organization: hierarchy, self-healing, and the gap between design and operational reliability. |
