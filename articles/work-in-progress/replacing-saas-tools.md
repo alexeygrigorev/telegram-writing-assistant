@@ -78,101 +78,67 @@ MailChimp allowed me to grow DataTalks.Club from 0 to more than 130,000 subscrib
 
 When you register in DataTalks.Club, you enter your email and get the invite to Slack in your inbox. Since September 2020 till the middle of November 2026 this part was automated with MailChimp. 
 
-Even the very first web page for DTC was created on MailChimp. You can still see it in the [Wayback Machine](https://web.archive.org/web/20201101141103/https://www.datatalks.club/), though the email form isn't visible there:
+[The very first web page for DTC](https://web.archive.org/web/20201101141103/https://www.datatalks.club/) was created on MailChimp and stayed there utill [I created a website in December 2020](https://web.archive.org/web/20201203220727/https://www.datatalks.club/). 
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/dtc-first-website.png" alt="The first DataTalks.Club page: 'Do you want to: Talk about data science, machine learning, and engineering? Discuss career options? Get personalized mentoring? Join our slack community!' with an email address field and a Join Now button">
   <figcaption>The first DataTalks.Club page, made with MailChimp - enter your email and get a Slack invite</figcaption>
 </figure>
 
-It also allowed me to make money with DataTalks.Club. Every Monday at 10:00 we send a weekly newsletter, and it contains a sponsored block. Because of that, I could leave my full-time job and make DataTalks.Club my main focus. 
+It was also the tool that allowed me to make money with DataTalks.Club. Every Monday at 10:00 we send a weekly newsletter, and it contains a sponsored block. Because of that, I could leave my full-time job and make DataTalks.Club my main focus. 
 
-But at some point it became too expensive. It was by far my most expensive subscription. The current plan I have costs $810 per month for 250,000 contacts, so almost $10k per year. And it was a very serious discount I managed to get from the MailChimp sales team. The standard rate for a newsletter of my size starts at $1,325 per month for 130,000-150,000 contacts, so almost $16k per year:
+But at some point it became too expensive. It was by far my most expensive subscription. The current plan I have costs $810 per month for 250,000 contacts, so almost $10k per year. And it was a very serious discount I managed to get from the MailChimp sales team. The standard rate for a newsletter of my size starts at $1,325 per month for 130,000-150,000 contacts, so almost $16k per year.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/mailchimp-pricing-130k.png" alt="Mailchimp Compare Marketing plans page with Contacts set to 130,001-150,000 and USD selected. Premium starts at $1,325 per month; Standard, Essentials and Free show 'Contact limit exceeded'">
   <figcaption>MailChimp's list price for 130,000-150,000 contacts: Premium only, starting at $1,325 per month</figcaption>
 </figure>
 
-So the $810 I was paying was about 39% below the list price.
+Yes, MailChimp was making it possible for me to earn money. But at the same time I was always tempted by AWS SES - the email service from Amazon. 
 
-Yes, MailChimp was making it possible for me to earn money. But at the same time I was always tempted by AWS SES - the email service from Amazon. But SES only sends emails, and I didn't want to deal with everything around it myself:
+But SES only sends emails, there's nothing on top of it. If you want to send via SES, you need
 
-- Getting out of the SES sandbox and asking AWS for higher sending limits
-- Handling bounces and spam complaints, and keeping a suppression list so I don't email those people again
+- Get your account approved and get out of the SES sandbox
+- Handle bounces and spam complaints, and keep a suppression list not to email these peole again
+- Constantly ask AWS to increase your limits
 - Unsubscribe links and the one-click unsubscribe headers Gmail and Yahoo now require
-- Setting up SPF, DKIM and DMARC for the domain
+- Set up SPF, DKIM and DMARC for the domain (TODO explain)
 - Tracking opens and clicks
 - Signup forms, double opt-in and managing the lists themselves
 
+But the price was very templing: in eu-west-1 you pay $0.10 per 1000 emails, so an email campaign with 130k subscribers costs only $12-13. That's roughly $60 per months, so more than 10x cheaper than the deal I got. 
 
-But eventually I switched to SES. The price in eu-west-1 is $0.10 per 1,000 emails, so a send to 130k subscribers costs around $12-13. 
+But it took me a long time to migrate to SES fully.
 
-It took me a long time to migrate to SES fully. It started in May 2026 as DataMailer, a small email service on top of SES. Emails already worked in AI Shipping Labs, and I wanted the course management platform to use the same logic. So I moved it into a separate service.
+In addition to DataTalks.Club I have other projects that require emails. My vision was to create a common service for them.
 
-From there, it went step by step:
+I started it in May 2026. I already used SES for AI Shipping Labs, so I ported this code into a separate service, and then included the course management platform and a few small internal tools. 
 
-- May 2026: DataMailer could already import my MailChimp audience from an export
-- July: it synced contacts and tags back to MailChimp, so MailChimp stayed up to date while I tested
-- August: I renamed it to Relay, added background jobs and wrote down the plan for moving the newsletter
-- September and October: I set up the production environment and moved it to my Contabo server
-- 9 November: the first weekly newsletter, #302, went out through Relay, and #303 and #304 followed
+Starting from September I started to prepare the big migration: setting up proper production environment, making sure all the limits are in place, and testing it on smaller campaigns. Until in November 9 I could run the entire newsletter #302 with all 130k subscribers thourgh this srevice. Afther that 303 and 304 also went though it. 
 
-The service I use now is [Relay](https://github.com/DataTalksClub/relay).
+I call this service [Relay](https://github.com/DataTalksClub/relay).
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/relay-dashboard.png" alt="Relay dashboard for the DTC Newsletter client in dark theme. Status cards show complaints (none above 0.1%), recent delivery incidents and 0 waiting emails. Recent Campaign Activity lists a draft and three sent DataTalks.Club Weekly issues - 'Our new free course starts next week' (131,241 recipients, 130,939 delivered), 'Run AI pipelines with Snowflake and Airflow' (131,268 recipients, 130,936 delivered) and 'Product Shipping with AI: from idea to real users' (131,415 recipients, 131,037 delivered). A Deliverability Attention panel lists a complaint with the address blurred">
   <figcaption>The Relay dashboard for the newsletter - three weekly issues sent to about 131,000 subscribers each, with delivery issues and complaints in one place</figcaption>
 </figure>
 
-Relay now runs email and background jobs for all DataTalks.Club services. A client app calls the HTTP API, gets a task ID and checks the status later. The client apps don't need their own worker.
+Relay now runs email and background jobs for all DataTalks.Club services. The clients use the HTTP API to submit a task, get the task ID and can check the status. 
 
-I moved the emails over one step at a time:
 
-- First, the course management platform emails
-- Then the AI Shipping Labs emails
-- And finally the weekly newsletter
-
-The last three weekly newsletters, #302, #303 and #304, went out through Relay, each to about 131,000 subscribers.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/relay-newsletter-304.png" alt="DataTalks.Club Weekly #304 from November 23, 2026 in a Gmail inbox, with the subject 'Product Shipping with AI: from idea to real users', an Unsubscribe link next to the sender, the DTC logo, a short summary of the week and a sponsored block">
   <figcaption>DataTalks.Club Weekly #304, sent on 23 November 2026 through Relay instead of MailChimp</figcaption>
 </figure>
 
-The newsletter was the risky part, because I didn't want anyone to get the same email twice.
-
-So the migration runs both providers in parallel:
-
-- Every subscriber gets a stable bucket from 0 to 99, computed from a hash of their email
-- One MailChimp tag, `delivery-relay`, marks who goes through Relay. The MailChimp campaign excludes that tag
-- The Relay share grows through 5%, 10%, 25%, 50%, 75% and 100%. The first step is roughly 6,500 subscribers
-- Before each send, the MailChimp and Relay recipient counts have to add up to the whole audience
-- A stage only advances if hard bounces stay below 2% and complaints stay well below 0.1%
-- MailChimp sending stops only after at least one successful send to 100% of the list through Relay
-
-The bucket is just a hash of the email:
-
-```python
-def migration_bucket(email):
-    ...
-    return int(digest[:8], 16) % 100
-```
-
-Relay also does things I never had in MailChimp:
-
-- One contact with separate consent per product. The same person can be on the newsletter, a course list and AI Shipping Labs. In MailChimp, separate audiences meant I stored and paid for that person twice
-- Nested lists for courses. A list like `ml-zoomcamp-2026:@e:@homework:homework-1` sits inside the course list, and adding someone to it adds them to every parent
-- An API for code. Every request includes an idempotency key, so a script that crashes halfway can safely run again
-- Background jobs. Relay runs webhook calls with retries, long jobs and cron schedules, so my Django projects don't need their own workers
-- Delivery events in my apps. The course platform and AI Shipping Labs learn about bounces and unsubscribes for each message
-- Inbound mail. Mail to my addresses goes to Relay, spam gets blocked before it's stored, and messages can trigger Dapier workflows
-- A CLI. An agent can pipe its output into an email with `relay`, attachments included
-- Deliverability data I own: DMARC reports, a monthly DKIM check and alerts when SES events are late
-
-I didn't need a drag-and-drop editor, automations, A/B testing or landing pages, so Relay doesn't have them. My emails are versioned templates in Markdown.
+MailChimp has a convenient drag&drop interface for desinigng emails, but Relay has API and CLI, so AI can prepare the newsletter, and I only check the results. 
 
 ## Slido
+
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/slido-logo.png" alt="Slido logo: a green circle with a white s next to the word slido in green">
+</figure>
 
 I used Slido for Q&A during events, podcasts and course launch streams. For events without a Luma page, the Slido link went straight into the announcement.
 
