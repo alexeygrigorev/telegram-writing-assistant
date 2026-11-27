@@ -119,8 +119,8 @@ From there, it went step by step:
 The service I use now is [Relay](https://github.com/DataTalksClub/relay).
 
 <figure>
-  <img src="../../assets/images/replacing-saas-tools/relay-dashboard.png" alt="Relay dashboard in dark theme for the Maven client, with status cards for complaints (none above 0.1%), delivery incidents (none recent), waiting emails (0) and background processing, a Recent Campaign Activity list with a draft and a sent campaign 'An update on your Product Shipping with AI application', a Deliverability Attention panel with no recent incidents, and an SES complaints panel with no complaints recorded. The sidebar has Dashboard, Campaigns, Newsletters, Email activity, Transactional queue, Contacts, Audiences, Templates and Settings">
-  <figcaption>The Relay dashboard - campaigns, delivery issues and SES complaints in one place</figcaption>
+  <img src="../../assets/images/replacing-saas-tools/relay-dashboard.png" alt="Relay dashboard for the DTC Newsletter client in dark theme. Status cards show complaints (none above 0.1%), recent delivery incidents and 0 waiting emails. Recent Campaign Activity lists a draft and three sent DataTalks.Club Weekly issues - 'Our new free course starts next week' (131,241 recipients, 130,939 delivered), 'Run AI pipelines with Snowflake and Airflow' (131,268 recipients, 130,936 delivered) and 'Product Shipping with AI: from idea to real users' (131,415 recipients, 131,037 delivered). A Deliverability Attention panel lists a complaint with the address blurred">
+  <figcaption>The Relay dashboard for the newsletter - three weekly issues sent to about 131,000 subscribers each, with delivery issues and complaints in one place</figcaption>
 </figure>
 
 Relay now runs email and background jobs for all DataTalks.Club services. A client app calls the HTTP API, gets a task ID and checks the status later. The client apps don't need their own worker.
@@ -131,7 +131,7 @@ I moved the emails over one step at a time:
 - Then the AI Shipping Labs emails
 - And finally the weekly newsletter
 
-The last two newsletters, #303 on 16 November and #304 on 23 November, went out through Relay.
+The last three weekly newsletters went out through Relay, each to about 131,000 subscribers. The latest one, #304, went out on 23 November.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/relay-newsletter-304.png" alt="DataTalks.Club Weekly #304 from November 23, 2026 in a Gmail inbox, with the subject 'Product Shipping with AI: from idea to real users', an Unsubscribe link next to the sender, the DTC logo, a short summary of the week and a sponsored block">
