@@ -1,13 +1,11 @@
 ---
-title: "AI Migrated My Apps from AWS to Bare Metal and Now I Pay 70% Less"
+title: "AI Migrated My Apps from AWS to Bare Metal and Now I Pay 63% Less"
 subtitle: "How I migrated from AWS to Contabo from my phone while travelling in China"
 ---
 
-On October 21, I received an email from AWS saying that I had spent more than $500. My cloud bill was growing more and more, and at some point I decided to do something about it.
+On October 21, I received an email from AWS saying that I had spent more than $500. My cloud bill was growing more and more, and on that day I decided to do something about it.
 
-I have a few projects and until October, they all ran on AWS.
-
-Among other things, I had there:
+Prior to that day, most of my apps were running on AWS. Among other things, I had there:
 
 - The [DataTalks.Club course management platform](https://courses.datatalks.club/)
 - The [AI Shipping Labs](https://aishippinglabs.com/) website
@@ -20,26 +18,20 @@ Among other things, I had there:
   <!-- Screenshot received on 27 November 2026. Final Cost Explorer data puts the crossing on October 19 (org cumulative $506.60) -->
 </figure>
 
-Each of these apps had both dev and prod environments. I used ECS as the container orchestrator for running these apps and RDS as the managed database.
-
-With this setup, each app cost about $160 per month on average. I took the October 1 to 21 bill of the main account, scaled it to a full month and split it across the four apps.
-
-This is what each app cost per month:
+With this setup, each app cost about $160/month, with approximately this breakdown per service: 
 
 - Database (RDS): $57
 - Load balancer: $23
-- Containers (ECS and EC2): $15
-- NAT gateway, storage and other EC2 costs: $10
+- ECS and EC2: $15
+- NAT gateway and other EC2 costs: $10
 - Public IPv4 addresses: $7
 - WAF, secrets and keys: $9
 - AWS support plan: $11
 - Tax: $26
 
-I moved all this to 2 VPS servers, costing €35 per month each, or €70 in total.
+I moved all of them to 2 VPS machines, costing €35/month each (including VAT), or €70 in total.
 
-From the alert and the decision to leave AWS to the completed migration, it took two days.
-
-I was also travelling - on that day we landed in Zhangjiajie in China, and most of the time I was enjoying the views in the national park.
+I was also travelling - the day before we landed in Zhangjiajie in China, and most of the time I was enjoying the views in the national park. I was doing it entirely from my phone using AI. 
 
 <figure>
   <img src="../../assets/images/aws-to-contabo-coolify/zhangjiajie-oct-22.jpg" alt="A misty valley in Zhangjiajie National Forest Park: tall sandstone cliffs covered in trees rise above a forest, with a clear stream running over rocks in the foreground">
@@ -47,32 +39,34 @@ I was also travelling - on that day we landed in Zhangjiajie in China, and most 
   <!-- Photo received on 27 November 2026, taken 2026-10-22 (PXL_20261022_045621563). EXIF/GPS stripped -->
 </figure>
 
-Maybe you remember my post about agents deleting my database. A lot of things happened since then and I had a lot of trust in my production system. I wouldn't call it 100% bulletproof, but I was very certain that if things go wrong, I can bring everything back. It wasn't seamless but went pretty well.
-
 In this post, I want to share how I did it:
 
-- Looking for hosting
+- Cost analysis
+- Looking for cheap hosting
 - Using a container management system
 - Moving one app at a time
-- Cleanup
 - Observability
 - All incidents that happened
+
+Yes, I used AI for this migration and AI had access to my production environment. 
+
+I know better than anyone waht can go wrong when you do it: in February 2026 I accidentally deleted a production database while terraform migration with Claude. TODO link. 
+
+But a lot of things happened since then. By October I had a lot of trust in my production system. I wouldn't call it 100% bulletproof, but I had backups in all possible places and I was certain that I can recover the data if things go bad.
+
+In the end it went pretty smooth and was over in 2 days.
 
 
 ## Cost analysis
 
 I have two AWS accounts:
 
-- main - I use it for production, and it accounted for $450 out of $500
+- main - for production, it accounted for $450 out of $500
 - sandbox - for experiments and internal tools, accounted for the remaining $50
 
-I was surprised that sandbox cost that much because I only run serverless stuff, so first I wanted to figure out what was running there. Out of $50, $10 went to KMS and $5 to Secrets Manager. Some of these keys were left there after broken deploys and were just sitting there. I cleaned them and moved the rest to my own secret manager. 
+I was surprised that sandbox cost that much because I only run serverless stuff. So first I wanted to figure out what was running there. Out of $50, $10 went to KMS and $5 to Secrets Manager. Some of these keys were left there after broken deploys and were just sitting there. I cleaned them and moved the rest to my own secret manager. 
 
-Next I looked into the production account. With $455.50 for October 1 to 21, AWS was projecting $650-$700 per month.
-
-So I tried to understand the breakdown of this $455.50.
-
-The main drivers were:
+Next I looked into the production account. With $455.50 for October 1 to 21, the main drivers were of the cost were:
 
 - RDS: $160
 - Elastic Load Balancing: $64
@@ -86,82 +80,78 @@ The main drivers were:
 - KMS: $3
 - + Tax: $73
 
+It was only 2/3 of the month and AWS was projecting $650-$700 by the end of October.
+
 I started checking where each of these lines was coming from.
 
 Public IPv4 was $20. Each public IP costs $3.60/month and I had 8 of them: for load balancers, a NAT gateway and a bastion host to connect to my VPC.
 
 Business Support+ comes from the night [I dropped our production database](https://aishippingblog.com/p/how-i-dropped-our-production-database). I upgraded to get faster help from AWS and for now I still keep it.
 
-Each service contributed a lot. I didn't pay a lot for ECS containers, about $53 per month for all apps. But we add load balancers, public IP addresses, firewall and secrets on top, and it becomes about $200 per month. And of course we also need RDS, which is an additional $230 per month.
+I didn't pay a lot for ECS containers ($53/month for all apps), but with load balancers, public IP addresses, firewall and secrets on top, it becomes about $200 per month. And of course we also need to keep data somewhere, which adds $230/month.
 
-Also when I dropped the database, I made sure I have backups in all possible places. One of these places was S3. Every day I'd create an RDS snapshot and then export it to S3, which cost around $1 per day or $30 per month.
+When I dropped the database, I made sure I had backups in all possible places. One of these places was S3. Every day I'd create an RDS snapshot and then export it to S3, which cost around $1 per day or $30/month.
 
 ## The first steps
 
-I didn't initially plan to move to bare metal, but I noticed that there are a lot of things that were adding up. So I wanted to remove them.
+The first thing I noticed was that a lot of things were adding up. I wanted to remove them.
 
-So I gave my agents this task:
+So I gave my agents a task:
 
 1. Move all secrets into one shared Secrets Manager setup on the main account
 2. Find a cheaper managed database provider instead of AWS RDS
-3. Replace the three load balancers with one nginx server
+3. Replace all the load balancers with a single nginx server
 4. Find out how to cut the snapshot export price
 
 The load balancers were quite annoying. I needed them for zero-downtime deployment: when I roll out a new version, ECS would spin up a new container, wait till it becomes healthy, and only then route traffic to it. After that it can safely kill the container with the previous version.
 
-But apart from that, there was no load to balance, and each one cost about $30 per month. I had 3, so it was about $90 per month. Plus each load balancer also needs public IP addresses, one per availability zone, which adds about $7 per month for each. Very annoying.
+But apart from that, there was no load to balance, and each LB cost about $30 per month. I had 3, so it was about $90 per month. Additionally, each LB needs a public IP address, one per availability zone, which adds about $7 per month for each.
 
-So I thought: what if we replace them with a single nginx server?
+So I decided to replace them with a single nginx server, and AI confirmed that it was a solid idea. 
 
 
+## Dedicated servers
 
-## Bare metal
+At the same time, I remembered reading that 37signals, the company behind Basecamp and HEY, moved from the cloud to its own servers and [expected to save more $2 million per year](https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd).
 
-At the same time, I remembered reading about 37signals, the company behind Basecamp and HEY. They moved from the cloud to their own servers and [expect to save more than $10 million over five years](https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd).
+I also rent a dedicated server on Hetzner. It has an AMD Ryzen 5 3600 with 6 cores and 12 threads, 64 GB of RAM and two 512 GB disks. It's quite a powerful machine - much better than the containers I used for hosting the apps. So I asked AI if all these services would fit a machine like that. It said yes, with room to spare. And I pay only €30/month for it. 
 
-I had some concerns about managing the database myself.
+It was eventually a no-brainer decision to move the apps to a dedicated server.
 
-And actually I realized that I pay only about €30 per month for my dedicated server on Hetzner. It has an AMD Ryzen 5 3600 with 6 cores and 12 threads, 64 GB of RAM and two 512 GB NVMe disks.
-
-It's quite a powerful machine - much better than the containers I used for hosting the apps. So I asked AI if all these services would fit a machine like that. It said yes, with room to spare.
-
-My main concern with bare metal was running the database for that, but then I realized that if I do regular backups myself and periodically check that these backups work, it doesn't really matter if I host the database myself or pay somebody to manage it.
+But my main concert was the databases. I know that running and managing a database is not the easiest task and I have always preferred to rely on a managed service for that. But then I continued thining about it and concluded that if I do regular backups myself and periodically check that these backups work, it doesn't really matter if I host the database myself or pay somebody to manage it.
 
 So I decided to explore the bare metal option.
 
-The problem was that I rented this machine in January 2026 and pay about €30 per month for it. You can't find prices like that anymore. I definitely didn't want to pay Y/mo (current price), so I wanted to find a cheaper alternative.
+The problem was that I rented my server in January 2026. If you check Hezner now, you won't find prices like 30/month anymore, and the current ones are Y/mo (TODO: put the current price). I wanted to find a cheaper alternative.
 
-So I asked the agents to look for hosting alternatives. I created a Revolut card with a limit of €100 per month and gave them a task - find two machines with 64 GB RAM each with a budget of €70-80. If it was 4 machines with 32 GB each, it would also work for me.
+So I asked the agents to look for hosting alternatives. I created a Revolut card with a limit of €100/month and gave them a task - find two machines with 64 GB RAM each with the total budget of €70-80. If it was 4 machines with 32 GB each, it would also work for me.
 
 I went to bed and asked the agents to be ready by the next morning, China time.
 
 In the end, they picked two Cloud VPS 16 instances from [Contabo](https://contabo.com/), each with 16 cores and 64 GB of RAM. The promo price was about €29.60 each, and the total came to €70.44 per month including VAT.
 
-This price already includes the machines and IP addresses, so I didn't need to pay for anything extra like load balancers.
-
-Technically, these are virtual servers, not bare metal. But the billing works the same way: I pay a fixed monthly price for the whole machine.
+Technically, these are virtual servers, not dedicated ones, but it didn't really matter, as long as I pay fixed price for them.
 
 
 ## Coolify
 
-I needed a way to manage the applications the same way Kubernetes or ECS do: I have the Docker images and the container manager take care of deploying and serving them.
+ECS is quite convenient: I build a Docker image, hand it to ECS and it takes care of deploying and serving them.
 
-I didn't want to use Kubernetes because it felt like an overkill for what I wanted, so I started searching for an alternative.
+So I needed a way to do something similar on the new servers. I didn't want to use Kubernetes because it felt like an overkill for what I wanted, so I started searching for an alternative.
 
 AI suggested a few options and I decided to go with [Coolify](https://coolify.io/). Coolify is an open-source, self-hosted platform for deploying apps. It runs Docker containers and puts a Traefik reverse proxy in front of them, which handles routing and TLS certificates - this is what ELBs were doing for me in AWS.
 
-
-I asked the agents to install Coolify and connect two servers in a private network, so I didn't have to expose the database externally. While I was having breakfast in the morning, the agents finished the initial setup, with each app running in staging and a database container for each. ECR was replaced with GitHub Container Registry.
+I asked the agents to install Coolify and connect two servers in a private network, so I didn't have to expose the database externally. While I was having breakfast in the morning, the agents finished the initial setup, and run the latest versions of the apps and an empty database for each. ECR was replaced with GitHub Container Registry.
 
 The apps were running but had no data. 
 
 ## The migration
 
-The plan was to migrate the apps in order:
+Now I needed to migrate the apps. I decided to do them in this order: 
 
 - First move Relay, which I wasn't using often back then
 - Then move AI Shipping Labs, which has less traffic
-- And then finally move the course management platform, which has more traffic than all the other apps
+- And then finally move the course management platform
 
 For each app, the plan was to:
 
@@ -172,7 +162,7 @@ For each app, the plan was to:
 - Stop the ECS services
 - Keep the RDS instances for some time as a backup plan
 - Create the final RDS snapshot
-- Delete the RDS and the rest of the infra
+- Delete the RDS and the rest of the infra when everything is stable
 
 Relay didn't have a lot of data to migrate, so it was a good way to test that it worked. The rest went well too, so later that day we switched all DNS and CloudFront for the apps to Coolify's Traefik on Contabo. All three came up healthy.
 
@@ -187,29 +177,27 @@ When everything was healthy, we removed:
 
 For the course management platform I used CloudWatch for monitoring, but since the services were off AWS, I wanted to replace it with a small monitoring stack.
 
-First the agents recommended the usual Grafana + Prometheus + Loki + ... setup. That seemed like an overkill - each of these tools would be a separate container, and I didn't see the point in that.
+First the agents recommended the usual Grafana + Prometheus + Loki + ... setup. (TODO finish it) That seemed like an overkill - each of these tools would be a separate container, and I didn't see the point in that.
 
-So I asked AI to implement a simple one-container approach, and it used VictoriaMetrics, VictoriaLogs, and configured Vector to ship logs and metrics into them. I use vmui for day-to-day checks. I put all the setup into [alexeygrigorev/coolify-observability](https://github.com/alexeygrigorev/coolify-observability).
+So I asked AI to implement a simple one-container approach, and it used VictoriaMetrics, VictoriaLogs, and configured Vector to ship logs and metrics into them. I use vmui for day-to-day checks. I put all the setup into [alexeygrigorev/coolify-observability](https://github.com/alexeygrigorev/coolify-observability). TODO add links for all these tools.
 
-If there are problems, I get an alert to my email, but my agent also gets a copy. Then the agent wakes up and fixes it. It was especially useful on the first days when the apps weren't working properly and it would immediately react to the problems and stabilize the setup.
+Once the stack was installed and alerts configured, I started getting them to my email. But my agent was also getting a copy, waking up and fixing the problem. This feedback loop was especially useful on the first days when the apps weren't working properly. It would immediately react to the problems and stabilize the setup.
 
 ## Backups
 
 I learned the hard way that having data backups is important.
 
-I have a regular backup job that takes the entire database dump and saves it to S3. Between the dumps, all the inserts are tracked too, so if I wanted to recover a database at a particular point in time, I'd take the backup, and then replay all the changes that happened since the snapshot.
+So for the new setup, I have a regular backup job that takes the entire database dump and saves it to S3. Between the dumps, all the inserts are tracked too. If I wanted to recover a database at a particular point in time, I'd take the backup, and then replay all the changes that happened since the snapshot.
 
 If a backup job doesn't get triggered or the number of rows in the export is too little, the monitoring system detects it and fires an alert.
 
-I also learned that thinking that you have a backup is not enough, you also need to make sure that these backups can be used.
-
-So there's another job that I run weekly: we check how long it takes to restore a Postgres dump. On real data, it takes about 26 seconds.
+I also learned that thinking that you have a backup is not enough, you also need to make sure that these backups can be used. So there's another job that I run weekly: we check how long it takes to restore a Postgres dump. On real data, it takes about 26 seconds.
 
 If this job doesn't get triggered, the monitoring system detects that too and fires an alert.
 
 ## Problems
 
-It didn't go seamlessly and there were some problems. But because there was a feedback loop (alert -> dev agent), most of these problems were solved before I even noticed them.
+The migration didn't go seamlessly and there were some problems. But because there was a feedback loop (alert -> dev agent), most of these problems were solved before I even noticed them.
 
 I asked the agent to list them, so here they are:
 
@@ -229,9 +217,11 @@ I asked the agent to list them, so here they are:
 
 I have no idea what most of them even mean, so it's good that they were addressed.
 
-But there were two noticeable problems where I had to intervene. The first was that the websites were serving dummy data for some time. Luckily I noticed that, and asked to fix it. But the users noticed it too and I had a few emails asking about missing data.
+But there were two noticeable problems where I had to intervene.
 
-Another one was the deployment. It wasn't zero-downtime: initially when we deployed I'd get 503 alerts and the dev agent would dismiss them, saying it was a deployment. So I asked for a proper zero-downtime setup like we had with ELB and ECS, and then it stopped happening.
+The first was that the websites were serving dummy data for some time. Luckily I noticed that, and asked to fix it. But the users noticed it too and I had a few emails asking about missing data.
+
+Another one was the deployment. It wasn't zero-downtime: initially when we deployed I'd get 503 alerts and the dev agent would dismiss them, saying it was due to a deployment. So I asked for a proper zero-downtime setup like we had with ELB and ECS, and then it stopped happening.
 
 ## The costs before and after
 
@@ -260,9 +250,9 @@ On a regular November day, the main AWS account costs about $3.78. Together with
 
 ## My AWS bill
 
-I'm writing this article on November 26, and Cost Explorer shows $216.16.
+I'm writing this article on November 26, and Cost Explorer for November shows $216.16.
 
-This is the breakdown:
+This is the current breakdown:
 
 - SES: $56.77
 - RDS backups: $33.03
@@ -276,16 +266,19 @@ This is the breakdown:
 - CloudWatch, Cost Explorer, Secrets Manager, ECR and the rest: about $3.25 together
 - + Tax: $34.93
 
+TODO add pie
 
 Business Support+ costs $29/month. I'm still thinking if I should keep it or not, but because AWS SES is critical for DataTalks.Club (we have our newsletter there!), I believe I should keep it in case I run into some problems with SES.
 
 Also, I have to pay for RDS backups. I was very obsessed with creating backups - you'd be too if you dropped a production database. So obsessed that I created literally undeletable RDS backups. Some of these backups have a 90-day retention policy, and that costs around $1.27 per day. The latest ones are from October 22, so I'll have to pay for them until January 20 when they expire.
 
-Route 53, the AWS DNS service, also grew. Until November 10, it cost about $0.40 per day, almost all of it for DNS queries. The queries cost the same before and after the move. On November 11, we added Route 53 health checks, which check from AWS that our sites respond. They cost about $0.67 per day, so Route 53 now costs between $1.00 and $1.40 per day.
+Route 53, the AWS DNS service, also grew. Until November 10, it cost about $0.40 per day, almost all of it for DNS queries, and the queries cost the same before and after the move. On November 11, we added Route 53 health checks, which check from AWS that our sites respond. They cost about $0.67 per day, so Route 53 now costs between $1.00 and $1.40 per day.
+
+While I moved a lot of things from AWS, I'll still use it
 
 I'll keep using AWS for:
 
-- SES for sending email, and the SQS queues that Relay uses for SES webhooks
+- SES for sending email
 - An S3 bucket for Coolify database backups
 - Route 53 DNS and the CloudFront distribution in front of Relay
 
@@ -298,3 +291,4 @@ I also did most of this work from my phone by talking to my dev assistant. The a
 
 And I had a lot of certainty in my backups. I was very certain I can recover my data if things go wrong, so I was not afraid to let agents handle this completely when I didn't even have access to my computer, and the phone internet connection was great too. In the worst case, I'd re-route the traffic back to AWS and finish the migration when I'm back home in front of the computer. But I didn't need any of that and the migration went smoothly. Most of you didn't even notice any changes.
 
+I will descibe my dev-assistant setup in some future posts, so don't forget to subsribe. 
