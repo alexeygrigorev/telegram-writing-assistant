@@ -42,7 +42,7 @@ I used it extensively since I started DataTalks.Club in 2020:
 
 - All signups for our courses were collected via Airtable 
 - I used it as an internal CRM for sponsors, companies, deals as well as for managing podcast guests 
-- Also I used it for managing the website content: my (human) assistant, who wasn't very tech-savy, would use it for entering people progiles, books, events, podcast episodes and all other content that would eventually go to https://datatalks.club/
+- Also I used it for managing the website content: my (human) assistant, who wasn't very tech-savy, would use it for entering people progiles, books, events, podcast episodes and all other content for [our website](https://datatalks.club/)
 - Slack registraitons for people who had troubles joining our community
 
 <figure>
@@ -50,22 +50,20 @@ I used it extensively since I started DataTalks.Club in 2020:
   <figcaption>The Airtable table with people profiles. Scripts would automatically pull the data from Airtable for creating the website. </figcaption>
 </figure>
 
-Integraing Airtable was way easier than writing a custom backend for dealing with databases. But now I just ask an agent to create a form and that's it - 20 minutes later I have an app. 
+Integraing Airtable was way easier than writing a custom backend for dealing with databases. But now I just ask AI to create a form and that's it - 20 minutes later I have an app. That's what I eventually did for all the cases where I used Airtable.
 
-That's what I eventually did for all the cases where I used Airtable and now it's a part of the application.
-
-That's why now people who want to register to our course fill in a form on our course management platform.
+So now if you want to register for our course, you fill in a form on our course management platform and not on Airtable.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/cmp-registration-form.png" alt="Course registration form in the course management platform, dark theme, with the Email field pre-filled from the signed-in account ('Using your account email. Log out to use a different email address'), and fields for Name, Company name, Country, Role, and Role and experience">
-  <figcaption>Registration for Data Engineering Zoomcamp at courses.datatalks.club/register/de-zoomcamp/ - a form inside the course platform instead of an Airtable form. For signed-in users the email comes from their account</figcaption>
+  <figcaption>Registration for Data Engineering Zoomcamp at courses.datatalks.club/register/de-zoomcamp/ - a form inside the course platform instead of an Airtable form</figcaption>
 </figure>
 
 I moved things off Airtable one part at a time:
 
 1. Registration moved into the [course management platform](https://github.com/DataTalksClub/course-management-platform) in June 2026
-2. The CRM moved into [DataOps](https://github.com/DataTalksClub/dataops), my platorm for ops, in October 2026
-3. The form for managing content is no longer needed because agents can push content directly to the website
+2. The CRM moved into [DataOps](https://github.com/DataTalksClub/dataops), my platorm for operations, in October 2026
+3. The form for managing content is no longer needed because agents can push content directly to the website, so I removed it in October 2026
 
 I still haven't fully migrated the Slack invite form, but I'm rebuilding the DataTalks.Club website right now and I won't need it there.
 
@@ -78,13 +76,13 @@ I still haven't fully migrated the Slack invite form, but I'm rebuilding the Dat
 
 MailChimp allowed me to grow DataTalks.Club from 0 to more than 130,000 subscribers in the newsletter. 
 
-When you register in DataTalks.Club, you enter your email and get the invite to slack in your inbox. Since September 2020 till the middle of November 2026 this part was automated with MailChimp. 
+When you register in DataTalks.Club, you enter your email and get the invite to Slack in your inbox. Since September 2020 till the middle of November 2026 this part was automated with MailChimp. 
 
-Even the very first web page for DTC was created on MailChimp:
+Even the very first web page for DTC was created on MailChimp
 
 <figure>
-  <img src="../../assets/images/replacing-saas-tools/dtc-first-website.png" alt="The first version of the DataTalks.Club website from 2020, a simple page with an email sign-up form">
-  <figcaption>The first version of the DataTalks.Club website, made with MailChimp</figcaption>
+  <img src="../../assets/images/replacing-saas-tools/dtc-first-website.png" alt="The first DataTalks.Club page: 'Do you want to: Talk about data science, machine learning, and engineering? Discuss career options? Get personalized mentoring? Join our slack community!' with an email address field and a Join Now button">
+  <figcaption>The first DataTalks.Club page, made with MailChimp - enter your email and get a Slack invite</figcaption>
 </figure>
 
 It also allowed me to make money with DataTalks.Club. Every Monday at 10:00 we send a weekly newsletter, and it contains a sponsored block. Because of that, I could leave my full-time job and make DataTalks.Club my main focus. 
