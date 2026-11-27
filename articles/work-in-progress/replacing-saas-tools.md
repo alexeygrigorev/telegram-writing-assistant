@@ -302,12 +302,11 @@ And I pay for all that AI work, so all the money I save go to Anthropic, OpenAI,
 
 ## Costs
 
-All the subscriptions I replaced roughly add up to €9.8k per year. Most of it was MailChimp, but others contributed there too. 
+All the subscriptions I replaced roughly add up to €9.8k per year. Most of it was MailChimp, but others contributed too. 
 
-The replacements aren't free though. Yes, I don't pay the SaaS company, but I have to host them somewhere. 
+The replacements is free*, with an asterisk. I have to host them somewhere. 
 
 This is how much I pay for that:
-
 
 | Replacement | Per month |
 | --- | --- |
@@ -316,27 +315,27 @@ This is how much I pay for that:
 | AWS (without SES) | about $38 |
 | Relay's VPS | €35 |
 
-That's about €130-145 per month, or €1,600-1,750 per year. So I save around €8,050-8,200 per year.
-
+That's about €130-145 per month, or €1,600-1,750 per year.
 
 Here's the breakdown of the AWS costs:
 
-- DynamoDB is the biggest expense: about $15 in November, not counting the incident below. Almost all of it comes from DataOps reading its CRM and task tables. DataQnA's table costs about $0.10 per month, and the scheduler's about $0.01
-- Encryption keys and CloudWatch alarms cost a few dollars each. They're fixed and don't grow with usage
-- Lambda, which runs all the code, cost $0.02 for the whole of November. API Gateway cost $0.39
-- The dtcdev.click domain costs $3 per year, and its DNS zone $0.50 per month
+- DynamoDB is the biggest expense: about $15/month
+- Encryption keys and CloudWatch alarms cost a few dollars each
+- Lambda cost $0.02 for the whole of November
+- API Gateway cost $0.39
+- The domain costs $3 per year, and its DNS zone $0.50 per month
 
-Relay doesn't run on AWS. It runs on two private servers that cost €70.44. The same servers also run the DataTalks.Club and AI Shipping Labs websites, so I count only half of it as Relay.
-
-DataOps contributes a significant amount to the costs, so soon I'll be moving it off Serverless.
+Relay doesn't run on AWS. I rent two private servers that cost €70.44/month. These servers also run the DataTalks.Club and AI Shipping Labs websites, so I count only half of it as Relay.
 
 ## The downside: it's my infrastructure now
 
-I save a lot of money, but I have to deal with all this infrastructure and with the surprises that come with it. These services are essential for running DataTalks.Club as a business, so I have to make sure they are running. That means constant monitoring and fixing things when they break. Agents make it easier though, and a small delay if something is down is not the end of the world.
+I save a lot of money, but I have to deal with all this infrastructure and with the surprises that come with it. 
 
-But there are also surprises. On 16 November, AWS cost $8.66 instead of the usual $1. I was testing Relay to make sure we can send emails fast. We sent 60,000 emails, but the inbox was monitored by Dapier and triggered 60,000 automations. So that was a lot of writes and reads to DynamoDB. 
+These services are essential for running DataTalks.Club as a business, so I have to make sure they are running. That means constant monitoring and fixing things when they break. Agents make it easier though, and a small delay if something is down is not the end of the world.
 
-Extra $7 is not a big deal. It could have been worse. But because I'm managing my infra for these services, I should be more careful and have a lot of monitoring to make sure these surprises don't come often. 
+There are also surprises. On 16 November, AWS cost $8.66 instead of the usual $1. I was testing Relay to make sure we can send emails fast. We sent 60,000 emails, but the inbox was monitored by Dapier and triggered 60,000 automations. So that was a lot of writes and reads to DynamoDB. 
+
+Extra $7.66 is not a big deal, and It could have been worse. But because I'm managing my infra for these services, I should be more careful and monitor usage to avoid future surprises.
 
 
 ## Keeping apps manageable
