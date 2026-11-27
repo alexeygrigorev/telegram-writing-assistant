@@ -270,6 +270,10 @@ Signing in DataOps does a few things DocuSign didn't:
 
 ## Trello
 
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/trello-logo.png" alt="Trello logo: a blue board icon next to the word Trello in blue script">
+</figure>
+
 I used Trello for the DataTalks.Club board, with all my recurring work as cards.
 
 Now I use the task tracker in [DataOps](https://github.com/DataTalksClub/dataops), the same one the /todo command and the invoice automations write to. I imported the active Trello cards in June 2026, and I don't use Trello anymore.
