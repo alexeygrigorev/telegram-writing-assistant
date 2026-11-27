@@ -1,19 +1,65 @@
 {
   "title": "The alert loop",
   "description": "Alerts go to the dev agent as well as to me, so the agent starts fixing a problem before I even read the email.",
-  "canvas": {"width": 900, "height": 760},
-  "layout": {"type": "ring", "card_width": 250, "card_height": 96},
+  "canvas": {
+    "width": 900,
+    "height": 760
+  },
+  "layout": {
+    "type": "ring",
+    "card_width": 250,
+    "card_height": 96
+  },
   "nodes": [
-    {"id": "alert", "title": "Alert fires", "subtitle": "Monitoring rule", "icon": "alert", "color": "red"},
-    {"id": "email", "title": "Email", "subtitle": "To me and the agent", "icon": "message", "color": "blue"},
-    {"id": "agent", "title": "Dev agent", "subtitle": "Investigates and fixes", "icon": "robot", "color": "purple"},
-    {"id": "deploy", "title": "Coolify deploy", "subtitle": "Fix goes to production", "icon": "container", "color": "green"}
+    {
+      "id": "alert",
+      "title": "Alert fires",
+      "subtitle": "Monitoring rule",
+      "icon": "alert",
+      "color": "red"
+    },
+    {
+      "id": "email",
+      "title": "Email",
+      "subtitle": "To me and the agent",
+      "icon": "message",
+      "color": "blue"
+    },
+    {
+      "id": "agent",
+      "title": "Dev agent",
+      "subtitle": "Investigates and fixes",
+      "icon": "robot",
+      "color": "purple"
+    },
+    {
+      "id": "deploy",
+      "title": "Coolify deploy",
+      "subtitle": "Fix goes to production",
+      "icon": "container",
+      "color": "green"
+    }
   ],
-  "center": {"title": "Same turn"},
   "edges": [
-    {"from": "alert", "to": "email", "route": "ring"},
-    {"from": "email", "to": "agent", "route": "ring"},
-    {"from": "agent", "to": "deploy", "route": "ring"},
-    {"from": "deploy", "to": "alert", "route": "ring"}
+    {
+      "from": "alert",
+      "to": "email",
+      "route": "ring"
+    },
+    {
+      "from": "email",
+      "to": "agent",
+      "route": "ring"
+    },
+    {
+      "from": "agent",
+      "to": "deploy",
+      "route": "ring"
+    },
+    {
+      "from": "deploy",
+      "to": "alert",
+      "route": "ring"
+    }
   ]
 }
