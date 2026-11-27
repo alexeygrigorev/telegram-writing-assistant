@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="760" viewBox="0 0 900 760" role="img" aria-labelledby="title desc">
+  <title id="title">The alert loop</title>
+  <desc id="desc">Alerts go to the dev agent as well as to me, so the agent starts fixing a problem before I even read the email.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#7c3aed"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#2563eb"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#c2410c"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#15803d"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#dc2626"/></marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+        <path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10 20h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+    <symbol id="icon-container" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M7 5v14M12 5v14M17 5v14" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24">
+        <path d="M4 4h16v12H9l-5 4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+    <symbol id="icon-robot" viewBox="0 0 24 24">
+        <path d="M12 5V2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="12" cy="2.5" r="1" fill="currentColor"/>
+        <rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M4 10H2.5v5H4M20 10h1.5v5H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="9" cy="11" r="1.3" fill="currentColor"/>
+        <circle cx="15" cy="11" r="1.3" fill="currentColor"/>
+        <path d="M8.5 16h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+    <style>
+      text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      symbol [stroke] { vector-effect: non-scaling-stroke; }
+      .node rect { stroke-width: 2; }
+      .node-boundary rect { stroke-width: 2; stroke-dasharray: 8 8; }
+      .boundary-title { font-size: 16px; font-weight: 750; text-anchor: start; }
+      .node-title { font-weight: 750; text-anchor: middle; }
+      .node-title.icon-copy { text-anchor: start; }
+      .node-subtitle { font-weight: 500; fill: #475569; text-anchor: middle; }
+      .eyebrow { font-weight: 750; letter-spacing: 1px; fill: #475569; text-anchor: middle; }
+      .mention-icon { font-size: 27px; font-weight: 750; text-anchor: middle; }
+      .standalone-mention { font-size: 52px; font-weight: 750; text-anchor: middle; }
+      .icon-node-title { font-size: 16px; font-weight: 750; text-anchor: middle; }
+      .edge { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+      .edge-label rect { stroke-width: 2; }
+      .edge-label text { font-size: 14px; font-weight: 750; text-anchor: middle; dominant-baseline: central; }
+      .divider { stroke: #cbd5e1; stroke-width: 2; stroke-dasharray: 6 8; stroke-linecap: round; }
+      .center-annotation { fill: #f1f5f9; stroke: none; }
+      .center-title { font-weight: 800; letter-spacing: 0.08em; fill: #334155; text-anchor: middle; }
+      .center-detail { font-weight: 600; fill: #475569; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="900" height="760" fill="#ffffff"/>
+
+  <path class="edge" d="M575 123.88A285 285 0 0 1 730.93 332" stroke="#64748b" marker-end="url(#arrow-gray)"/>
+  <path class="edge" d="M730.93 428A285 285 0 0 1 575 636.12" stroke="#64748b" marker-end="url(#arrow-gray)"/>
+  <path class="edge" d="M325 636.12A285 285 0 0 1 169.07 428" stroke="#64748b" marker-end="url(#arrow-gray)"/>
+  <path class="edge" d="M169.07 332A285 285 0 0 1 325 123.88" stroke="#64748b" marker-end="url(#arrow-gray)"/>
+
+  <circle class="center-annotation" cx="450" cy="380" r="68"/>
+  <text class="center-title" x="450" y="385.33" font-size="16">Same turn</text>
+
+  <g class="node node-red" transform="translate(325 47)" filter="url(#shadow)">
+    <rect width="250" height="96" rx="18" fill="#fef2f2" stroke="#dc2626"/>
+    <use href="#icon-alert" x="45.97" y="18" width="34" height="34" color="#dc2626"/>
+    <text class="node-title icon-copy" x="87.72" y="42.2" font-size="20">Alert fires</text>
+    <text class="node-subtitle" x="125" y="73" font-size="16">Monitoring rule</text>
+  </g>
+  <g class="node node-blue" transform="translate(610 332)" filter="url(#shadow)">
+    <rect width="250" height="96" rx="18" fill="#eff6ff" stroke="#2563eb"/>
+    <use href="#icon-message" x="71.25" y="18" width="34" height="34" color="#2563eb"/>
+    <text class="node-title icon-copy" x="113" y="42.2" font-size="20">Email</text>
+    <text class="node-subtitle" x="125" y="73" font-size="16">To me and the agent</text>
+  </g>
+  <g class="node node-purple" transform="translate(325 617)" filter="url(#shadow)">
+    <rect width="250" height="96" rx="18" fill="#f5f3ff" stroke="#7c3aed"/>
+    <use href="#icon-robot" x="44.34" y="18" width="34" height="34" color="#7c3aed"/>
+    <text class="node-title icon-copy" x="88.24" y="42.2" font-size="20">Dev agent</text>
+    <text class="node-subtitle" x="125" y="73" font-size="16">Investigates and fixes</text>
+  </g>
+  <g class="node node-green" transform="translate(40 332)" filter="url(#shadow)">
+    <rect width="250" height="96" rx="18" fill="#ecfdf5" stroke="#15803d"/>
+    <use href="#icon-container" x="22.16" y="18" width="34" height="34" color="#15803d"/>
+    <text class="node-title icon-copy" x="65.34" y="42.2" font-size="20">Coolify deploy</text>
+    <text class="node-subtitle" x="125" y="73" font-size="16">Fix goes to production</text>
+  </g>
+</svg>

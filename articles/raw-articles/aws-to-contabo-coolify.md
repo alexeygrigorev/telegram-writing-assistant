@@ -50,7 +50,7 @@ In this post, I want to share how I did it:
 
 Yes, I used AI for this migration and AI had access to my production environment. 
 
-I know better than anyone waht can go wrong when you do it: in February 2026 I accidentally deleted a production database while terraform migration with Claude. TODO link. 
+I know better than anyone what can go wrong when you do it: in February 2026, I [accidentally deleted a production database](https://aishippingblog.com/p/how-i-dropped-our-production-database) during a Terraform migration with Claude.
 
 But a lot of things happened since then. By October I had a lot of trust in my production system. I wouldn't call it 100% bulletproof, but I had backups in all possible places and I was certain that I can recover the data if things go bad.
 
@@ -66,7 +66,7 @@ I have two AWS accounts:
 
 I was surprised that sandbox cost that much because I only run serverless stuff. So first I wanted to figure out what was running there. Out of $50, $10 went to KMS and $5 to Secrets Manager. Some of these keys were left there after broken deploys and were just sitting there. I cleaned them and moved the rest to my own secret manager. 
 
-Next I looked into the production account. With $455.50 for October 1 to 21, the main drivers were of the cost were:
+Next I looked into the production account. With $455.50 for October 1 to 21, the main drivers of the cost were:
 
 - RDS: $160
 - Elastic Load Balancing: $64
@@ -112,17 +112,17 @@ So I decided to replace them with a single nginx server, and AI confirmed that i
 
 ## Dedicated servers
 
-At the same time, I remembered reading that 37signals, the company behind Basecamp and HEY, moved from the cloud to its own servers and [expected to save more $2 million per year](https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd).
+At the same time, I remembered reading that 37signals, the company behind Basecamp and HEY, moved from the cloud to its own servers and [expected to save more than $2 million per year](https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd).
 
 I also rent a dedicated server on Hetzner. It has an AMD Ryzen 5 3600 with 6 cores and 12 threads, 64 GB of RAM and two 512 GB disks. It's quite a powerful machine - much better than the containers I used for hosting the apps. So I asked AI if all these services would fit a machine like that. It said yes, with room to spare. And I pay only €30/month for it. 
 
 It was eventually a no-brainer decision to move the apps to a dedicated server.
 
-But my main concert was the databases. I know that running and managing a database is not the easiest task and I have always preferred to rely on a managed service for that. But then I continued thining about it and concluded that if I do regular backups myself and periodically check that these backups work, it doesn't really matter if I host the database myself or pay somebody to manage it.
+But my main concern was the databases. I know that running and managing a database is not the easiest task and I have always preferred to rely on a managed service for that. But then I continued thinking about it and concluded that if I do regular backups myself and periodically check that these backups work, it doesn't really matter if I host the database myself or pay somebody to manage it.
 
 So I decided to explore the bare metal option.
 
-The problem was that I rented my server in January 2026. If you check Hezner now, you won't find prices like 30/month anymore, and the current ones are Y/mo (TODO: put the current price). I wanted to find a cheaper alternative.
+The problem was that I rented my server in January 2026. If you check Hetzner now, you won't find prices like €30/month anymore: the same server costs €59/month before VAT. I wanted to find a cheaper alternative.
 
 So I asked the agents to look for hosting alternatives. I created a Revolut card with a limit of €100/month and gave them a task - find two machines with 64 GB RAM each with the total budget of €70-80. If it was 4 machines with 32 GB each, it would also work for me.
 
@@ -141,7 +141,12 @@ So I needed a way to do something similar on the new servers. I didn't want to u
 
 AI suggested a few options and I decided to go with [Coolify](https://coolify.io/). Coolify is an open-source, self-hosted platform for deploying apps. It runs Docker containers and puts a Traefik reverse proxy in front of them, which handles routing and TLS certificates - this is what ELBs were doing for me in AWS.
 
-I asked the agents to install Coolify and connect two servers in a private network, so I didn't have to expose the database externally. While I was having breakfast in the morning, the agents finished the initial setup, and run the latest versions of the apps and an empty database for each. ECR was replaced with GitHub Container Registry.
+<figure>
+  <img src="../../assets/images/aws-to-contabo-coolify/before-after.png" alt="Before and after diagram. Before, on AWS: a separate stack for each app, with a load balancer at $30 per month, an ECS service and an RDS database at about $57 per month. After, on two Contabo servers running Coolify for €70 per month: one Traefik proxy for all apps, the app containers for all four apps, and a Postgres container per app">
+  <figcaption>On AWS, each app had its own load balancer and database. On Contabo, one proxy serves all four apps</figcaption>
+</figure>
+
+I asked the agents to install Coolify and connect two servers in a private network, so I didn't have to expose the database externally. While I was having breakfast in the morning, the agents finished the initial setup, and ran the latest versions of the apps and an empty database for each. ECR was replaced with GitHub Container Registry.
 
 The apps were running but had no data. 
 
@@ -177,11 +182,16 @@ When everything was healthy, we removed:
 
 For the course management platform I used CloudWatch for monitoring, but since the services were off AWS, I wanted to replace it with a small monitoring stack.
 
-First the agents recommended the usual Grafana + Prometheus + Loki + ... setup. (TODO finish it) That seemed like an overkill - each of these tools would be a separate container, and I didn't see the point in that.
+First the agents recommended the usual Grafana + Prometheus + Loki + Tempo + Alertmanager setup, with Alloy to ship the logs. That seemed like an overkill - each of these tools would be a separate container, and I didn't see the point in that.
 
-So I asked AI to implement a simple one-container approach, and it used VictoriaMetrics, VictoriaLogs, and configured Vector to ship logs and metrics into them. I use vmui for day-to-day checks. I put all the setup into [alexeygrigorev/coolify-observability](https://github.com/alexeygrigorev/coolify-observability). TODO add links for all these tools.
+So I asked AI to implement a simple one-container approach, and it used [VictoriaMetrics](https://victoriametrics.com/), [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/), and configured [Vector](https://vector.dev/) to ship logs and metrics into them. I use vmui, the built-in VictoriaMetrics web UI, for day-to-day checks. I put all the setup into [alexeygrigorev/coolify-observability](https://github.com/alexeygrigorev/coolify-observability).
 
 Once the stack was installed and alerts configured, I started getting them to my email. But my agent was also getting a copy, waking up and fixing the problem. This feedback loop was especially useful on the first days when the apps weren't working properly. It would immediately react to the problems and stabilize the setup.
+
+<figure>
+  <img src="../../assets/images/aws-to-contabo-coolify/alert-loop.png" alt="A loop of four steps: an alert fires from a monitoring rule, an email goes to me and the agent, the dev agent investigates and fixes the problem, and a Coolify deploy puts the fix into production, after which monitoring checks again">
+  <figcaption>Alerts go to the dev agent as well as to me, so the fix often starts before I read the email</figcaption>
+</figure>
 
 ## Backups
 
@@ -266,7 +276,10 @@ This is the current breakdown:
 - CloudWatch, Cost Explorer, Secrets Manager, ECR and the rest: about $3.25 together
 - + Tax: $34.93
 
-TODO add pie
+<figure>
+  <img src="../../assets/images/aws-to-contabo-coolify/november-aws-bill.png" alt="Pie chart of the main AWS account for November 1 to 26, 2026, $216.16 in total: SES for Relay emails $56.77 (26%), tax $34.93 (16%), RDS backups $33.03 (15%), Business Support+ $29.00 (13%), WAF $24.46 (11%), Route 53 $22.33 (10%), everything else $15.64 (7%)">
+  <figcaption>Where the November AWS money goes</figcaption>
+</figure>
 
 Business Support+ costs $29/month. I'm still thinking if I should keep it or not, but because AWS SES is critical for DataTalks.Club (we have our newsletter there!), I believe I should keep it in case I run into some problems with SES.
 
@@ -274,9 +287,7 @@ Also, I have to pay for RDS backups. I was very obsessed with creating backups -
 
 Route 53, the AWS DNS service, also grew. Until November 10, it cost about $0.40 per day, almost all of it for DNS queries, and the queries cost the same before and after the move. On November 11, we added Route 53 health checks, which check from AWS that our sites respond. They cost about $0.67 per day, so Route 53 now costs between $1.00 and $1.40 per day.
 
-While I moved a lot of things from AWS, I'll still use it
-
-I'll keep using AWS for:
+While I moved a lot of things from AWS, I'll keep using it for:
 
 - SES for sending email
 - An S3 bucket for Coolify database backups
@@ -291,4 +302,4 @@ I also did most of this work from my phone by talking to my dev assistant. The a
 
 And I had a lot of certainty in my backups. I was very certain I can recover my data if things go wrong, so I was not afraid to let agents handle this completely when I didn't even have access to my computer, and the phone internet connection was great too. In the worst case, I'd re-route the traffic back to AWS and finish the migration when I'm back home in front of the computer. But I didn't need any of that and the migration went smoothly. Most of you didn't even notice any changes.
 
-I will descibe my dev-assistant setup in some future posts, so don't forget to subsribe. 
+I will describe my dev-assistant setup in some future posts, so don't forget to subscribe. 
