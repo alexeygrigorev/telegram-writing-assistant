@@ -194,44 +194,43 @@ I added a visual designer, but the actual workflows are stored in git as Yaml fi
   <figcaption>The invoice workflow in the Dapier designer - an email trigger, Python code steps and a condition. The same workflow can be edited as YAML</figcaption>
 </figure>
 
-All my Zapier automations now run through Dapier. The /todo command and the invoice automations changed on the way. With Zapier they wrote rows into a Google spreadsheet. Now they create tasks in my task tracker in DataOps. I cancelled Zapier.
-
-The YouTube repost is the simplest example. When a new video comes out, a message appears in our Slack announcements channel. This is how it looked with Zapier (left) and how it looks now with Dapier (right):
+All my Zapier automations now run through Dapier.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/youtube-slack-before-after.png" alt="Two Slack messages side by side from the YouTube app. Left, with the Zapier icon: 'New video on our YouTube channel! Building an AI Platform: SDK Design, Model Routing, Vector Search & Evals' with a link and the video preview. Right, with a tomato icon for Dapier: 'New video on our YouTube channel! Navigating the Maze of Production Machine Learning' with a link and the video preview">
   <figcaption>The new-video post in Slack: sent by Zapier before (left) and by Dapier now (right)</figcaption>
 </figure>
 
-Telegram shows the difference best. Zapier has a basic Telegram integration, but my workflows need more than "new message" and "send message".
+Since I'm not resticted by Zapier's limits, I can automate much more than previosly:
 
-With Dapier, my Telegram workflows can do this:
+- Automating Telegram messages
+- Monitoring all AI and Data newsletters to see if there's a new potential sponsor
+- ...
 
-- Taps on inline buttons come in as their own event
-- Messages can go into a specific forum topic
-- The bot can keep a message at the top of the chat. A scheduled workflow for our Berlin breakfast meetups posts the message, fixes it at the top and removes the old one from there
-- One workflow can start from both email and Telegram. The todo intake takes tasks from an email address and from three Telegram triggers
+And I can add my own integrations easilty, like:
 
-I also use Dapier for things I never did with Zapier:
-
-- Sending emails. A workflow can send email directly, so notifications and reports don't need a separate service
-- Ad-hoc automation from the terminal. Dapier holds all my tokens for Google, Slack, Zoom, Dropbox and Typefully. So its CLI gives me one way to reach all those services. When I or an agent need a one-off script, there's no new OAuth app to set up and no token to paste anywhere. I exported all my Typefully posts for this article that way
-
-A few more things Zapier didn't have:
-
-- A shared token broker. My other tools ask Dapier for short-lived tokens. The scheduler gets calendar and Zoom access this way, and DataOps gets Google Sheets and Dropbox
-- Coding agents as a step. A workflow can start a headless agent session, and the result comes back as an event or an email
-- LLM steps. An LLM can pick a branch or extract structured data, and Dapier tracks what those calls cost
-- Email addresses from workflows. Publishing an email-triggered workflow creates an address like `name@dtcdev.click`, with an allowlist of senders
-- Workflows in git, with a CLI and skills so agents can write workflows too
-- Replaying any run, or all failed runs in one go
-- Real Python and JavaScript code steps, loops and branches
-- Actions for my own systems, like creating invoice items in DataOps
-- No per-run pricing. Dapier runs on Lambda, SQS and DynamoDB, with alarms on failures
+- When a zoom call ends, trigger a coding agent on my hetzner
+- Make a routing decision based on Jev
+- Extract eveyrthing from invoices and put it into our accounting system
+- Save leads to our internal CRM
 
 In total, Dapier has 18 trigger connectors and 105 actions across about a dozen services and my own tools.
 
+Dapier also has CLI, which lets me do a lot of ad-hoc automations directly from my terminal:
+
+- Sending emails via Gmail
+- Sending messaages in Slack
+- Pulling data from Zoom for ad-hoc processing
+- Publishing social media posts 
+- Getting files from GDrive and Dropbox 
+
+It gets a bit expensive with the automations I run (TODO Cost) so I will probably migrate it soon to a small server.
+
 ## Calendly
+
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/calendly-logo.png" alt="Calendly logo: a blue C-shaped icon next to the word Calendly in blue">
+</figure>
 
 I used Calendly for booking calls with sponsors, collaborators and AI Shipping Labs members. Every "let's find a time" with a sponsor or collaborator went through my Calendly link.
 
