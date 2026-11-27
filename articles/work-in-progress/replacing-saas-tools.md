@@ -6,9 +6,6 @@ tags: [saas, automation, agents, datatalks-club, infrastructure, costs]
 status: draft
 ---
 
-# The SaaS Tools I Replaced with My Own
-
-Working draft. Facts below are collected from voice notes, chats, bookkeeping and the repositories themselves. Gaps are listed in "Open questions" at the end.
 
 For years DataTalks.Club ran on a stack of SaaS subscriptions: Airtable, MailChimp, Slido, Zapier, Calendly, DocuSign. With coding agents it became realistic to replace them with small tools tailored to our case. Since there are agents now, it is finally possible to take this on.
 
@@ -18,7 +15,7 @@ Part of the saving goes back into AI. I pay for six AI subscriptions - Claude, C
 
 Most of the replacements share the same shape: Python on AWS serverless (Lambda, API Gateway, DynamoDB, SQS), a shared DataTalks.Club login for the admin side, and an API so agents and scripts can drive them instead of clicking through a UI.
 
-| SaaS | Price |
+| Service | Price |
 | --- | --- |
 | MailChimp | €700 per month |
 | Zapier | $40 per month |
@@ -39,7 +36,9 @@ What we used it for, three things:
 2. Our internal CRM - sponsors, companies, deals and podcast guests
 3. Managing the website content. People profiles, book of the week, events and podcast episodes were entered in Airtable, and a daily script pulled the records, generated the website pages, and marked them as "Done" in Airtable. The events base is the one we add events to
 
-Why it stopped fitting: everything went through Airtable, and integrating with Airtable is a lot of pain - very hard to do. I wanted something more tailored to our case.
+Why it stopped fitting: Airtable is a very easy way to create a form and then pull the data from it programmatically. That was its value for us. But everything went through Airtable, and integrating with it is a lot of pain - very hard to do. I wanted something more tailored to our case.
+
+With agents, the "easy form" part stopped being an advantage. I can connect any custom database quickly, and when I need a new form, I ask AI to create it in my app. Twenty minutes later I have it - already connected to the right data, with no sync script in between. So there's no need for Airtable anymore.
 
 What replaced it, one part at a time:
 
@@ -50,8 +49,8 @@ What replaced it, one part at a time:
 The Airtable subscription is now cancelled. One form is still on Airtable - the Slack invite form. The free plan is enough for it, and it will be replaced soon too.
 
 <figure>
-  <img src="../../assets/images/weekly-log/course-platform-registration.jpg" alt="Course registration form titled 'Fake Course' labeled as a dev-only registration campaign, with Email, Name, Country, Role, and Comment fields and a newsletter opt-in checkbox">
-  <figcaption>The course management platform registration form (a dev-only test campaign) that replaces the Airtable-based flow</figcaption>
+  <img src="../../assets/images/replacing-saas-tools/cmp-registration-form.png" alt="Course registration form in the course management platform, dark theme, with the Email field pre-filled from the signed-in account ('Using your account email. Log out to use a different email address'), and fields for Name, Company name, Country, Role and Role and experience">
+  <figcaption>Registration for Data Engineering Zoomcamp at courses.datatalks.club/register/de-zoomcamp/ - a form inside the course platform instead of an Airtable form. For signed-in users the email comes from their account</figcaption>
 </figure>
 
 ### What Airtable didn't have
