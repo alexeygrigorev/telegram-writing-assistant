@@ -40,6 +40,8 @@ Why it stopped fitting: Airtable is a very easy way to create a form and then pu
 
 With agents, the "easy form" part stopped being an advantage. I can connect any custom database quickly, and when I need a new form, I ask AI to create it in my app. Twenty minutes later I have it - already connected to the right data, with no sync script in between. So there's no need for Airtable anymore.
 
+It's also more integrated for the people registering. The form is part of the course platform, so someone who is already signed in doesn't have to type their email or details again - registering for the next course takes a few clicks.
+
 What replaced it, one part at a time:
 
 1. Registration moved into the [course management platform](https://github.com/DataTalksClub/course-management-platform). Registration campaigns landed on 2026-06-08 and a registration landing-page admin a week later
