@@ -247,10 +247,9 @@ It wasn't as straightforward to clone as Slido, but after a few iterations it wa
 
 I used DocuSign for freelancer agreements and sponsor contracts. I don't need to do it regularly, but I was still paying for the DocuSign subscription. I'd very much prefer a volume-based prices instead of a subscription, so I was already shopping for an alternative, when I realized that it's not that difficult to build an alternative. 
 
-In EU there's a regulation on electronic signatures called eIDAS. In the simplest form, the signer gets a one-time link to their email and clicks "Sign". It's legally recognized: a court can't reject it just because it's electronic. That's enough for freelancer agreements and sponsor contracts, as long as you keep track of who signed, when, and that the document didn't change afterwards.
+In EU there's a regulation on electronic signatures called eIDAS.
 
-So all I needed to do was to ask AI to implement it. Now I integrated it into my ops platform in early November.
-
+In the simplest form, the signer gets a one-time link to their email and clicks "Sign". It's legally recognized and that's enough for freelancer agreements and sponsor contracts. All you need to do is keep track of who signed, when, and that the document didn't change afterwards. So I asked AI to implement it and now it's integrated into my ops platform since early November.
 
 ## Trello
 
@@ -258,7 +257,7 @@ So all I needed to do was to ask AI to implement it. Now I integrated it into my
   <img src="../../assets/images/replacing-saas-tools/trello-logo.png" alt="Trello logo: a blue board icon next to the word Trello in blue script">
 </figure>
 
-All the operational work in DataTalks.Club was managed in Trello. For every newsletter, podcast, webinar and book of the week, we created a card from a template and moved it through columns (stages of the process). 
+All the operational work in DataTalks.Club was managed in Trello. For every newsletter, podcast, webinar and book of the week event, we created a card from a template and moved it through the stages of the process. 
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/trello-board.png" alt="DataTalks.Club Trello board with columns Templates (11), Preparation (8), Announced (1), After event (0) and Done (105). Template cards for the weekly newsletter, book of the week, podcast and webinar; cards like '[Podcast] 2026-SEP-07 - Topic - Brett Coleman', '[Webinar] 2026-SEP-15 - Topic - Irina Krotova' and '[Newsletter] Weekly email #311 (11 JAN 2027) - Snowplow' with checklist counts such as 8/42 and 0/15">
@@ -267,9 +266,9 @@ All the operational work in DataTalks.Club was managed in Trello. For every news
 
 Inside each card, we have a description with links to the process documents and a bunch of checklists.
 
-Trello is great, but I didn't like that I had to go through each of the cards to tick the tasks. I wanted to have one work queue that was coming from all the cards, plus some ad-hoc tasks on top of that in the same queue. 
+Trello is great, but I didn't like that I had to go through each of the cards to tick the tasks. I wanted to have one work queue that was coming from all the cards, plus some ad-hoc tasks on top of that. 
 
-I attempted to do it multiple times. My first more-or-less successful attempt was called "DataTasks for DataTalks" and I described it in [I Built an AI Agent Team for Software Development and Tested on 5 Real Projects](https://aishippingblog.com/p/i-built-an-ai-agent-team-for-software). Eventually I merged it with my system for managing all the process documents, and added bookkeeping, CRM and other things on top. Now all the DataTalks.Club operations are run in this system. I call it [DataOps](https://github.com/DataTalksClub/dataops). 
+I attempted to do it multiple times. My first more-or-less successful attempt was called "DataTasks for DataTalks" and I described it in [I Built an AI Agent Team for Software Development and Tested on 5 Real Projects](https://aishippingblog.com/p/i-built-an-ai-agent-team-for-software). Eventually I merged it with my system for managing the process documents, and added bookkeeping, CRM and other things on top. Now all the DataTalks.Club operations are run in this system. I call it [DataOps](https://github.com/DataTalksClub/dataops). 
 
 Like all the other tools, DataOps has an API and a CLI, so it integrates easily with the rest of the tools via Dapier, and my agents can use it for running day-to-day ops. 
 
@@ -282,19 +281,19 @@ The CRM data from Airtable moved here too.
 
 ## Services I can't replace
 
-There are services that I can't replace with a vibe-coded solution. 
+There are services that I can't easily replace. 
 
-Loom is a video recorder: I record a video, and immediately get a link that I can share with others. I use it a lot for recording videos for my courses. 
+One of them is Loom. It's a video recorder: I record a video, and immediately get a link that I can share with others. I use it for recording videos for my courses.
 
-I calculated how much I'd pay for storing the videos and for letting people play them. The main cost was storage plus a content delivery network (CDN). A good CDN turned out to be more expensive than the money I pay for the Loom subscription. Perhaps later I can automate YouTube integration, but it's not straightforward and can get me banned.
+I'm not happy with it, so I wanted to create my own. But when I calculated how much I'd pay for storing the videos and for CDN, I decided to keep using Loom. A good CDN turned out to be more expensive than the money I pay for the subscription. Perhaps later I can automate YouTube integration, but it's not straightforward and can get me banned.
 
-Zoom is another one. I might eventually replace Loom, but I have doubts I'll ever be able to do it with Zoom. Zoom is reliable and everyone has it, and I use it a lot. Building it would take ages. There are alternatives that I can potentially use, but they cost around the same. 
+Zoom is another one. Zoom is reliable and everyone has it, and I use it a lot too. Building it would take ages. There are alternatives that I can potentially use, but they cost around the same. 
 
-I'm also paying for Google Workspace. I can't vibe-code that.
+I'm also paying for Google Workspace for 3 DataTalks.Club accounts. I can't vibe-code that.
 
-I pay $720/year for Meetup. Yes, it's not cheap, but they make it possible for people to discover events without me promoting them. 
+Finally, I pay $720/year for Meetup. Yes, it's not cheap, but they make it possible for people to discover events without me promoting them. 
 
-And of course I can't vibe-code an alternative to Anthropic and OpenAI. 
+And I pay for all that AI work, so all the money I save go to Anthropic, OpenAI, Grok, Gemini, Z.ai, and OpenCode.
 
 ## Costs
 
