@@ -32,6 +32,10 @@ In this article, I go through each of the tools I replaced: why I replaced it an
 
 ## Airtable
 
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/airtable-logo.png" alt="Airtable logo: a yellow, red and blue cube icon next to the word Airtable">
+</figure>
+
 TOOD add logo
 
 Airtable is a very convenient service when you want to create a form, share it with others, and programmatically pull data out of it.
