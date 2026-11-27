@@ -206,7 +206,7 @@ Since I'm not restricted by Zapier's limits, I can automate much more than previ
 And I can add my own integrations easily, like:
 
 - When a Zoom call ends, trigger a coding agent on my Hetzner server
-- Make a routing decision based on Jev
+- Make a routing decision based on [Jev](https://aishippingblog.com/p/jev-a-decision-model-that-does-not)
 - Extract everything from invoices and put it into our accounting system
 - Save leads to our internal CRM
 
