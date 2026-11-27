@@ -41,6 +41,12 @@ From the alert and the decision to leave AWS to the completed migration, it took
 
 I was also travelling - on that day we landed in Zhangjiajie in China, and most of the time I was enjoying the views in the national park.
 
+<figure>
+  <img src="../../assets/images/aws-to-contabo-coolify/zhangjiajie-oct-22.jpg" alt="A misty valley in Zhangjiajie National Forest Park: tall sandstone cliffs covered in trees rise above a forest, with a clear stream running over rocks in the foreground">
+  <figcaption>Zhangjiajie National Forest Park on October 22, while the agents were moving the apps</figcaption>
+  <!-- Photo received on 27 November 2026, taken 2026-10-22 (PXL_20261022_045621563). EXIF/GPS stripped -->
+</figure>
+
 Maybe you remember my post about agents deleting my database. A lot of things happened since then and I had a lot of trust in my production system. I wouldn't call it 100% bulletproof, but I was very certain that if things go wrong, I can bring everything back. It wasn't seamless but went pretty well.
 
 In this post, I want to share how I did it:
