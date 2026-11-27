@@ -140,9 +140,16 @@ MailChimp has a convenient drag&drop interface for desinigng emails, but Relay h
   <img src="../../assets/images/replacing-saas-tools/slido-logo.png" alt="Slido logo: a green circle with a white s next to the word slido in green">
 </figure>
 
-I used Slido for Q&A during events, podcasts and course launch streams. For events without a Luma page, the Slido link went straight into the announcement.
+I used Slido for Q&A during events, podcasts and course launch streams. 
 
-Around September, I got an email from the Slido team saying that my subscription would be renewed. I thought, "It's just a page with a QR code and a list of questions". One hour later I had a replacement. It was the easiest service to replace.
+Around September, I got an email from the Slido team saying that my plan expires and I need to renew it:
+
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/slido-renewal-email.png" alt="Email from Slido: 'Your Slido Engage plan linked to your account expires today. To continue using Slido, simply go to your account and renew your plan now.' with a Renew now button and a note that the account will not renew automatically">
+  <figcaption>The email from Slido that made me replace it</figcaption>
+</figure>
+
+I thought, "It's just a page with a QR code and a list of questions". One hour later I had a replacement. It was the easiest service to replace.
 
 The replacement is [DataQnA](https://github.com/DataTalksClub/dataqna), a self-hosted Slido clone running serverless on AWS at qna.dtcdev.click. Attendees join a room by link or QR code, ask questions and upvote each other's. I answer the top-ranked ones from a presentation view that I share on stream.
 
