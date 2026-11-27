@@ -7,13 +7,23 @@ status: draft
 ---
 
 
-For years DataTalks.Club ran on a stack of SaaS subscriptions: Airtable, MailChimp, Slido, Zapier, Calendly, DocuSign. With coding agents it became realistic to replace them with small tools tailored to our case. Since there are agents now, it is finally possible to take this on.
 
-The result: the subscriptions cost roughly €9.5k per year, and the replacements cost about €1,600-1,750 per year to run. That saves around €7,700-7,900 per year - about €650 per month - and most of it comes from replacing MailChimp. The details are in "What it costs to run" below.
+For years, I ran DataTalks.Club on a stack of SaaS subscriptions. In 2026 I replaced six of them with small tools of my own, built with coding agents.
 
-Part of the saving goes back into AI. I pay for six AI subscriptions - Claude, Codex, Grok, Gemini, Z.ai and OpenCode Go - and the agents running on them built these tools. The money that used to go to SaaS now at least partly offsets them.
+Together, those subscriptions cost me roughly €9.5k per year. The replacements cost about €1,600-1,750 per year to run. So I save around €7,700-7,900 per year, and most of it comes from MailChimp.
 
-Most of the replacements share the same shape: Python on AWS serverless (Lambda, API Gateway, DynamoDB, SQS), a shared DataTalks.Club login for the admin side, and an API so agents and scripts can drive them instead of clicking through a UI.
+Part of the saving goes back into AI. I pay for six AI subscriptions, and the agents running on them built these tools. So the money I used to spend on SaaS now partly pays for them.
+
+These are the six AI subscriptions:
+
+- Claude
+- Codex
+- Grok
+- Gemini
+- Z.ai
+- OpenCode Go
+
+Here's what I paid for each tool:
 
 | Service | Price |
 | --- | --- |
@@ -26,60 +36,83 @@ Most of the replacements share the same shape: Python on AWS serverless (Lambda,
 
 In total, roughly €9.5k per year.
 
-I also moved off Trello and Dropbox. Neither was a paid subscription, so they aren't in the table, but they're covered at the end of the list below.
+I also moved off Trello and Dropbox. I didn't pay for either of them, so they aren't in the table, and I describe them at the end.
+
+Most of the replacements look the same inside. They're Python apps on AWS serverless (Lambda, API Gateway, DynamoDB, SQS). Each one has an admin side behind a shared DataTalks.Club login. And each one has an API, so agents and scripts can use them instead of clicking through a UI.
 
 ## Airtable
 
-What we used it for, three things:
+I used Airtable for three things:
 
-1. Collecting registrations for the course management platform. Registration forms for all courses ran on Airtable, and course announcements linked to Airtable forms
-2. Our internal CRM - sponsors, companies, deals and podcast guests
-3. Managing the website content. People profiles, book of the week, events and podcast episodes were entered in Airtable, and a daily script pulled the records, generated the website pages, and marked them as "Done" in Airtable. The events base is the one we add events to
+1. Collecting registrations for the course management platform. All course registration forms ran on Airtable, and course announcements linked to them
+2. My internal CRM for sponsors, companies, deals and podcast guests
+3. Managing the website content. I entered people profiles, book of the week, events and podcast episodes in Airtable. A daily script pulled the records, generated the website pages and marked them as "Done"
 
-Why it stopped fitting: Airtable is a very easy way to create a form and then pull the data from it programmatically. That was its value for us. But everything went through Airtable, and integrating with it is a lot of pain - very hard to do. I wanted something more tailored to our case.
+Airtable is an easy way to create a form and then pull the data from it programmatically. That's why I used it. But everything went through Airtable, and integrating with it was a lot of pain.
 
-With agents, the "easy form" part stopped being an advantage. I can connect any custom database quickly, and when I need a new form, I ask AI to create it in my app. Twenty minutes later I have it - already connected to the right data, with no sync script in between. So there's no need for Airtable anymore.
+With agents, the easy forms stopped being an advantage. I can connect any custom database quickly. When I need a new form, I ask AI to create it in my app, and 20 minutes later I have it. It's already connected to the right data, with no sync script in between. So there's no need for Airtable anymore.
 
-It's also more integrated for the people registering. The form is part of the course platform, so someone who is already signed in doesn't have to type their email or details again - registering for the next course takes a few clicks.
-
-What replaced it, one part at a time:
-
-1. Registration moved into the [course management platform](https://github.com/DataTalksClub/course-management-platform). Registration campaigns landed on 2026-06-08 and a registration landing-page admin a week later
-2. The CRM moved into [DataOps](https://github.com/DataTalksClub/dataops), our operations portal. In October 2026 it imported companies, deals and podcast episodes from Airtable, merging companies by domain and people by email
-3. Website content moved into DataOps too. Since 2026-10-17 the website pages are generated from the DataOps API instead of Airtable. The old Airtable import is no longer used
-
-The Airtable subscription is now cancelled. One form is still on Airtable - the Slack invite form. The free plan is enough for it, and it will be replaced soon too.
+It's also more integrated for the people who register. The form is part of the course platform. Someone who's already signed in doesn't need to type their email or details again, so registering for the next course takes a few clicks.
 
 <figure>
-  <img src="../../assets/images/replacing-saas-tools/cmp-registration-form.png" alt="Course registration form in the course management platform, dark theme, with the Email field pre-filled from the signed-in account ('Using your account email. Log out to use a different email address'), and fields for Name, Company name, Country, Role and Role and experience">
+  <img src="../../assets/images/replacing-saas-tools/cmp-registration-form.png" alt="Course registration form in the course management platform, dark theme, with the Email field pre-filled from the signed-in account ('Using your account email. Log out to use a different email address'), and fields for Name, Company name, Country, Role, and Role and experience">
   <figcaption>Registration for Data Engineering Zoomcamp at courses.datatalks.club/register/de-zoomcamp/ - a form inside the course platform instead of an Airtable form. For signed-in users the email comes from their account</figcaption>
 </figure>
 
+I moved things off Airtable one part at a time:
+
+1. Registration moved into the [course management platform](https://github.com/DataTalksClub/course-management-platform) in June 2026
+2. The CRM moved into [DataOps](https://github.com/DataTalksClub/dataops), my operations portal, in October 2026. It imported companies, deals and podcast episodes from Airtable, merging duplicates by domain and email
+3. Website content moved into DataOps too. Since October 2026, the website pages are generated from the DataOps API, and the old Airtable import is gone
+
+I cancelled the Airtable subscription. One form is still there: the Slack invite form. The free plan is enough for it, and I'll replace it soon too.
+
+Registration in the course platform now does more than an Airtable form could:
+
+- Staff approve or reject applicants, and an approved applicant is enrolled even if they create their account later
+- People have to confirm their email. The form checks the domain, sends two reminders, and the registration expires after 7 days
+- Newsletter consent is part of the form, and approved registrants get a personal invite link
+- After registering, people see up to three other courses and can sign up for them in one click
+- I see where each registration came from through UTM and referrer tracking
+- Staff get one daily digest instead of an email for each registration
+
+The website generator is also stricter than the old import. I run one command per page, like `python scripts/dataops.py podcast <episode>`. It never commits anything, so I review the diff, build the site and push myself. It refuses to overwrite an existing page, and it won't link to a speaker who doesn't have a profile yet.
+
 ## MailChimp
 
-What we use it for: the weekly newsletter (around 130,000 subscribers, one send every Monday at 10:00 Berlin time, 5-7 sends per month) and course emails.
+MailChimp sent the DataTalks.Club weekly newsletter. That's around 130,000 subscribers and one send every Monday at 10:00 Berlin time, so 5-7 sends per month.
 
-Why replace it: it is by far the most expensive subscription on the list - around 700 EUR per month in 2025-2026, about 13,600 EUR over 19 months.
+It was by far my most expensive subscription. I paid around €700 per month, about €13,600 over 19 months in 2025-2026.
 
-What replaces it: [Relay](https://github.com/DataTalksClub/relay). It began as an email service on top of Amazon Simple Email Service. Emails already worked in AI Shipping Labs, and I wanted to move that logic into a separate service so the course management platform and AI Shipping Labs share it. It has since grown into the service that runs email and background jobs for all DataTalks.Club services. A client calls the HTTP API, gets a task ID, and reads status from the same service - client projects don't deploy their own worker.
+I replaced it with [Relay](https://github.com/DataTalksClub/relay). It started in May 2026 as DataMailer, a small email service on top of Amazon Simple Email Service (SES). Emails already worked in AI Shipping Labs, and I wanted the course management platform to use the same logic. So I moved it into a separate service.
 
-The plan was incremental from the start: first course management platform emails, then AI Shipping Labs emails, then possibly the weekly newsletter.
+Relay now runs email and background jobs for all DataTalks.Club services. A client app calls the HTTP API, gets a task ID and checks the status later. The client apps don't need their own worker.
 
-That last step has happened: the last two weekly newsletters, #303 on 16 November and #304 on 23 November, went out through Relay.
+I moved the emails over one step at a time:
+
+- First, the course management platform emails
+- Then the AI Shipping Labs emails
+- And finally the weekly newsletter
+
+The last two newsletters, #303 on 16 November and #304 on 23 November, went out through Relay.
 
 <figure>
-  <img src="../../assets/images/replacing-saas-tools/relay-newsletter-304.png" alt="DataTalks.Club Weekly #304 from November 23, 2026 in a Gmail inbox, with the subject 'Product Shipping with AI: from idea to real users', an Unsubscribe link next to the sender, a 'View this email in your browser' link, the DTC logo, a short summary of the week, and a sponsored block below">
+  <img src="../../assets/images/replacing-saas-tools/relay-newsletter-304.png" alt="DataTalks.Club Weekly #304 from November 23, 2026 in a Gmail inbox, with the subject 'Product Shipping with AI: from idea to real users', an Unsubscribe link next to the sender, the DTC logo, a short summary of the week and a sponsored block">
   <figcaption>DataTalks.Club Weekly #304, sent on 23 November 2026 through Relay instead of MailChimp</figcaption>
 </figure>
 
-The newsletter migration is the risky part, so it is designed to run both providers in parallel without sending anyone a duplicate:
+The newsletter was the risky part, because I didn't want anyone to get the same email twice.
+
+So the migration runs both providers in parallel:
 
 - Every subscriber gets a stable bucket from 0 to 99, computed from a hash of their email
-- One Mailchimp tag, `delivery-relay`, marks who goes through Relay for a given send. The Mailchimp campaign excludes that tag
-- The share moves through 5%, 10%, 25%, 50%, 75% and 100% - roughly 6,500 subscribers in the first step
-- Before each send, the Mailchimp and Relay recipient counts have to add up to the whole audience
-- A stage only advances if hard bounces stay below 2% and complaints well below 0.1%
-- Mailchimp sending is disabled only after at least one successful 100% Relay send
+- One MailChimp tag, `delivery-relay`, marks who goes through Relay. The MailChimp campaign excludes that tag
+- The Relay share grows through 5%, 10%, 25%, 50%, 75% and 100%. The first step is roughly 6,500 subscribers
+- Before each send, the MailChimp and Relay recipient counts have to add up to the whole audience
+- A stage only advances if hard bounces stay below 2% and complaints stay well below 0.1%
+- MailChimp sending stops only after at least one successful send to 100% of the list through Relay
+
+The bucket is just a hash of the email:
 
 ```python
 def migration_bucket(email):
@@ -87,74 +120,77 @@ def migration_bucket(email):
     return int(digest[:8], 16) % 100
 ```
 
-### What MailChimp didn't have
+Relay also does things I never had in MailChimp:
 
-- One contact, separate consent per product. The same person can be on the DataTalks.Club newsletter, a course list and AI Shipping Labs - one record, with subscriptions tracked per product. With MailChimp, separate audiences meant the same person stored and billed twice
-- Nested lists for courses. A list like `ml-zoomcamp-2026:@e:@homework:homework-1` sits inside the course list, and adding someone to a child list adds them to every parent. Each member's data goes into the email template
-- An API built for code. Every request carries an idempotency key - repeating it returns the original task, reusing it for different work returns an error. So a script that crashes halfway can safely run again
-- Background jobs. Relay also runs signed webhook calls with retries, longer jobs that report back when done, and cron schedules that fire once after downtime instead of catching up. Each Django project no longer needs its own worker
-- Delivery events pushed back into our apps. The course platform and AI Shipping Labs learn about deliveries, bounces and unsubscribes through an outbox, per message
-- Inbound mail. Mail to our addresses lands in Relay's mailbox, with spam blocked before it is stored, and can trigger Dapier workflows
-- A CLI for agents. An agent can pipe its output into an email with `relay`, attachments included
-- Deliverability evidence we own: DMARC reports archived and parsed, a monthly DKIM check, and alerts when SES events are missing or late
+- One contact with separate consent per product. The same person can be on the newsletter, a course list and AI Shipping Labs. In MailChimp, separate audiences meant I stored and paid for that person twice
+- Nested lists for courses. A list like `ml-zoomcamp-2026:@e:@homework:homework-1` sits inside the course list, and adding someone to it adds them to every parent
+- An API for code. Every request includes an idempotency key, so a script that crashes halfway can safely run again
+- Background jobs. Relay runs webhook calls with retries, long jobs and cron schedules, so my Django projects don't need their own workers
+- Delivery events in my apps. The course platform and AI Shipping Labs learn about bounces and unsubscribes for each message
+- Inbound mail. Mail to my addresses goes to Relay, spam gets blocked before it's stored, and messages can trigger Dapier workflows
+- A CLI. An agent can pipe its output into an email with `relay`, attachments included
+- Deliverability data I own: DMARC reports, a monthly DKIM check and alerts when SES events are late
 
-What it deliberately does not have: a drag-and-drop editor, automations and customer journeys, A/B testing, landing pages. Emails are versioned templates in Markdown.
+I didn't need a drag-and-drop editor, automations, A/B testing or landing pages, so Relay doesn't have them. My emails are versioned templates in Markdown.
 
 ## Slido
 
-What we used it for: Q&A during events, podcasts and course launch streams. For events without a Luma page, the Slido link went straight into the announcement, and course Q&A sessions used it too.
+I used Slido for Q&A during events, podcasts and course launch streams. For events without a Luma page, the Slido link went straight into the announcement.
 
-What replaced it: [DataQnA](https://github.com/DataTalksClub/dataqna), a self-hosted Slido replacement running serverless on AWS, live at qna.dtcdev.click. Attendees join a room by link or QR code without signing in, ask questions and upvote each other's. The host answers the top-ranked ones from a projector-ready presentation view.
+Around September, I got an email from the Slido team saying that my subscription would be renewed. I thought, "It's just a page with a QR code and a list of questions". One hour later I had a replacement. It was the easiest service to replace.
+
+The replacement is [DataQnA](https://github.com/DataTalksClub/dataqna), a self-hosted Slido clone running serverless on AWS at qna.dtcdev.click. Attendees join a room by link or QR code, ask questions and upvote each other's. I answer the top-ranked ones from a presentation view that I share on stream.
+
+So it's a 100% clone of the Slido Q&A, with extra features and better integration on top.
 
 <figure>
-  <img src="../../assets/images/replacing-saas-tools/dataqna-office-hours.png" alt="YouTube stream 'Production AI Agents for Generative Media: Office Hours Week 2' showing the DataQnA presentation view: a QR code and the join link qna.dtcdev.click/r/production-ai-agents-for-generative-media on the left, and a list of attendee questions ranked by upvotes on the right, each with pin and answer buttons. A 'Marked answered - Undo' toast is visible, with '+5 more in the queue' and a footer with Undo, Spotlight, QR code, Dark and Fullscreen controls. Alexey's webcam is in the corner">
+  <img src="../../assets/images/replacing-saas-tools/dataqna-office-hours.png" alt="YouTube stream 'Production AI Agents for Generative Media: Office Hours Week 2' showing the DataQnA presentation view: a QR code and the join link qna.dtcdev.click/r/production-ai-agents-for-generative-media on the left, and a list of attendee questions ranked by upvotes on the right, each with answer buttons. A 'Marked answered - Undo' toast is visible, with '+5 more in the queue' and a footer with Undo, Spotlight, QR code, Dark and Fullscreen controls. Alexey's webcam is in the corner">
   <figcaption>DataQnA during office hours for the Production AI Agents for Generative Media course - the room link and QR code stay on screen, questions are sorted by upvotes, and "answered" can be undone</figcaption>
 </figure>
 
 Two decisions made it simpler than Slido:
 
-- No join code. Slido needs one because a participant has to find the room. In DataQnA the link is the room
-- Every room can be created and driven through a REST API, so recurring events are scripted rather than clicked
+- There's no join code. Slido needs one so participants can find the room. In DataQnA the link is the room
+- I can create and run every room through a REST API, so recurring events are scripted rather than clicked
 
-Live polls, quizzes, word clouds and gamification were left out on purpose.
+I didn't need live polls, quizzes, word clouds and gamification, so I didn't clone them. I only needed the Q&A part.
 
-### What Slido didn't have
+These are the extras that Slido didn't have:
 
-- A permanent `/live` link. It always points to whichever room is open right now. I put it once into a podcast description or a course syllabus and never update it
-- Rooms created by scripts. The API takes an idempotency key, so a script that creates one room per podcast episode can run again safely. Rooms can be created as drafts weeks ahead and close themselves at a set time - after a one-hour podcast or a four-month cohort. The response includes the public link and a QR code
-- Co-host codes instead of accounts. A guest host gets a passcode for one room - no email, no account, and revoking it works on the next request
-- A projector-first presentation view. One pinned question, undo on "answered", no spinners on the shared screen, and a big QR code while the room is still empty
-- Data that is ours. Each room has its own retention period, archived rooms are deleted after 7 days unless reopened, there is no tracking or third-party scripts, and IP addresses are only stored hashed for rate limiting
-- Questions are capped at 234 characters, so every question fits on one card. No downvotes
-- Hosting costs significantly less. DataQnA is serverless - API Gateway, two Lambda functions and a DynamoDB table - so the cost follows actual usage instead of a yearly Slido plan
+- A permanent `/live` link that always opens the room that's live right now. I put it once into a podcast description or a course syllabus and never update it
+- Rooms created by scripts. A script can create one room per podcast episode weeks ahead, and each room closes automatically after the stream. The API returns the public link and a QR code
+- Co-host codes instead of accounts. A guest host gets a passcode for one room, with no email and no account
+- A presentation view made for the projector, with undo on "answered" and a big QR code while the room is still empty
+- Data I control. Each room has its own retention period, there's no tracking, and IP addresses are stored only as hashes for rate limiting
+- Questions are capped at 234 characters, so every question fits on one card
+- Lower hosting costs. DataQnA is serverless, so I pay for actual usage instead of a yearly plan. Its database costs about $0.10 per month
 
-Things I removed on purpose a day after the first version: a moderation queue, join codes and exports. Moderation is now just deleting a question after the fact.
+A day after the first version, I removed a moderation queue, join codes and exports. I moderate by deleting a question after the fact.
 
 ## Zapier
 
-What we used it for, on the minimal plan:
+I used Zapier a lot for automating many parts of DataTalks.Club operations. But they charge per run, so I'd quickly hit my plan limits and had to scale many automations down. Still, it was quite convenient.
+
+I used it for:
 
 - Reposting new YouTube videos to the announcements channel
-- A /todo command in our chat with Grace
-- An invoice automation that saved invoices to Dropbox for our financial reports
+- A /todo command in my Telegram group that posted a task into a TODO spreadsheet
+- Multiple invoice automations that saved invoices to Dropbox for my bookkeeping reports
 
-At one point I had cut Zapier down to just the YouTube one.
+I tried to replace Zapier multiple times, but with no luck. At some point I tried n8n. It was good, but self-hosting it would cost around $30 per month, so it didn't make much sense.
 
-What replaced it: [Dapier](https://github.com/DataTalksClub/dapier), a small, code-configured automation runner on AWS serverless. Connectors turn external events into a common format, YAML workflows match those events, and actions deliver signed webhooks or call the DataOps and Slack APIs. YouTube comes in through WebSub, email events come from Relay.
+That changed in July 2026, when I started building my own automation tool with coding agents.
+
+It's called [Dapier](https://github.com/DataTalksClub/dapier), and it runs on AWS serverless. Connectors turn external events into a common format, YAML workflows match those events, and actions call webhooks or my other tools. YouTube videos come in through push notifications, and emails come in through Relay.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/dapier-workflows.png" alt="Dapier Workflows page listing published workflows with their apps, latest run and an On toggle - for example 'Zoom → Upload to S3, hub session', 'Email to agents → Hub session', 'Render finished invoice → DataOps, upload to Dropbox', 'Email to invoice → Merge PDFs, DataOps +2 more' and 'Drive file created → Upload to S3'. Tabs for Workflows, Schedules, Hooks and Polls, with Import YAML and Export all buttons">
   <figcaption>The Dapier workflow list - each workflow is named after its trigger and actions, and can be imported and exported as YAML</figcaption>
 </figure>
 
-Workflows are files, not clicks: you save one with `dapier workflows save file.yaml` and promote it with `dapier workflows publish`.
+Workflows are YAML files, and I save one with `dapier workflows save file.yaml` and publish it with `dapier workflows publish`.
 
-<figure>
-  <img src="../../assets/images/replacing-saas-tools/dapier-email-to-invoice.png" alt="Dapier workflow designer for 'Email to invoice → Merge PDFs, DataOps +2 more' in Canvas mode. The flow starts with 'Email arrives' (route equals invoice), then a Python code step, then an IF/ELSE condition on has_attachment, branching to a Date/time step and another Python code step. The side panel shows the email trigger and sample fields such as trigger.from, trigger.subject, trigger.s3 and trigger.dkim_signatures. Buttons for Duplicate, Test run, Publish draft and Revert, and a Canvas/YAML switch">
-  <figcaption>The invoice workflow in the Dapier designer - an email trigger, Python code steps and a condition. The same workflow can be edited as YAML</figcaption>
-</figure> Each action is mapped to its Zapier counterpart, like Slack find-or-create channel, Zoom create meeting or Google Calendar events.
-
-All three Zapier automations now run through Dapier. The /todo command and the invoice automation changed on the way: with Zapier they wrote rows into a Google Spreadsheet, now they create tasks in our internal task tracker in DataOps.
+This small workflow calls a webhook when a new file appears in Dropbox:
 
 ```yaml
 id: new-dropbox-pdf
@@ -169,226 +205,235 @@ trigger:
   event: file.created
 ```
 
-Dapier also holds the connections to other services. personal-scheduler reads the calendar through it, and its CLI covers services like Typefully - the post exports used for this article went through `dapier typefully`.
+There's also a visual designer for the same workflows:
 
-### What Zapier didn't have
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/dapier-email-to-invoice.png" alt="Dapier workflow designer for 'Email to invoice → Merge PDFs, DataOps +2 more' in Canvas mode. The flow starts with 'Email arrives' (route equals invoice), then a Python code step, then an IF/ELSE condition on has_attachment, branching to a Date/time step and another Python code step. The side panel shows the email trigger and sample fields such as trigger.from, trigger.subject, trigger.s3 and trigger.dkim_signatures. Buttons for Duplicate, Test run, Publish draft and Revert, and a Canvas/YAML switch">
+  <figcaption>The invoice workflow in the Dapier designer - an email trigger, Python code steps and a condition. The same workflow can be edited as YAML</figcaption>
+</figure>
 
-Telegram is the clearest example. Zapier has a basic Telegram bot integration, but our Telegram workflows need more than "new message" and "send message":
+All my Zapier automations now run through Dapier. The /todo command and the invoice automations changed on the way. With Zapier they wrote rows into a Google spreadsheet. Now they create tasks in my task tracker in DataOps. I cancelled Zapier.
+
+Telegram shows the difference best. Zapier has a basic Telegram integration, but my workflows need more than "new message" and "send message".
+
+With Dapier, my Telegram workflows can do this:
 
 - Taps on inline buttons come in as their own event
-- Messages can go into a specific forum topic, and the topic of incoming messages is kept
-- The bot can pin and unpin messages. A scheduled workflow for our Berlin breakfast meetups sends the message, pins it, and unpins the previous one
-- One workflow can be started from both email and Telegram - the todo intake takes tasks from an email address and from three Telegram triggers
+- Messages can go into a specific forum topic
+- The bot can keep a message at the top of the chat. A scheduled workflow for our Berlin breakfast meetups posts the message, fixes it at the top and removes the old one from there
+- One workflow can start from both email and Telegram. The todo intake takes tasks from an email address and from three Telegram triggers
 
-Beyond Telegram, I now use Dapier for things I never used Zapier for:
+I also use Dapier for things I never did with Zapier:
 
 - Sending emails. A workflow can send email directly, so notifications and reports don't need a separate service
-- Ad-hoc automation from the terminal. Dapier holds all the tokens - Google, Slack, Zoom, Dropbox, Typefully - so its CLI is a single way to reach all those services. When I or an agent need a one-off script, like exporting all my Typefully posts for this article, there's no new OAuth app to set up and no token to paste anywhere. The CLI asks Dapier and Dapier makes the call
+- Ad-hoc automation from the terminal. Dapier holds all my tokens for Google, Slack, Zoom, Dropbox and Typefully. So its CLI gives me one way to reach all those services. When I or an agent need a one-off script, there's no new OAuth app to set up and no token to paste anywhere. I exported all my Typefully posts for this article that way
 
-The rest of the list:
+A few more things Zapier didn't have:
 
-- A shared token broker. Dapier keeps the OAuth connections, and my own tools ask it for short-lived tokens - personal-scheduler gets calendar and Zoom access this way, DataOps gets Google Sheets and Dropbox. Refresh tokens never leave Dapier. In Zapier, connections are locked inside Zapier
-- Handing work to a coding agent. A workflow step can start a headless agent session with acceptance criteria, and the result comes back as an event or an email
-- LLM steps. A branch can be chosen by an LLM, and there is a step for structured extraction. Paid API costs are tracked
-- Email addresses by publishing a workflow. An email-triggered workflow claims `name@dtcdev.click`, with an allowlist of senders and an inbox showing what came in and what happened to it
-- Workflows in git. YAML files, a CLI for everything, a visual designer that saves to git, and skills so agents can write workflows themselves
-- Replay any run, bulk-replay failures, and failures count as recovered once a later run succeeds
-- Real Python and JavaScript code steps, loops, branches that join back together
-- Actions for our own systems: creating invoice and sponsor intake items in DataOps, checking a course in the course management platform, rendering HTML to PDF
-- YouTube through push notifications instead of polling
-- No per-task pricing - it runs on Lambda, SQS and DynamoDB, with alarms on failures
+- A shared token broker. My other tools ask Dapier for short-lived tokens. The scheduler gets calendar and Zoom access this way, and DataOps gets Google Sheets and Dropbox
+- Coding agents as a step. A workflow can start a headless agent session, and the result comes back as an event or an email
+- LLM steps. An LLM can pick a branch or extract structured data, and Dapier tracks what those calls cost
+- Email addresses from workflows. Publishing an email-triggered workflow creates an address like `name@dtcdev.click`, with an allowlist of senders
+- Workflows in git, with a CLI and skills so agents can write workflows too
+- Replaying any run, or all failed runs in one go
+- Real Python and JavaScript code steps, loops and branches
+- Actions for my own systems, like creating invoice items in DataOps
+- No per-run pricing. Dapier runs on Lambda, SQS and DynamoDB, with alarms on failures
 
-In total: 18 trigger connectors and 105 actions across Telegram, Slack, Google (Sheets, Drive, Docs, Calendar, Gmail, YouTube), Zoom, Dropbox, S3, email, DataOps, the course platform, LLMs and Typefully.
-
-The Zapier subscription is cancelled.
-
-## n8n
-
-Before Dapier we tried n8n. We set up a server for it but never really used it. There was no subscription, but the server cost around $30 per month, so I stopped it. That server was later replaced with one that runs our Telegram bot and other tools.
+In total, Dapier has 18 trigger connectors and 105 actions across about a dozen services and my own tools.
 
 ## Calendly
 
-What we used it for: booking calls - 30-minute meetings, intros and demos with sponsors, AI Shipping Labs calls. Every "let's find a time" with a sponsor or collaborator went through calendly.com/dtc-alexey.
+I used Calendly for booking calls with sponsors, collaborators and AI Shipping Labs members. Every "let's find a time" with a sponsor or collaborator went through my Calendly link.
 
-What replaced it: [personal-scheduler](https://github.com/alexeygrigorev/personal-scheduler), a Calendly replacement for a single host. Public booking links with duration-aware availability, an admin console behind the shared DataTalks.Club login, and calendar access through Dapier. Python on AWS serverless - Lambda, DynamoDB and an SQS worker.
+I replaced it with [personal-scheduler](https://github.com/alexeygrigorev/personal-scheduler), a scheduler for one host: me. It has public booking links, an admin console behind the shared DataTalks.Club login and calendar access through Dapier. It runs on AWS serverless, like DataQnA.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/personal-scheduler-booking.png" alt="personal-scheduler booking page 'DataTalks.Club - General Chat', hosted by Alexey Grigorev, 30 min, online meeting, confirmed instantly on the host's calendar. A timezone selector set to Europe/Berlin, a December 2026 calendar with dots on days that have open times, a 'Next available day' button, and available times 11:00, 11:30, 14:00 and 16:00 for Tuesday, December 15. A 'Your details' panel on the right says no time is selected yet">
   <figcaption>The personal-scheduler booking page that replaced Calendly - pick a day, pick a time, and the meeting is confirmed on my calendar</figcaption>
 </figure>
 
-The spec keeps it deliberately narrow: invitees open a link, see bookable times, pick a slot, enter their details and get a calendar invitation. The host manages meeting types, availability and bookings. It explicitly says not to turn it into a multi-tenant scheduling platform. The spec came with 47 acceptance tests.
+I kept the scheduler narrow, so people open a link and pick one of the free slots. After they enter their details, they get a calendar invitation. I manage meeting types, availability and bookings in the admin console.
 
-### What Calendly didn't have
+It has a few things that Calendly didn't:
 
-- "Why is this time unavailable?" The admin preview shows the reason for every blocked slot - a conflict, not enough continuous time, buffers, notice period, limits or an integration failure
-- Credentials stay in Dapier. The scheduler gets short-lived calendar and Zoom tokens from Dapier and never stores Google refresh tokens. The Zoom meeting is created before the calendar event, so the join link is already in the invite
-- Each booking keeps a snapshot of its settings, so editing a meeting type later doesn't change existing appointments
-- Strict rules: a long meeting has to be one unbroken block, so a 3-hour slot can't cross lunch, and an incomplete calendar response counts as busy, not free
-- Links made for us: a DataTalks.Club 30 and 60-minute call, an unlisted AI Shipping Labs community call, and a podcast link with 30 to 180-minute options
+- It explains blocked slots. For each unavailable time, the admin view shows why: a conflict, not enough continuous time, a buffer or the notice period
+- Calendar and Zoom tokens stay in Dapier, and the scheduler never stores them. It creates the Zoom meeting first, so the join link is already in the invite
+- Each booking keeps a copy of its settings, so editing a meeting type later doesn't change existing appointments
+- A long meeting has to fit into one free block, so a 3-hour slot can't cross lunch
+- The links are the ones I need: a 30 and 60-minute DataTalks.Club call, an AI Shipping Labs call and a podcast link with 30 to 180-minute options
 
-What it deliberately does not have: multiple hosts, round-robin, group events, payments, SMS, recurring bookings, a workflow builder.
+I didn't need multiple hosts, group events, payments or recurring bookings. So I didn't build them.
 
 ## DocuSign
 
-What we used it for: contracts - freelancer agreements and sponsor contracts. I had the paid version.
+I used DocuSign for contracts: freelancer agreements and sponsor contracts. I had the paid version.
 
-What replaced it: contract e-signing built into [DataOps](https://github.com/DataTalksClub/dataops), live since early November 2026. DataOps generates a contract from an approved sponsor deal, emails the signers in order, and keeps the completed document and the evidence with the deal.
+Contracts are signed inside [DataOps](https://github.com/DataTalksClub/dataops). This has worked since early November 2026. DataOps creates a contract from a sponsor deal, emails the signers in order and keeps the signed document with the deal.
 
-The design document is honest that this is not about money. DocuSign Personal is 9 EUR per month, and at our volume a hosted plan may be cheaper than building and maintaining a signing flow. The reason was integration: the contract status and the signed document stay connected to the deal, without a second signing service and duplicate workflow state.
+This one wasn't about money. DocuSign Personal costs €9 per month, and at my volume that's probably cheaper than building and maintaining my own signing flow. I built it because I wanted the contract connected to the deal, without a second service to keep in sync.
 
-It is a Simple Electronic Signature under eIDAS - not Advanced or Qualified. The decision is to be revisited if a counterparty or the law requires a stronger signature.
+DataOps uses a simple electronic signature under eIDAS, the EU regulation on electronic signatures. If a sponsor or the law ever needs a stronger signature, I'll go back to a provider for that case.
 
-### What DocuSign didn't have
+Signing in DataOps does a few things DocuSign didn't:
 
-- The contract is part of the deal. It must name a deal and stores a snapshot of its terms, so editing the deal later can't change a contract that was already sent
-- A 30-day rule. Signing is refused unless the sponsorship starts at least 30 days later, with a guard against backdating
-- Signing links are single-use, expire, and are bound to the signer's email. Signers go in order - sponsor first, then me. The final PDF has an audit page and a SHA-256 hash, and a `verify` command checks it for tampering
-- Everything is in the CLI: `dataops sponsors contract create|send|status|audit|verify`
+- The contract is part of the deal. It stores a copy of the deal terms, so editing the deal later can't change a contract I already sent
+- Signing needs 30 days' notice. DataOps refuses to sign unless the sponsorship starts at least 30 days later
+- Signing links work once, expire and are bound to the signer's email. The sponsor signs first, then me
+- The final PDF has an audit page and a hash, and a `verify` command checks it for tampering
+- Everything works from the CLI, like `dataops sponsors contract send`
 
 ## Trello
 
-What we used it for: the DataTalks.Club board with our recurring work as cards.
+I used Trello for the DataTalks.Club board, with all my recurring work as cards.
 
-What replaced it: the task tracker in [DataOps](https://github.com/DataTalksClub/dataops) - the same internal tracker the /todo command and invoice automation now write to. DataOps handles task workflows, cards, recurring work, required links and execution state. Active Trello cards were imported as workflow work on 2026-06-28, and later the import linked each card to its template or refused it. We have moved off Trello completely.
+Now I use the task tracker in [DataOps](https://github.com/DataTalksClub/dataops), the same one the /todo command and the invoice automations write to. I imported the active Trello cards in June 2026, and I don't use Trello anymore.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/dataops-cards.png" alt="DataOps Cards board in dark theme with three columns - Preparation (43), Announced (6) and After event (7). Cards for course cohort launches, podcasts, newsletters and workshops each show a type label, date, task progress like 5/9 tasks, the next step, and chips such as '3 waiting', '6 missing proof' and '3 overdue'. The left sidebar has sections for Tasks, Operations (Newsletter, Calendar, Podcast, CRM, Finance, Bookkeeping, Inventory), Marketing and Knowledge">
   <figcaption>The DataOps Cards board that replaced Trello - every course launch, podcast, newsletter and workshop is a card built from a template, with its tasks, the next step, and how many tasks are still missing proof</figcaption>
 </figure>
 
-### What Trello didn't have
+Every course launch, podcast, newsletter and workshop is a card built from a template.
 
-- Tasks know what access they need. A template step lists the accounts it requires - YouTube, Luma, Mailchimp - and an agent without that access leaves the task to someone who has it
-- Proof before closing. A task can require a link or an uploaded file as evidence, and it links to the process doc step it follows
-- Recurring work with rules. Recurring tasks run on the server, carry their process doc, and a date that falls on a weekend moves to Monday. There are alarms if a daily run is missed
-- Dates tied to events. When an event or a podcast release date moves, the open tasks move with it
-- Built for agents. Agents use the same API as the UI, plus the `dataops` CLI and an MCP server, with scoped tokens
-- Intake from other systems. Emails, the /todo command and other sources land in an intake queue instead of someone copying them over
+The tracker does a few things Trello couldn't:
 
-The data that used to be in Airtable became pipelines here too:
+- Tasks know what access they need. A template step lists the accounts it requires, like YouTube or Luma. An agent without that access leaves the task to someone who has it
+- A task can require proof before it's closed, like a link or an uploaded file
+- Recurring tasks follow rules. A date that falls on a weekend moves to Monday, and I get an alarm if a daily run is missed
+- When an event or a podcast release date moves, the open tasks move with it
+- Agents use the same API as the UI, plus the `dataops` CLI and an MCP server
+- Emails, the /todo command and other sources land in an intake queue, so nobody copies them over by hand
 
-- One sponsor deal record from the first contact to payment. A payment creates a "mark invoice paid" task for the deal owner, and bank rows are matched to invoices automatically
-- A podcast pipeline. Release slots are provisional or final, release dates can't be out of order or two in one week, and the episode's tasks move with the release date
+The CRM data I moved from Airtable became pipelines here too:
+
+- A sponsor deal is one record from the first contact to payment. When a payment arrives, DataOps creates a task to mark the invoice as paid
+- Podcast episodes have release slots, and an episode's tasks move with its release date
 - Creating an event card invites the guest automatically
 
 ## Dropbox
 
-What we used it for: storing invoices and preparing financial reports. That part was automated with Zapier - it was the invoice automation from the Zapier section. Podcast recordings also went to a shared Dropbox folder.
+I used Dropbox for storing invoices and preparing reports for my bookkeeping. Zapier automated that part, with the invoice automations from the Zapier section. Podcast recordings also went to a shared Dropbox folder.
 
-I wasn't paying for Dropbox, so this one is not about the subscription.
+I didn't pay for Dropbox, so this one wasn't about the subscription.
 
-What replaced it: DataOps. Invoices and reports now live there. Invoice emails come in through Dapier, and DataOps imports each original PDF and stages an expense draft. For AWS and Stripe invoices it extracts the fields from the PDF; anything it can't read reliably stays a manual draft.
+Invoices and reports now live in DataOps. Invoice emails come in through Dapier, and DataOps imports each PDF as an expense draft. For AWS and Stripe invoices it extracts the fields from the PDF, and anything it can't read reliably stays a manual draft.
 
-Nothing goes into the books on extraction alone. A person has to verify the invoice identity, the actual payment date and the actual EUR amount, with a note on the payment evidence. A USD receipt that shows a EUR tax conversion doesn't count as proof of what the bank charged. Until that check happens, the invoice stays pending.
+Nothing goes into the books on extraction alone. I have to verify the invoice, the actual payment date and the actual amount in euros. A receipt in dollars doesn't prove what the bank charged me. Until I check, the invoice stays pending.
 
-The same review actions are available in the Finance screen, through the API and in the `dataops invoices` CLI - so an agent can process invoices the same way a person does. Reports come from the bookkeeping ledger in the Finance section, which was redesigned in November 2026 as a single annual report.
+The same review actions work in the Finance screen, through the API and in the `dataops invoices` CLI. So an agent can process invoices the same way I do. The reports come from the bookkeeping ledger in the Finance section.
 
-### What the Dropbox and Zapier setup didn't have
+This setup does more than Dropbox and Zapier did together:
 
-- Extraction with cross-checks. Known invoice layouts use templates with arithmetic checks. Other layouts use an LLM reader plus an independent regex check, and any doubt sends the invoice to review. Missing VAT is never guessed. Accuracy is tested on a set of real invoices, with a 98% bar for amounts
-- Safe writes. File names are fixed and never overwritten, every written file and row is read back and checked, and existing formulas and formatting in the sheet are left alone
-- Wider bookkeeping: bank statement parsers, accountant export packages that are blocked until payment evidence is there, and a German tax estimate
+- Extraction has cross-checks. Known invoice layouts use templates with arithmetic checks. Other layouts use an LLM plus an independent check, and any doubt sends the invoice to review
+- Missing VAT is never guessed
+- File names are fixed and never overwritten, and every written file is read back and checked
+- DataOps also parses bank statements, builds export packages for my accountant and estimates German taxes
 
-## What it costs to run
+## Running costs
 
-The subscriptions I replaced added up to roughly €9.5k per year - about €790 per month - most of it MailChimp. The breakdown is in the table at the top.
+The subscriptions I replaced added up to roughly €9.5k per year, about €790 per month. Most of it was MailChimp.
 
-What they cost now, in a normal month without one-offs:
+Here's what the replacements cost in a normal month:
 
 | Replacement | Per month |
 | --- | --- |
 | AWS account - Dapier, DataOps, DataQnA, personal-scheduler and the domain | about $38 before tax |
 | Newsletter sends through SES - around $12 per send, 5-7 sends | $60-85 |
-| Relay's half of the Contabo server | about 35 EUR |
+| Relay's half of the Contabo server | about €35 |
 
-That is about €130-145 per month, or €1,600-1,750 per year, against roughly €9.5k per year before. The saving is around €7,700-7,900 per year, about €650 per month. Most of it is MailChimp.
+That's about €130-145 per month, or €1,600-1,750 per year. So I save around €7,700-7,900 per year.
 
-The AWS number is an upper bound. A normal day costs about $1.20, plus $3 of monthly charges for DNS. The same account also hosts a few of my side projects, so the share of these tools is a bit lower.
+I'd treat the AWS number as an upper bound. A normal day costs about $1.20, plus $3 per month for DNS. The same account also hosts a few of my side projects, so these tools cost a bit less.
 
-Where the AWS money goes on a normal day:
+Here's where the AWS money goes:
 
-- DynamoDB is the biggest line. Almost all of it is DataOps reading its sponsor CRM, tasks and artifacts tables. DataQnA's table costs about $0.10 per month, personal-scheduler's about $0.01
-- KMS encryption keys and CloudWatch alarms are a few dollars each. They are fixed costs - they don't grow with usage
-- Lambda, which runs all the code, cost $0.02 for all of November. API Gateway cost $0.39. Serverless means DataQnA and personal-scheduler cost almost nothing between events
-- The domain: dtcdev.click is registered through Route 53 for $3 per year, and its DNS zone is $0.50 per month
+- DynamoDB is the biggest line. Almost all of it comes from DataOps reading its CRM and task tables. DataQnA's table costs about $0.10 per month, and the scheduler's about $0.01
+- Encryption keys and CloudWatch alarms cost a few dollars each. They're fixed and don't grow with usage
+- Lambda, which runs all the code, cost $0.02 for the whole of November. API Gateway cost $0.39
+- The dtcdev.click domain costs $3 per year, and its DNS zone $0.50 per month
 
-Relay doesn't run on AWS. It runs with Coolify on a Contabo VPS that costs 70.44 EUR. The same server also runs the DataTalks.Club and AI Shipping Labs websites, so I count half of it as Relay.
+Relay doesn't run on AWS. It runs with Coolify on a Contabo server that costs €70.44. The same server also runs the DataTalks.Club and AI Shipping Labs websites, so I count half of it as Relay.
 
-### The downside: it's my infrastructure now
+## The downside: it's my infrastructure now
 
-With SaaS, someone else runs the infrastructure and absorbs the surprises. Now the surprises are mine.
+With SaaS, someone else runs the infrastructure and deals with the surprises. Now the surprises are mine.
 
-On 16 November AWS cost $8.66 in one day instead of the usual $1. Before sending the weekly newsletter to the full list of about 131,000 subscribers through Relay for the first time, an agent ran a capacity test in production: about 60,000 synthetic emails to test addresses on our dev domain, dtcdev.click.
+On 16 November, AWS cost me $8.66 in one day instead of the usual $1. Before the first full newsletter send through Relay, an agent ran a capacity test in production. It sent about 60,000 test emails to addresses on my dev domain, dtcdev.click.
 
-Nobody thought about who else listens to that domain. Dapier receives mail for dtcdev.click. It refused every one of those emails because the sender wasn't on the allowlist - but only after saving each email, up to 65 KB, to its trigger inbox, and reading the workflow configuration to decide what to do with it. That's about 60,000 large writes and millions of reads in an hour and a half. The test also counted against our SES sending quota and reputation, and it left 60,000 junk rows in Dapier's inbox table.
+Nobody thought about who else receives mail for that domain, and Dapier does. It refused every one of those emails because the sender wasn't on the allowlist. But before refusing, it saved each email to its inbox table and read the workflow configuration. That's about 60,000 large writes and millions of reads in an hour and a half.
 
-$7 is not a lot of money. But it shows the kind of problem I now own: two of my own tools interacting in a way nobody planned, with no alarm going off. No budget alert existed in the account either.
+The test also counted against my SES sending quota, and it left 50,000 junk rows in Dapier's inbox table.
 
-What I did about it:
+$7 isn't a lot of money. But it shows the kind of problem I own now: two of my own tools interacting in a way I didn't plan. No alarm went off, and the account had no budget alert either.
 
-- A rule in Relay's agent instructions: no load tests against production SES or real mailboxes. Use a fake SES backend, or the SES mailbox simulator for a handful of real checks
-- Cleaning up the junk rows instead of waiting for them to expire
+Here's what I did about it:
 
-Instructions only work if the agent reads them. Guards in code would make it stick:
+- I added a rule to Relay's agent instructions: no load tests against production SES or real mailboxes. Agents should use a fake SES backend, or the SES mailbox simulator for a few real checks
+- I deleted the junk rows instead of waiting a month for them to expire
 
-- Relay refuses a campaign with more than a few recipients on our own domains, unless it's marked as synthetic - and synthetic campaigns never reach real SES
-- Dapier checks the sender before storing anything, and stores only the envelope for refused mail
-- Alarms on email volume and DynamoDB usage, plus an AWS cost anomaly alert, so a day like this pages me within an hour
+Agents don't always follow instructions, so the next step is checks in code:
 
-## How I keep them manageable: dakit and shared auth
+- Relay should refuse a campaign with more than a few recipients on my own domains, unless it's marked as a test that never reaches real SES
+- Dapier should check the sender before storing anything
+- Alarms on email volume, DynamoDB usage and AWS costs should alert me within an hour
 
-With eight replacements I run eight small apps. Without shared foundations, each would have its own look and its own login. Two shared pieces prevent that: a design system and an auth package.
+## Keeping eight apps manageable
 
-### dakit - one design system
+With eight replacements, I run eight small apps. Without shared parts, each would have its own look and its own login. Two shared pieces prevent that: a design system and an auth package.
 
-[dakit](https://github.com/DataTalksClub/dakit) is the shared design system for the internal tools - DataOps, Dapier, DataQnA, Relay and whatever comes next. One visual language instead of four: tokens, base styles, a small set of components, and guidelines.
+## dakit
 
-It was not designed from scratch. I merged the two strongest styles that already existed: DataOps (neutral GitHub-like surfaces, one blue accent, Inter and IBM Plex Mono) and Dapier (strict status-only color, monospace for data, a proper dark theme, contrast checked numerically). DataOps' look is the reference - when the spec and an app disagree, the app changes.
+[dakit](https://github.com/DataTalksClub/dakit) is the design system for my internal tools: DataOps, Dapier, DataQnA, Relay and whatever comes next. It has tokens, base styles, a small set of components and guidelines.
 
-It is plain CSS and JSON with zero runtime dependencies. An app includes one stylesheet:
+I didn't design it from scratch. I merged the two best styles I already had. DataOps had neutral, GitHub-like surfaces with one blue accent, and Dapier had strict status colors and a good dark theme.
+
+I use the DataOps look as the reference. When the spec and an app disagree, the app changes.
+
+It's plain CSS and JSON with no dependencies.
+
+An app includes one stylesheet:
 
 ```html
 <link rel="stylesheet" href="path/to/dakit/dist/dakit.css">
 ```
 
-The principles are written down so that agents building the apps follow them, not just me:
+I wrote the principles down so the agents building my apps follow them:
 
-- Calm surfaces, one accent. Gray does the work, color goes to one accent and to status
-- Color is status, not decoration. Green, amber and red appear only to report state
-- Data reads as data. Numbers, IDs and code are in IBM Plex Mono, prose in Inter
-- No vanity metrics. No KPI tiles restating what the list below already says - show the list of things that need attention instead
-- Contrast is a build error. The build checks WCAG contrast pairs in both themes and fails if one is off
-- Dark is a remap, not a redesign
-- Self-hosted and dependency-free
+- Calm surfaces with one accent. Gray does the work, and color goes to the accent and to status
+- Green, amber and red appear only to report a state
+- Numbers, IDs and code use IBM Plex Mono, and regular text uses Inter
+- No vanity metrics. Instead of KPI tiles, a screen shows the list of things that need attention
+- The build checks color contrast in both themes and fails if a pair is too weak
+- The dark theme remaps the same colors instead of redesigning the app
+- Everything is self-hosted, with no dependencies
 
-Beyond tokens, dakit has the shared app shell (sidebar, top bar, account menu, notifications), dialogs, list-detail split views, tag inputs and the device-login code display. Existing apps adopted it in one of two ways: DataOps and Relay pointed their old CSS variables at the dakit tokens, while Dapier and DataQnA changed their look in a few documented places - accent, surface tint, radius.
+dakit also has the shared app shell with the sidebar, top bar and account menu. It includes dialogs, list-detail views, tag inputs and the device-login code display too.
 
-### auth - one login
+## auth
 
-[auth](https://github.com/DataTalksClub/auth) is the shared login for all these tools - a Cognito login at auth.dtcdev.click. The policy is short:
+[auth](https://github.com/DataTalksClub/auth) is the shared login for all these tools, at auth.dtcdev.click.
 
-- Google is the only identity provider. There are no usernames and passwords
+The policy is short:
+
+- Google is the only way to sign in. There are no usernames or passwords
 - Only verified `@datatalks.club` Google accounts get in
-- The check runs on the first sign-up and on every later sign-in
+- The check runs on the first sign-up and on every sign-in after that
 
-Each app does its own authorization-code flow with PKCE, validates the token, and creates its own server-side session. So a new app gets login by registering a client, not by building auth.
+Each app handles its own sign-in flow and its own session. So a new app gets login by registering a client, without building auth.
 
-The same package handles CLI login, which matters because agents and I use these tools from the terminal: `dtc_device_login` for Python and a Node version. The CLI shows a code, I approve it in the browser where I'm already signed in, and the app issues its own credential. That is how `dataops`, `dapier` and the other CLIs log in.
-
-Deployment is through GitHub Actions with AWS OIDC - no long-lived AWS keys or Google OAuth secrets are stored in GitHub, and a live check after each deploy verifies both the allow and deny paths of the policy.
+The same package handles CLI login. Agents and I use these tools from the terminal, so that matters. The CLI shows a code, I approve it in the browser where I'm already signed in, and the app gives the CLI its own credential. That's how `dataops`, `dapier` and the other CLIs log in.
 
 ## The FAQ assistant
 
-The DataTalks.Club FAQ assistant was built and hosted by Alex Litvinov on Fly, with a managed vector database. Every time it broke I had to ask him to fix it, and he was paying for it. So I started a replacement that runs on Lambda or Cloudflare within free tiers, with plain text search instead of a vector database.
+Alex Litvinov built and hosted the DataTalks.Club FAQ assistant on Fly, with a managed vector database. Every time it broke, I had to ask him to fix it, and he was paying for it. So I started a replacement that runs within free tiers on Lambda or Cloudflare. It uses plain text search instead of a vector database.
 
 ## Open questions
 
 - Airtable - what will replace the Slack invite form?
-- MailChimp - is the Mailchimp subscription cancelled now that the newsletter goes through Relay?
-- Calendly - personal-scheduler is deployed at scheduler.dtcdev.click (last deploy 2026-10-27). Has it replaced the public Calendly links yet?
+- MailChimp - is the MailChimp subscription cancelled now that the newsletter goes through Relay?
 - Dapier - the repo copies of the Telegram todo and YouTube workflows are marked as disabled drafts; the live ones are in Dapier's managed store. Confirm they are the ones running
-- What else broke or took longer than expected? (The 16 November load test is one example, in the cost section)
+- What else broke or took longer than expected? (The 16 November load test is one example)
 
 ## Sources
 

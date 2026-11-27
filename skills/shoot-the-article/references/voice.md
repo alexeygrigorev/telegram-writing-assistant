@@ -234,6 +234,21 @@ Thanks for reading! If you found this useful, subscribe to Alexey On Data
 guides, and the occasional production war story.
 ```
 
+## Lessons from Alexey's own edits
+
+On the replacing-saas-tools draft (2026-11-27), Alexey rewrote two sections himself and asked for the rest to follow. His edits show moves that the rules above don't cover:
+
+- First person singular for his own tools and decisions. He changed "for our financial reports" to "for my bookkeeping reports" and "What we used it for" to "I used it for". Use "we" only when a team really did the thing
+- The trigger comes before the solution. Each tool section starts with why and when he moved: "Around September I got an email from the Slido team saying that my subscription would be renewed." Or the failed attempts: "I tried to replace Zapier multiple times, but with no luck. At some point I tried n8n." Only then comes the replacement
+- Scope stated as personal need. He replaced "Live polls, quizzes, word clouds and gamification were left out on purpose" with "I didn't need live polls, quizzes, word clouds and gamification, so I didn't clone them. I only needed the Q&A part." Never write "deliberately does not have" or "left out on purpose"
+- Plain, slightly informal framing is fine, including parentheses: "So it's a 100% clone of Slido (but with extra features and better integration added on top)."
+- Everyday qualifiers stay: "I used Zapier a lot", "it was still quite convenient", "with no luck", "it didn't make much sense". Don't polish them into neutral analysis
+- No section-label scaffolding like "What we used it for:", "Why replace it:", "What replaced it:". He deleted these in favor of sentences
+
+When Alexey writes a paragraph himself, keep his sentences and fix only typos. His raw paragraphs scored 0.001 on `slop-detect --score-only`, while the AI-polished sections of the same draft scored 0.6-1.0, even after passing stylint. Passing stylint doesn't make a draft read as his.
+
+For drafting from his notes with a detector gate, see the human-writing skill in the bots-management repo (`.agents/skills/human-writing/`): it starts from the author's own wording and reasons and checks the result with `slop-detect` and `stylint`.
+
 ## Pre-delivery self-check
 
 Run this on every section before showing it:
