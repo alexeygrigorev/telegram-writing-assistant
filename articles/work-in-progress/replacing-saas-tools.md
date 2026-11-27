@@ -1,5 +1,6 @@
 ---
-title: "The SaaS Tools I Replaced with My Own"
+title: "I Replaced 6 SaaS Subscriptions with Vibe-Coded Tools and Save €8k a Year"
+subtitle: "Slido Sent Me a Renewal Email. One Hour Later I Had a Replacement"
 created: 2026-11-27
 updated: 2026-11-27
 tags: [saas, automation, agents, datatalks-club, infrastructure, costs]
