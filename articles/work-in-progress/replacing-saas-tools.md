@@ -92,6 +92,8 @@ But at some point it became too expensive. It was by far my most expensive subsc
   <figcaption>MailChimp's list price for 130,000-150,000 contacts: Premium only, starting at $1,325 per month</figcaption>
 </figure>
 
+So the $810 I was paying was about 39% below the list price.
+
 Yes, MailChimp was making it possible for me to earn money. But at the same time I was always tempted by AWS SES - the email service from Amazon. But SES only sends emails, and I didn't want to deal with everything around it myself:
 
 - Getting out of the SES sandbox and asking AWS for higher sending limits
