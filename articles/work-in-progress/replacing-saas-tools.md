@@ -367,4 +367,6 @@ And it's probably a difficult time for SaaS businesses. Anyone with access to AI
 And if you're paying for a SaaS subscription, check if it's something you can easily replace. That's actually quite fun.
 
 
-P.S. My [AI Engineering Buildcamp](https://maven.com/alexey-grigorev/from-rag-to-agents) course on Maven has a Black Friday discount: use the code `BF` to get 30% off.
+If you want to learn more about building AI agents, I teach that in my course [AI Engineering Buildcamp: From RAG to Agents](https://maven.com/alexey-grigorev/from-rag-to-agents). For Black Friday, use code "BF" to get 30% off.
+
+[Join the course with 30% off](https://maven.com/alexey-grigorev/from-rag-to-agents)
