@@ -224,7 +224,8 @@ Dapier also has CLI, which lets me do a lot of ad-hoc automations directly from 
 - Publishing social media posts 
 - Getting files from GDrive and Dropbox 
 
-It gets a bit expensive with the automations I run (TODO Cost) so I will probably migrate it soon to a small server.
+It gets a bit expensive with the all these automations I run (TODO Cost) so I will probably soon migrate it to a small server outside of AWS.
+
 
 ## Calendly
 
@@ -232,28 +233,24 @@ It gets a bit expensive with the automations I run (TODO Cost) so I will probabl
   <img src="../../assets/images/replacing-saas-tools/calendly-logo.png" alt="Calendly logo: a blue C-shaped icon next to the word Calendly in blue">
 </figure>
 
-I used Calendly for booking calls with sponsors, collaborators and AI Shipping Labs members. Every "let's find a time" with a sponsor or collaborator went through my Calendly link.
+Calendly is a very convenient tool for booking calls with sponsors, collaborators and AI Shipping Labs members.
 
-I replaced it with [personal-scheduler](https://github.com/alexeygrigorev/personal-scheduler), a scheduler for one host: me. It has public booking links, an admin console behind the shared DataTalks.Club login and calendar access through Dapier. It runs on AWS serverless, like DataQnA.
+Like with Slido, I got a notification saying that my plan will renew soon. I cancelled it and replaced it with [personal-scheduler](https://github.com/alexeygrigorev/personal-scheduler). 
+
+It has multiple public booking links, integration with Calendar and Zoom via Dapier, and runs on AWS Serverless.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/personal-scheduler-booking.png" alt="personal-scheduler booking page 'DataTalks.Club - General Chat', hosted by Alexey Grigorev, 30 min, online meeting, confirmed instantly on the host's calendar. A timezone selector set to Europe/Berlin, a December 2026 calendar with dots on days that have open times, a 'Next available day' button, and available times 11:00, 11:30, 14:00 and 16:00 for Tuesday, December 15. A 'Your details' panel on the right says no time is selected yet">
   <figcaption>The personal-scheduler booking page that replaced Calendly - pick a day, pick a time, and the meeting is confirmed on my calendar</figcaption>
 </figure>
 
-I kept the scheduler narrow, so people open a link and pick one of the free slots. After they enter their details, they get a calendar invitation. I manage meeting types, availability and bookings in the admin console.
-
-It has a few things that Calendly didn't:
-
-- It explains blocked slots. For each unavailable time, the admin view shows why: a conflict, not enough continuous time, a buffer or the notice period
-- Calendar and Zoom tokens stay in Dapier, and the scheduler never stores them. It creates the Zoom meeting first, so the join link is already in the invite
-- Each booking keeps a copy of its settings, so editing a meeting type later doesn't change existing appointments
-- A long meeting has to fit into one free block, so a 3-hour slot can't cross lunch
-- The links are the ones I need: a 30 and 60-minute DataTalks.Club call, an AI Shipping Labs call and a podcast link with 30 to 180-minute options
-
-I didn't need multiple hosts, group events, payments or recurring bookings. So I didn't build them.
+It wasn't as straighforward to clone it as Slido, but after a few iterations it was working. And now it's integrated into the AI Shipping Labs platform for the community members to book a call with me.
 
 ## DocuSign
+
+<figure>
+  <img src="../../assets/images/replacing-saas-tools/docusign-logo.png" alt="DocuSign logo: a red and purple overlapping square icon next to the word docusign in black">
+</figure>
 
 I used DocuSign for contracts: freelancer agreements and sponsor contracts. I had the paid version.
 
