@@ -55,37 +55,17 @@ The Airtable subscription is now cancelled. One form is still on Airtable - the 
   <figcaption>Registration for Data Engineering Zoomcamp at courses.datatalks.club/register/de-zoomcamp/ - a form inside the course platform instead of an Airtable form. For signed-in users the email comes from their account</figcaption>
 </figure>
 
-### What Airtable didn't have
-
-Registration is now part of the course itself, not a form that feeds a spreadsheet:
-
-- Staff approve or reject applicants on an approval wall, and an approved applicant is enrolled in the course even if they created their account later
-- Email has to be confirmed - an MX check, two reminders, and the registration expires after 7 days
-- Newsletter consent is part of the form, and approved registrants become a Relay list with a personal invite link each
-- After registering, people see up to three other courses and can sign up for several in one click without re-entering their details
-- UTM and referrer attribution is tracked for every registration
-- Staff get one daily digest instead of an email per registration
-
-The website generator is stricter than the old import:
-
-- One command per page: `python scripts/dataops.py podcast <episode>`, and the same for `person`, `book` and `event`
-- Files are generated locally and nothing is committed automatically - I review the diff, build the site, then push
-- An existing page is never overwritten, and `--dry-run` shows what would be written
-- Speakers must already have a profile page, so a podcast page can't link to a person who doesn't exist
-
-On the CRM side, the sponsor and podcast data that sat in Airtable is now a pipeline with rules, covered in the Trello section below.
-
 ## MailChimp
 
 What we use it for: the weekly newsletter (around 130,000 subscribers, one send every Monday at 10:00 Berlin time, 5-7 sends per month) and course emails.
 
 Why replace it: it is by far the most expensive subscription on the list - around 700 EUR per month in 2025-2026, about 13,600 EUR over 19 months.
 
-What replaces it: [Relay](https://github.com/DataTalksClub/relay), which started as DataMailer. It began as an email service on top of Amazon Simple Email Service. Emails already worked in AI Shipping Labs, and I wanted to move that logic into a separate service so the course management platform and AI Shipping Labs share it. It has since grown into the service that runs email and background jobs for all DataTalks.Club services. A client calls the HTTP API, gets a task ID, and reads status from the same service - client projects don't deploy their own worker.
+What replaces it: [Relay](https://github.com/DataTalksClub/relay). It began as an email service on top of Amazon Simple Email Service. Emails already worked in AI Shipping Labs, and I wanted to move that logic into a separate service so the course management platform and AI Shipping Labs share it. It has since grown into the service that runs email and background jobs for all DataTalks.Club services. A client calls the HTTP API, gets a task ID, and reads status from the same service - client projects don't deploy their own worker.
 
 The plan was incremental from the start: first course management platform emails, then AI Shipping Labs emails, then possibly the weekly newsletter.
 
-That last step has happened: the last two or three weekly newsletters already went out through Relay.
+That last step has happened: the last two weekly newsletters, #303 on 16 November and #304 on 23 November, went out through Relay.
 
 <figure>
   <img src="../../assets/images/replacing-saas-tools/relay-newsletter-304.png" alt="DataTalks.Club Weekly #304 from November 23, 2026 in a Gmail inbox, with the subject 'Product Shipping with AI: from idea to real users', an Unsubscribe link next to the sender, a 'View this email in your browser' link, the DTC logo, a short summary of the week, and a sponsored block below">
