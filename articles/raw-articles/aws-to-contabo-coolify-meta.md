@@ -2,7 +2,27 @@
 
 Status: draft, 2026-11-12 (real costs + incident timeline, t2207u); earlier 2026-10-23 (ALB zero-downtime correction t1287u Europe/Berlin; post-cutover expansion t1221u; prior IP + observability t1138u). Template: Build Log (shoot-the-article), outline and draft written in one pass (t1116u, Hub intake d8e419b9-dc11-40d9-9dac-6fefc624c535); IP + observability expansion from t1138u; post-cutover problems/fixes + ops loop from t1221u; ALB not-fully-useless / Coolify rolling+healthgate note from t1287u.
 
-Sources: `inbox/raw/20261022_144628_alexey_msgt1116u_cloud-to-baremetal-chat-export.md` (cost report appendices) and `inbox/raw/20261022_125100_alexey_msg1792673460.md` (enriched dialogue: hosting analysis, Pack A, t995u cron disable); t1138u ask to deepen analysis-before-buy, public IPv4 story, and Contabo observability; t1221u post-cutover incidents from `~/tmp/agent-reports` (alerts-t1205u/t1209u, relay-contabo-stability-t1207u, relay-pg-no-pin-t1210u, coolify-gha-api-8000-t1040u, main-dead-cw-alarms-t1127u, contabo-dump-wal-retention-t1146u, website-importer-contabo-dump-t1154u, postgres-exporter-relay-fix-t1218u, contabo-current-state-*-t1212u / t1218u follow-ups). Every money figure in the draft comes from the cost sources. No account IDs, IPs, order numbers, distribution IDs or hostnames are in the draft.
+Sources: `inbox/used/20261022_124628_alexey_msg1792673188.md` (t1116u original ask), `inbox/used/20261022_133533_alexey_msg1792676133.md` (t1138u expansion ask), `inbox/raw/20261022_144628_alexey_msgt1116u_cloud-to-baremetal-chat-export.md` (cost report appendices) and `inbox/raw/20261022_125100_alexey_msg1792673460.md` (enriched dialogue: hosting analysis, Pack A, t995u cron disable); t1138u ask to deepen analysis-before-buy, public IPv4 story, and Contabo observability; t1221u post-cutover incidents from `~/tmp/agent-reports` (alerts-t1205u/t1209u, relay-contabo-stability-t1207u, relay-pg-no-pin-t1210u, coolify-gha-api-8000-t1040u, main-dead-cw-alarms-t1127u, contabo-dump-wal-retention-t1146u, website-importer-contabo-dump-t1154u, postgres-exporter-relay-fix-t1218u, contabo-current-state-*-t1212u / t1218u follow-ups). Every money figure in the draft comes from the cost sources. No account IDs, IPs, order numbers, distribution IDs or hostnames are in the draft.
+
+## 2026-11-27 update (cost refresh)
+
+Moved from `articles/claw-drafts/` to `articles/raw-articles/` on 2026-11-27.
+
+Refreshed all November figures from Cost Explorer (main profile, aws-gate-main-access, LINKED_ACCOUNT = main, UnblendedCost) for November 1-26, queried 2026-11-27. Raw JSON saved in the session scratchpad (`ce-2026-11-27/`: nov-daily-service, nov-service, nov-ses-usage, nov-r53-usage, oct-total, oct1-21, oct1, sandbox).
+
+Decisions: the three Monday SES bulk sends (Nov 9, 16, 23) are left out of the per-day before/after figures and shown in their own section "The Monday email batches". The 11-day month comparison became a 21-day comparison (Oct 1-21 vs Nov 1-21).
+
+Key figures:
+- Oct final unchanged: $518.02 month, $483.14 Oct 1-21, Oct 1 $138.20
+- Nov 1 revised from $47.05 to $67.97 (tax $14.02 to $34.93); Nov 1-11 is now $110.18, not $87.82
+- Nov 1-26 main: $216.16; SES $56.77 (Monday batches $52.27), tax $34.93, RDS backups $33.03, Support+ $29.00, WAF $24.46, Route 53 $22.33
+- Regular day Nov 2-26 excluding the Mondays: avg $3.78 (range $2.58-$5.40, n=22); with Contabo $6.38 vs $17.25
+- Mid-November rise: third WAF web ACL Nov 10 (~$0.64 to ~$1.10/day), Route 53 health checks from Nov 11 (~$0.67/day)
+- Monday batches: Nov 9 132,227 recipients ($13.24 SES / $15.96 day), Nov 16 197,082 recipients + 59,731 messages ($25.68 / $31.16), Nov 23 133,245 recipients ($13.35 / $18.00); Monday non-SES ~$4.28
+- Nov 1-21: AWS $179.78 + Contabo $54.63 = $234.41; minus Monday SES ($38.92) = $140.86 AWS / $195.49 total
+- Sandbox Nov 1-26: $48.82
+- Contabo: still only the Oct 21 proforma (EUR 70.44); no second invoice found in agent reports
+- Alexey confirmed 2026-11-27: the SES sends are Relay, our Mailchimp replacement. Relay description in the intro updated to match.
 
 ## 2026-11-12 update (Hub intake 7dbf57e8, t2207u)
 
@@ -20,7 +40,6 @@ Timeline source: `~/tmp/agent-reports/2026-11-12-contabo-history.md` (cc-hist, b
 New things to verify before publishing:
 - Final November AWS numbers once the month closes
 - Second Contabo invoice amount
-- Which app sent the 132,227 SES emails on Nov 9
 - Relay to course-platform callback 503s resolved?
 - X-Origin-Verify check on Contabo Traefik
 - Live proxy-recreate proof for the network keeper
@@ -57,7 +76,6 @@ I was paying AWS mostly for the parts around the apps (RDS, load balancers, publ
 - Why Contabo Pack A over the ~EUR 32.48 Hetzner pair (sources don't say; draft only notes the 64 GB RAM)
 - Whether prod deploys still go through ECR after the t998u cut
 - Whether WireGuard between the two Contabo nodes was actually set up (draft lists it as part of the plan)
-- Relay's one-line description ("a service built on Amazon SES and SQS") - Alexey may want a better one
 - RDS / ALB / bastion status: draft marks snapshots kept, instances removed, ALBs gone, bastion gone — current as of late Oct 22 afternoon Europe/Berlin; re-check at publish time
 - Exact MAIN public IPv4 count (draft says ~7-8 from ALBs × AZs + NAT + bastion); ~$3.6/IP/mo and ~$19.58 EU in-use are from the cost reports
 - Observability compose hot retentionPeriod=2d vs the ~1 day hot ask — draft says ~1-2 days hot without inventing past the report
@@ -116,7 +134,7 @@ Subtitles:
 
 ## Image placeholders
 
-None in the draft. Candidates:
+In the draft: AWS Budgets $500 alert screenshot (aws-budget-500-alert.png, The main account section). More candidates:
 1. Cost Explorer screenshot of the main account by service (Oct 1-21)
 2. Coolify dashboard with the four apps and three Postgres containers healthy
 3. Simple before/after diagram: ALB + ECS + RDS per app on AWS vs Traefik + containers + Postgres on two Contabo servers
