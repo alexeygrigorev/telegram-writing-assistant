@@ -1,5 +1,5 @@
 ---
-title: "AI Migrated My Apps from AWS to Bare Metal and Now I Pay 63% Less"
+title: "AI Migrated My Apps from AWS to VPS and Now I Pay 63% Less"
 subtitle: "How I moved from AWS to Contabo from my phone while travelling in China"
 ---
 
@@ -87,15 +87,13 @@ Next I looked into the production account. With $455.50 for October 1 to 21, the
 
 It was only 2/3 of the month and AWS was projecting $650-$700 by the end of October.
 
-I started checking where each of these lines was coming from.
+I started checking where each of these lines was coming from:
 
-Public IPv4 was $20. Each public IP costs $3.60/month and I had 8 of them: for load balancers, a NAT gateway and a bastion host to connect to my VPC.
-
-Business Support+ comes from the night [I dropped our production database](https://aishippingblog.com/p/how-i-dropped-our-production-database). I upgraded to get faster help from AWS and for now I still keep it.
-
-I didn't pay a lot for ECS containers ($53/month for all apps), but with load balancers, public IP addresses, firewall and secrets on top, it becomes about $200 per month. And of course we also need to keep data somewhere, which adds $230/month.
-
-When I dropped the database, I made sure I had backups in all possible places. One of these places was S3. Every day I'd create an RDS snapshot and then export it to S3, which cost around $1 per day or $30/month.
+* Public IPv4 was $20. Each public IP costs $3.60/month and I had 8 of them: for load balancers, a NAT gateway and a bastion host to connect to my VPC.
+* Business Support+ comes from the night [I dropped our production database](https://aishippingblog.com/p/how-i-dropped-our-production-database). I upgraded to get faster help from AWS and for now I still keep it.
+* I didn't pay a lot for ECS containers ($53/month for all apps), but with load balancers, public IP addresses, firewall and secrets on top, it becomes about $200 per month.
+* Of course we also need to keep data somewhere, which adds $230/month.
+* After the February incident, I made sure I had backups in all possible places. One of these places was S3. Every day I'd create an RDS snapshot and then export it to S3, which cost around $1 per day or $30/month.
 
 ## The first steps
 
@@ -152,9 +150,7 @@ Technically, these are virtual servers, not dedicated ones. But it didn't really
 
 ## Coolify
 
-ECS is quite convenient: I build a Docker image, hand it to ECS and it takes care of deploying and serving them.
-
-So I needed a way to do something similar on the new servers. I didn't want to use Kubernetes because it felt like an overkill for what I wanted, so I started searching for an alternative.
+ECS is quite convenient: I build a Docker image, hand it to ECS and it takes care of deploying and serving them. I needed a way to do something similar on the new servers. I didn't want to use Kubernetes because it felt like an overkill for what I wanted, so I started searching for an alternative.
 
 AI suggested a few options and I decided to go with [Coolify](https://coolify.io/). Coolify is an open-source, self-hosted platform for deploying apps. It runs Docker containers and puts a Traefik reverse proxy in front of them, which handles routing and TLS certificates - this is what ELBs were doing for me in AWS.
 
@@ -254,20 +250,15 @@ I asked the agent to list them, so here they are:
 
 I have no idea what most of them even mean, so it's good that they were addressed.
 
-But there were two noticeable problems where I had to intervene.
+But there were two noticeable problems where I had to intervene:
 
-The first was that the websites were serving dummy data for some time. Luckily I noticed that, and asked to fix it. But the users noticed it too and I had a few emails asking about missing data.
-
-Another one was the deployment. It wasn't zero-downtime: initially when we deployed I'd get 503 alerts and the dev agent would dismiss them, saying it was due to a deployment. So I asked for a proper zero-downtime setup like we had with ELB and ECS, and then it stopped happening.
+* The websites were serving dummy data for some time. Luckily I noticed that, and asked to fix it. But the users noticed it too and I had a few emails asking about missing data.
+* The deployment wasn't zero-downtime. At the beginning after each deploy I'd get 503 alerts. The dev agent would dismiss them, saying it was due to a deployment. I asked for a proper zero-downtime setup like we had with ELB and ECS, and then it stopped happening.
 
 ## The costs before and after
 
-On October 21, Cost Explorer showed about $455.50.
-
-This is the daily cost of the main AWS account around the cutover:
-
 - October 2 to 21, everything on AWS: $17.25 per day on average, between $16.14 and $21.02
-- October 22, the cutover day: $8.18
+- October 22, the Migration Day: $8.18
 - October 23: $3.52
 - October 24 to 31: between $2.36 and $3.74 per day
 - November 2 to 26: between $2.58 and $5.40 per day, $3.78 on average
@@ -278,7 +269,7 @@ This is the daily cost of the main AWS account around the cutover:
   <!-- Rendered from Cost Explorer daily UnblendedCost, main account, queried 2026-11-27. First day of each month left out -->
 </figure>
 
-Of course we need to add €70 per month on top of that for Contabo. Later I also added a third, small Contabo server for CI, for €8.57 per month. I don't count it here, because before the move CI ran on GitHub's machines, not on AWS.
+Of course we need to add €70 per month on top of that for Contabo.
 
 Also, now I regularly send the newsletter via SES, which adds $13 on these days. You can read more about it in [I Replaced 6 SaaS Subscriptions with Vibe-Coded Tools](https://aishippingblog.com/p/i-replaced-6-saas-subscriptions-with).
 
