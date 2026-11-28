@@ -34,7 +34,7 @@ I moved all of them to 2 VPS machines, costing €35/month each (including VAT),
 I was also travelling - the day before we landed in Zhangjiajie in China, and most of the time I was enjoying the views in the national park. I was doing it entirely from my phone using AI. 
 
 <figure>
-  <img src="../../assets/images/aws-to-contabo-coolify/zhangjiajie-oct-22.jpg" alt="A misty valley in Zhangjiajie National Forest Park: tall sandstone cliffs covered in trees rise above a forest, with a clear stream running over rocks in the foreground">
+  <img src="../../assets/images/aws-to-contabo-coolify/zhangjiajie-oct-22.png" alt="A misty valley in Zhangjiajie National Forest Park: tall sandstone cliffs covered in trees rise above a forest, with a clear stream running over rocks in the foreground">
   <figcaption>Zhangjiajie National Forest Park on October 22, while the agents were moving the apps</figcaption>
   <!-- Photo received on 27 November 2026, taken 2026-10-22 (PXL_20261022_045621563). EXIF/GPS stripped -->
 </figure>
