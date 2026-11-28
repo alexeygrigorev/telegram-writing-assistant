@@ -1,7 +1,7 @@
 ---
 title: "GitHub Actions Minutes Ran Out, So We're Putting Runners on a Contabo VPS"
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-28
 tags: [github-actions, ci, contabo, self-hosted-runners, datatalksclub]
 status: draft
 ---
@@ -22,6 +22,12 @@ GitHub sent an alert that the alexeygrigorev account has used 100% of the 2,000 
 
 At the same time, CI for the DataTalksClub organization was blocked. Jobs on aws-infra PR #170 failed to start with a payments failed / spending limit error. dataops and relay PRs could not get green CI. Orin's KB publish run 45148045531 was also blocked.
 
+## The two private repos
+
+Most of the minutes went to two private repos: aws-infra (about 1,321 minutes) and dataops-knowledge (about 1,010 minutes). Public repos don't count toward the limit.
+
+aws-infra runs a Terraform check on 14 folders for every commit of every pull request. Each job takes about 10 seconds, but GitHub rounds every job up to a full minute. dataops-knowledge has the same problem: several short jobs on every push and pull request, plus a daily cron job. And agents push a lot of commits.
+
 ## Not paying GitHub
 
 I do not want to pay GitHub for extra Actions minutes.
@@ -39,11 +45,13 @@ I bought a Contabo Cloud VPS Plus 2 for 24 months, at the Black Friday price:
 
 During checkout a stale cart showed 18 vCPU and 96 GB RAM at the same price. That was a glitch. A rebuilt cart showed the real Plus 2 specs, which also match Contabo's public plan page.
 
-## The plan
+## The runners
 
-We will put organization-level self-hosted runners on that VPS and switch the workflows over through PRs for dataops, relay, aws-infra, and the website. Fork PRs will never run on the self-hosted runners. The server will be added to the existing Contabo network.
+The first fix, on the same day, was runners on my Hetzner server for the two private repos. Those runners belong to a single repo each, so no other repo can use them. We also added cancel-in-progress to the Terraform check, so a new commit cancels the old run.
 
-This is in progress (Hub session 389e3b94, Claude Opus, medium effort).
+Then the Contabo server took over. Now it runs 23 GitHub Actions runners, one for each repo. Fork pull requests never run on them.
+
+There's also a monitor that checks the runners every 5 minutes and restarts the ones that stopped. If a runner stays down or jobs wait in the queue for too long, it sends an alert. Each runner also has a memory limit, and a cleanup job removes old checkouts and Docker images every 6 hours.
 
 ## Sources
 

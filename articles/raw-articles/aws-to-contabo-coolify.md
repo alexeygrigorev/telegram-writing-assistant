@@ -278,7 +278,7 @@ This is the daily cost of the main AWS account around the cutover:
   <!-- Rendered from Cost Explorer daily UnblendedCost, main account, queried 2026-11-27. First day of each month left out -->
 </figure>
 
-Of course we need to add €70 per month on top of that for Contabo.
+Of course we need to add €70 per month on top of that for Contabo. Later I also added a third, small Contabo server for CI, for €8.57 per month. I don't count it here, because before the move CI ran on GitHub's machines, not on AWS.
 
 Also, now I regularly send the newsletter via SES, which adds $13 on these days. You can read more about it in [I Replaced 6 SaaS Subscriptions with Vibe-Coded Tools](https://aishippingblog.com/p/i-replaced-6-saas-subscriptions-with).
 
@@ -317,22 +317,6 @@ While I moved a lot of things from AWS, I'll keep using it for:
 - SES for sending email
 - An S3 bucket for Coolify database backups
 - Route 53 DNS and the CloudFront distribution in front of Relay
-
-## CI/CD
-
-A month after the migration, on November 23, I got an email from GitHub. I had used 100% of the 2,000 Actions minutes included in my plan. CI for DataTalks.Club stopped: pull requests couldn't get green checks until the minutes reset on December 1.
-
-<figure>
-  <img src="../../assets/images/aws-to-contabo-coolify/github-actions-usage-100-percent.jpg" alt="GitHub Actions Usage alert: You have used 100% of the Actions minutes included for the account. The plan includes 2,000 Actions minutes per month at no extra cost, 2,000 min used / 2,000 min included, usage resets in 9 days on December 01, 2026, with a Manage budgets button">
-  <figcaption>GitHub's email on November 23: all 2,000 included minutes used</figcaption>
-</figure>
-
-Most of the minutes went to two private repos. One of them runs a Terraform check on 14 folders for every commit of every pull request. Each job takes about 10 seconds, but GitHub rounds every job up to a full minute. And agents push a lot of commits.
-
-I didn't want to pay GitHub for more minutes. Jobs on your own runners don't use the included minutes, so I bought one more Contabo server just for CI. It's a small one - 2 vCPUs, 4 GB RAM and 75 GB of disk. I got it at the Black Friday price, €8.57 per month for 24 months.
-
-Now it runs 23 GitHub Actions runners, one for each repo. Fork pull requests never run on them. There's also a monitor that checks the runners every 5 minutes and restarts the ones that stopped. If a runner stays down or jobs wait in the queue for too long, it sends an alert.
-
 
 ## Results
 
