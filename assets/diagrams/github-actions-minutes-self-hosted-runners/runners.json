@@ -1,0 +1,23 @@
+{
+  "title": "Where the CI jobs run",
+  "description": "GitHub Actions sends jobs to self-hosted runners on three kinds of servers: the new CI server, the two production Contabo servers and Hetzner. A runner monitor checks all of them and sends an alert when a runner is down or jobs wait too long.",
+  "canvas": {"width": 1320, "height": 560},
+  "layout": {"type": "manual", "card_width": 260, "card_height": 96},
+  "nodes": [
+    {"id": "gh", "title": "GitHub Actions", "subtitle": "Queues the jobs", "icon": "github", "color": "blue", "x": 40, "y": 232},
+    {"id": "ci", "title": "CI server", "subtitle": "23 runners · 22 repos", "icon": "container", "color": "green", "x": 380, "y": 72},
+    {"id": "prod", "title": "Production servers", "subtitle": "15 runners · 6 repos", "icon": "container", "color": "amber", "x": 380, "y": 232},
+    {"id": "hz", "title": "Hetzner", "subtitle": "9 runners · 5 repos", "icon": "container", "color": "amber", "x": 380, "y": 392},
+    {"id": "mon", "title": "Runner monitor", "subtitle": "Every 5 minutes", "icon": "observability", "color": "purple", "x": 720, "y": 232},
+    {"id": "alert", "title": "Alert", "subtitle": "Runner down, queue stuck", "icon": "alert", "color": "red", "x": 1020, "y": 232}
+  ],
+  "edges": [
+    {"from": "gh", "to": "ci", "route": "orthogonal"},
+    {"from": "gh", "to": "prod"},
+    {"from": "gh", "to": "hz", "route": "orthogonal"},
+    {"from": "mon", "to": "ci", "route": "orthogonal", "dashed": true},
+    {"from": "mon", "to": "prod", "dashed": true},
+    {"from": "mon", "to": "hz", "route": "orthogonal", "dashed": true},
+    {"from": "mon", "to": "alert"}
+  ]
+}

@@ -28,6 +28,11 @@ Most of the minutes went to two private repos: aws-infra (about 1,321 minutes) a
 
 aws-infra runs a Terraform check on 14 folders for every commit of every pull request. Each job takes about 10 seconds, but GitHub rounds every job up to a full minute. dataops-knowledge has the same problem: several short jobs on every push and pull request, plus a daily cron job. And agents push a lot of commits.
 
+<figure>
+  <img src="../../assets/images/github-actions-minutes-self-hosted-runners/minutes-by-repo.svg" alt="Bar chart of billed Actions minutes by private repo for November 1 to 23, 2026: aws-infra 1,321 minutes, dataops-knowledge 1,010, slack-mod-app 29, slack-moderation 20. About 2,380 in total against 2,000 included">
+  <figcaption>Two private repos used almost all of the minutes</figcaption>
+</figure>
+
 ## Not paying GitHub
 
 I do not want to pay GitHub for extra Actions minutes.
@@ -52,6 +57,11 @@ The first fix, on the same day, was runners on my Hetzner server for the two pri
 Then the Contabo server took over. Now it runs 23 GitHub Actions runners for 22 repos. Fork pull requests never run on them.
 
 There's also a monitor that checks the runners every 5 minutes and restarts the ones that stopped. If a runner stays down or jobs wait in the queue for too long, it sends an alert. Each runner also has a memory limit, and a cleanup job removes old checkouts and Docker images every 6 hours.
+
+<figure>
+  <img src="../../assets/images/github-actions-minutes-self-hosted-runners/runners.svg" alt="Diagram: GitHub Actions sends jobs to self-hosted runners on the CI server (23 runners for 22 repos), the production Contabo servers (15 runners for 6 repos) and Hetzner (9 runners for 5 repos). A runner monitor checks all three every 5 minutes and sends an alert when a runner is down or the queue is stuck">
+  <figcaption>Where the CI jobs run now</figcaption>
+</figure>
 
 ## The projects that moved
 
@@ -89,6 +99,11 @@ These are median run times of successful runs, November 1-22 on GitHub's machine
 - course-management-platform, deploy: from 7 to 12 minutes
 - banner-generator, deploy: from 2 to 5 minutes
 
+<figure>
+  <img src="../../assets/images/github-actions-minutes-self-hosted-runners/run-times.svg" alt="Dot chart of median CI run times before and after the move. AI Shipping Labs website CI 94 to 169 minutes, dev deploy 25 to 87, Playwright 10 to 102; agent-hub Python host tests 11 to 47, production deploy 7 to 43, Hub 2.0 checks 7 to 32; dapier 8 to 14; course-management-platform deploy 7 to 12; banner-generator deploy 2 to 5">
+  <figcaption>Median run times on GitHub's machines (November 1-22) and on our runners (November 24-28)</figcaption>
+</figure>
+
 <!-- Measured 2026-11-28 from the GitHub Actions API: run time = updated_at - run_started_at of successful runs; queue = job started_at - created_at, up to 40 sampled runs per repo and period. After-period samples are small for some workflows -->
 
 Small repos with one or two jobs per run didn't change much: relay, au-tomator-lambda and the Slack repos take about the same time.
@@ -98,6 +113,11 @@ The jobs themselves aren't slower. A job on the AI Shipping Labs website ran for
 Before, a job started within seconds. Now the median wait is 20 minutes for the AI Shipping Labs website, 8 minutes for dataops and 6 minutes for dapier. One in ten website jobs waits more than an hour and a half.
 
 GitHub starts all jobs of a run at the same time on separate machines. A repo with one runner runs them one after another, and a 2 vCPU server can't run many of them at the same time anyway.
+
+<figure>
+  <img src="../../assets/images/github-actions-minutes-self-hosted-runners/queue.svg" alt="Illustration with five 2-minute jobs. On GitHub's machines all five start together and the run finishes after 2 minutes. On one runner they run one after another, each waiting for the previous one, and the run finishes after 10 minutes">
+  <figcaption>The same jobs, run in parallel on GitHub and one after another on one runner</figcaption>
+</figure>
 
 And most of these repos are public. On GitHub's machines, their CI was free and didn't count toward the 2,000 minutes. Only the private repos needed to move. The public ones got slower without saving anything.
 
