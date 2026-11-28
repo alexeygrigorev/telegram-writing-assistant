@@ -49,9 +49,57 @@ During checkout a stale cart showed 18 vCPU and 96 GB RAM at the same price. Tha
 
 The first fix, on the same day, was runners on my Hetzner server for the two private repos. Those runners belong to a single repo each, so no other repo can use them. We also added cancel-in-progress to the Terraform check, so a new commit cancels the old run.
 
-Then the Contabo server took over. Now it runs 23 GitHub Actions runners, one for each repo. Fork pull requests never run on them.
+Then the Contabo server took over. Now it runs 23 GitHub Actions runners for 22 repos. Fork pull requests never run on them.
 
 There's also a monitor that checks the runners every 5 minutes and restarts the ones that stopped. If a runner stays down or jobs wait in the queue for too long, it sends an alert. Each runner also has a memory limit, and a cleanup job removes old checkouts and Docker images every 6 hours.
+
+## The projects that moved
+
+Private repos, where the minutes actually went:
+
+- aws-infra
+- dataops-knowledge
+- slack-mod-app and slack-moderation
+- ai-buildcamp-course, content and workshops-content from AI Shipping Labs
+
+Public repos:
+
+- The AI Shipping Labs website and banner-generator
+- agent-hub and aisl-click
+- course-management-platform, dapier, dataops, relay, auth and au-tomator-lambda
+- datatalksclub.github.io, faq-assistant, dataqna and podwiki
+
+The DataTalks.Club website has a runner too, but its workflows still run on GitHub's machines.
+
+Some busy repos also got extra runners on the two production Contabo servers and on Hetzner. These are the AI Shipping Labs website, agent-hub and dataops, plus dataops-knowledge, course-management-platform and aws-infra.
+
+## The effect
+
+CI got slower after the move.
+
+These are median run times of successful runs, November 1-22 on GitHub's machines against November 24-28 on our runners:
+
+- AI Shipping Labs website, CI: from 94 to 169 minutes
+- AI Shipping Labs website, dev deploy: from 25 to 87 minutes
+- AI Shipping Labs website, scheduled Playwright tests: from 10 to 102 minutes
+- agent-hub, Python host tests: from 11 to 47 minutes
+- agent-hub, Hub 2.0 checks: from 7 to 32 minutes
+- agent-hub, production deploy: from 7 to 43 minutes
+- dapier, CI and deploy: from 8 to 14 minutes
+- course-management-platform, deploy: from 7 to 12 minutes
+- banner-generator, deploy: from 2 to 5 minutes
+
+<!-- Measured 2026-11-28 from the GitHub Actions API: run time = updated_at - run_started_at of successful runs; queue = job started_at - created_at, up to 40 sampled runs per repo and period. After-period samples are small for some workflows -->
+
+Small repos with one or two jobs per run didn't change much: relay, au-tomator-lambda and the Slack repos take about the same time.
+
+The jobs themselves aren't slower. A job on the AI Shipping Labs website ran for 2.5 minutes on GitHub (median) and runs for 1.8 minutes now. The extra time is waiting in the queue.
+
+Before, a job started within seconds. Now the median wait is 20 minutes for the AI Shipping Labs website, 8 minutes for dataops and 6 minutes for dapier. One in ten website jobs waits more than an hour and a half.
+
+GitHub starts all jobs of a run at the same time on separate machines. A repo with one runner runs them one after another, and a 2 vCPU server can't run many of them at the same time anyway.
+
+And most of these repos are public. On GitHub's machines, their CI was free and didn't count toward the 2,000 minutes. Only the private repos needed to move. The public ones got slower without saving anything.
 
 ## Sources
 
