@@ -51,6 +51,41 @@ class TestSessionRetrier:
 class TestAutoRetry:
     """Test run_with_auto_retry logic."""
 
+    @pytest.mark.parametrize("stream", ["stdout", "stderr"])
+    @pytest.mark.parametrize("code", [0, 1])
+    async def test_auth_failure_never_resumes_or_exposes_output(self, tmp_path, stream, code):
+        from session_retrier import AUTH_ERROR
+
+        retrier, bot, progress = self._make_retrier(tmp_path)
+        raw = tmp_path / "inbox" / "raw" / "note.md"
+        raw.parent.mkdir(parents=True)
+        raw.write_text("keep this note")
+        failure = "Failed to authenticate: OAuth session expired and could not be refreshed secret-sentinel"
+        result = (code, failure if stream == "stdout" else "", failure if stream == "stderr" else "")
+        with patch.object(retrier, "get_commit_hash", return_value="aaa"), \
+             patch("session_retrier.ClaudeRunner") as runner:
+            runner.return_value.run_process_command.return_value = result
+            assert await retrier.run_with_auto_retry(1, bot, progress) == (False, None, AUTH_ERROR)
+        runner.assert_called_once()
+        bot.send_message.assert_not_called()
+        assert raw.read_text() == "keep this note"
+        assert "secret-sentinel" not in AUTH_ERROR
+
+    async def test_auth_failure_during_resume_stops_retry_loop(self, tmp_path):
+        from session_retrier import AUTH_ERROR
+
+        retrier, bot, progress = self._make_retrier(tmp_path)
+        with patch.object(retrier, "get_commit_hash", return_value="aaa"), \
+             patch.object(retrier, "get_session_id", return_value="current-session"), \
+             patch("session_retrier.ClaudeRunner") as runner:
+            runner.return_value.run_process_command.side_effect = [
+                (1, "", "transient crash"),
+                (1, '{"type":"result","result":"authentication_error"}', ""),
+            ]
+            assert await retrier.run_with_auto_retry(1, bot, progress) == (False, None, AUTH_ERROR)
+        assert runner.call_count == 2
+        bot.send_message.assert_called_once()
+
     def _make_retrier(self, tmp_path):
         retrier = SessionRetrier(tmp_path, tmp_path / "logs")
         bot = AsyncMock()

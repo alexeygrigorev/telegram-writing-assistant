@@ -1,6 +1,7 @@
 import asyncio
 import base64
 import os
+import ssl
 import subprocess
 import textwrap
 import time
@@ -47,6 +48,9 @@ LOGS_DIR = REPO_PATH / "claude_runs"
 # network call goes through with_retries() with exponential backoff.
 NETWORK_TIMEOUT = 60.0
 MAX_RETRIES = 3
+# Load trust roots while the deployment environment is intact. A long-running
+# bot must not reopen a removed virtualenv's certifi file for every download.
+DOWNLOAD_SSL_CONTEXT = ssl.create_default_context()
 
 # Initialize Groq client
 groq_client = Groq(api_key=GROQ_API_KEY) if GROQ_API_KEY else None
@@ -78,7 +82,8 @@ async def with_retries(label: str, operation, max_retries: int = MAX_RETRIES):
             return await operation()
         except Exception as e:
             error_name = type(e).__name__
-            error_msg = str(e)
+            # HTTP errors can include Telegram download URLs containing tokens.
+            error_msg = "operation failed"
 
             if is_non_retryable(e):
                 print(f"[{label}] Non-retryable error: {error_name}: {error_msg}")
@@ -96,12 +101,13 @@ async def with_retries(label: str, operation, max_retries: int = MAX_RETRIES):
 async def download_file(url: str, destination: Path) -> None:
     """Download a Telegram file to disk, retrying on timeouts."""
     async def fetch():
-        async with httpx.AsyncClient(timeout=NETWORK_TIMEOUT) as client:
+        async with httpx.AsyncClient(timeout=NETWORK_TIMEOUT, verify=DOWNLOAD_SSL_CONTEXT) as client:
             response = await client.get(url)
             response.raise_for_status()
             return response.content
 
     content = await with_retries(f"download {destination.name}", fetch)
+    destination.parent.mkdir(parents=True, exist_ok=True)
     with open(destination, "wb") as f:
         f.write(content)
 
@@ -268,6 +274,7 @@ async def save_text_message(content: str, user_id: int, username: str = None, me
     else:
         base_name = f"{get_timestamp(msg_date)}_{username or f'user_{user_id}'}"
     filename = INBOX_RAW / f"{base_name}.md"
+    filename.parent.mkdir(parents=True, exist_ok=True)
 
     # Build content without textwrap.dedent
     metadata = "\n".join([

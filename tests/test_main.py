@@ -956,6 +956,52 @@ class TestWithRetries:
 class TestDownloadFile:
     """Tests for download_file."""
 
+    async def test_download_survives_removed_ca_file_and_creates_inbox(self, tmp_path, monkeypatch):
+        """A running bot retains trust roots even if its virtualenv disappears."""
+        import certifi
+        import httpx
+        from main import download_file
+
+        missing = str(tmp_path / "removed-venv" / "cacert.pem")
+        monkeypatch.setattr(certifi, "where", lambda: missing)
+        monkeypatch.setenv("SSL_CERT_FILE", missing)
+        response = httpx.Response(200, content=b"voice", request=httpx.Request("GET", "https://example.com"))
+        destination = tmp_path / "inbox" / "raw" / "voice.ogg"
+        # Construct the real client/SSL transport; mock only the network call.
+        with patch.object(httpx.AsyncClient, "get", AsyncMock(return_value=response)):
+            await download_file("https://example.com", destination)
+        assert destination.read_bytes() == b"voice"
+
+    async def test_failed_transcription_preserves_audio(self, tmp_path):
+        from main import save_voice_message
+
+        async def download(url, destination):
+            destination.write_bytes(b"original audio")
+
+        with patch("main.INBOX_RAW", tmp_path), patch("main.download_file", download), \
+             patch("main.groq_client") as groq:
+            groq.audio.transcriptions.create.side_effect = RuntimeError("unavailable")
+            with pytest.raises(RuntimeError):
+                await save_voice_message("https://example.com", 1, "alexey", datetime(2026, 11, 29), 5085)
+        assert (tmp_path / "20261129_000000_alexey_msg5085.ogg").read_bytes() == b"original audio"
+
+    async def test_voice_transcript_saved_before_audio_removed(self, tmp_path):
+        from main import save_voice_message
+
+        async def download(url, destination):
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(b"original audio")
+
+        with patch("main.INBOX_RAW", tmp_path / "raw"), patch("main.download_file", download), \
+             patch("main.groq_client") as groq:
+            groq.audio.transcriptions.create.return_value = "Recovered voice note"
+            audio, transcript, text = await save_voice_message(
+                "https://example.com", 1, "alexey", datetime(2026, 11, 29), 5085
+            )
+        assert transcript.exists()
+        assert text in transcript.read_text()
+        assert not audio.exists()
+
     @pytest.mark.asyncio
     async def test_writes_content_after_retry(self, tmp_path):
         """A timed-out download is retried and the file still lands on disk."""
