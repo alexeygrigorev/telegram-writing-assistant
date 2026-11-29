@@ -80,11 +80,20 @@ class TestAutoRetry:
              patch("session_retrier.ClaudeRunner") as runner:
             runner.return_value.run_process_command.side_effect = [
                 (1, "", "transient crash"),
-                (1, '{"type":"result","result":"authentication_error"}', ""),
+                (1, '{"type":"result","is_error":true,"result":"authentication_error"}', ""),
             ]
             assert await retrier.run_with_auto_retry(1, bot, progress) == (False, None, AUTH_ERROR)
         assert runner.call_count == 2
         bot.send_message.assert_called_once()
+
+    def test_authentication_detection_ignores_quoted_article_text(self):
+        from session_retrier import authentication_failed
+
+        assert not authentication_failed(
+            '{"type":"assistant","message":{"content":[{"type":"text","text":"An article about OAuth session expired"}]}}\n'
+            '{"type":"result","is_error":false,"result":"Explained authentication_error"}', ""
+        )
+        assert authentication_failed('{"type":"assistant","error":"authentication_failed"}', "")
 
     def _make_retrier(self, tmp_path):
         retrier = SessionRetrier(tmp_path, tmp_path / "logs")
