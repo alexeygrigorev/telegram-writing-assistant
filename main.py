@@ -1,6 +1,7 @@
 import asyncio
 import base64
 import os
+import re
 import ssl
 import subprocess
 import textwrap
@@ -830,22 +831,163 @@ async def error_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     traceback.print_exc()
 
 
-def push_processed_changes(repo_path: Path) -> None:
-    """Rebase before each push; leave local notes intact on any failure."""
+def _without_credentials(text: str) -> str:
+    """Drop the user:password part of URLs so git output can be logged."""
+    return re.sub(r"://[^/\s@]+@", "://", text)
+
+
+def _git(repo_path: Path, *args: str) -> subprocess.CompletedProcess:
+    """Run a git command; failures reach the log without URL credentials."""
+    try:
+        result = subprocess.run(
+            ["git", *args], cwd=repo_path,
+            capture_output=True, text=True, errors="replace", timeout=60,
+        )
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise RuntimeError(
+            f"Git {args[0]} did not finish ({type(error).__name__}). "
+            "Local notes and commits are preserved."
+        ) from error
+    if result.returncode:
+        print(f"[git] git {' '.join(args)} exited {result.returncode}: "
+              f"{_without_credentials(result.stderr)[-500:]}", flush=True)
+    return result
+
+
+def _failure_reason(stderr: str) -> str:
+    """Classify git's error output into a fixed phrase that is safe for chat."""
+    text = stderr.lower()
+    for fragments, reason in (
+        (("unstaged changes", "uncommitted changes", "unmerged"), "uncommitted changes to tracked files"),
+        (("would be overwritten",), "files in the way of the remote changes"),
+        (("could not read from remote", "permission denied", "authentication failed", "host key verification"),
+         "GitHub rejected the server's credentials"),
+        (("could not resolve host", "unable to access", "timed out", "connection refused", "network is unreachable"),
+         "GitHub is unreachable from the server"),
+        (("non-fast-forward", "fetch first"), "the remote moved ahead during the push"),
+    ):
+        if any(fragment in text for fragment in fragments):
+            return reason
+    return ""
+
+
+def _unfinished_git_operation(repo_path: Path) -> str | None:
+    """Name the rebase, merge, cherry-pick or revert an earlier run left open."""
+    git_dir = _git(repo_path, "rev-parse", "--git-dir")
+    if git_dir.returncode:
+        return None
+    root = repo_path / git_dir.stdout.strip()
+    for markers, operation in (
+        (("rebase-merge", "rebase-apply"), "rebase"),
+        (("MERGE_HEAD",), "merge"),
+        (("CHERRY_PICK_HEAD",), "cherry-pick"),
+        (("REVERT_HEAD",), "revert"),
+    ):
+        if any((root / marker).exists() for marker in markers):
+            return operation
+    return None
+
+
+def _unmerged_files(repo_path: Path) -> list[str]:
+    """Files with unresolved conflict entries in the index."""
+    result = _git(repo_path, "ls-files", "--unmerged")
+    return sorted({line.split("\t", 1)[1] for line in result.stdout.splitlines() if "\t" in line})
+
+
+def _list_files(files: list[str]) -> str:
+    return ", ".join(files[:10]) + (f" and {len(files) - 10} more" if len(files) > 10 else "")
+
+
+def _integrate_remote_changes(repo_path: Path) -> str | None:
+    """Put local commits on top of the remote branch; warn when edits had to be parked."""
+    operation = _unfinished_git_operation(repo_path)
+    if operation:
+        raise RuntimeError(
+            f"A git {operation} from an earlier run is unfinished, so nothing was pushed. "
+            f"Local notes and commits are preserved; finish it with git {operation} --continue "
+            f"or undo it with git {operation} --abort on the server."
+        )
+    unmerged = _unmerged_files(repo_path)
+    if unmerged:
+        raise RuntimeError(
+            f"Unresolved merge conflicts ({_list_files(unmerged)}) block the push. "
+            "Local notes and commits are preserved; resolve them on the server."
+        )
+
+    if _git(repo_path, "fetch", "origin").returncode:
+        # An unreachable remote is reported by the push attempt.
+        return None
+    # git prints "ahead<TAB>behind" for HEAD...@{upstream}.
+    counts = _git(repo_path, "rev-list", "--left-right", "--count", "HEAD...@{upstream}")
+    try:
+        behind = int(counts.stdout.split()[1])
+    except (IndexError, ValueError):
+        # Without a configured upstream, let git pull decide.
+        behind = 1
+    if behind == 0:
+        # Nothing to rebase, so uncommitted edits are none of git's business.
+        return None
+
+    # The server keeps uncommitted edits in its working tree. Without
+    # --autostash git refuses the pull outright, leaving every push unattempted.
+    tracked_changes = _git(repo_path, "status", "--porcelain", "--untracked-files=no").stdout.strip()
+    pull = _git(repo_path, *(["pull", "--rebase"] + (["--autostash"] if tracked_changes else [])))
+    if pull.returncode:
+        if _unfinished_git_operation(repo_path) == "rebase":
+            # Local and remote commits overlap: put everything back before reporting.
+            conflicting = _unmerged_files(repo_path)
+            _git(repo_path, "rebase", "--abort")
+            if conflicting:
+                raise RuntimeError(
+                    f"Local and remote commits change the same files ({_list_files(conflicting)}), "
+                    "so the rebase was undone and nothing was pushed. "
+                    "Local notes and commits are preserved."
+                )
+        reason = _failure_reason(pull.stderr) or f"git exit code {pull.returncode}"
+        raise RuntimeError(
+            f"Git pull --rebase failed ({reason}). Local notes and commits are preserved; "
+            "resolve the repository state before retrying."
+        )
+
+    # The rebase went through and git re-applied the parked edits itself. When
+    # that clashes, git keeps them in the stash; conflict markers must not stay
+    # in a live bot directory, so tracked files go back to the new commit.
+    conflicted = _unmerged_files(repo_path)
+    if not conflicted:
+        return None
+    _git(repo_path, "reset", "--hard")
+    stash = _git(repo_path, "stash", "list", "-1", "--format=%gd").stdout.strip() or "the stash list"
+    print(f"[git] Uncommitted edits conflict with pulled changes ({_list_files(conflicted)}); "
+          f"left in {stash}", flush=True)
+    return (
+        f"Warning: uncommitted server edits to {len(conflicted)} file(s) ({_list_files(conflicted)}) "
+        f"conflict with the pulled changes. They are parked in {stash}; run git stash pop on the "
+        "server and resolve them. Until then these files match the last commit."
+    )
+
+
+def push_processed_changes(repo_path: Path) -> str | None:
+    """Rebase before each push; leave local notes intact on any failure.
+
+    Returns a warning for the chat when uncommitted edits had to be parked.
+    """
+    warning = None
     for attempt in range(2):
-        pull = subprocess.run(
-            ["git", "pull", "--rebase"], cwd=repo_path,
-            capture_output=True, text=True, timeout=30,
-        )
-        if pull.returncode:
-            raise RuntimeError("Git pull --rebase failed. Local notes and commits are preserved; resolve the repository state before retrying.")
-        push = subprocess.run(
-            ["git", "push"], cwd=repo_path,
-            capture_output=True, text=True, timeout=30,
-        )
+        warning = _integrate_remote_changes(repo_path) or warning
+        push = _git(repo_path, "push")
         if push.returncode == 0:
-            return
-    raise RuntimeError("Git push failed after retry. Local notes and commits are preserved.")
+            return warning
+    reason = _failure_reason(push.stderr) or f"git exit code {push.returncode}"
+    raise RuntimeError(
+        f"Git push failed after retry ({reason}). Local notes and commits are preserved."
+    )
+
+
+def fit_summary(summary: str, warning: str | None) -> str:
+    """Keep the final chat message under Telegram's limit when a warning is added."""
+    marker = "\n... (truncated)"
+    room = 3800 - len(f"\n{warning}\n" if warning else "") - len(marker)
+    return summary if len(summary) <= room else summary[:room] + marker
 
 
 async def process_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -889,9 +1031,10 @@ async def process_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
             await bot.send_message(chat_id=chat_id, text=error_msg, parse_mode=None)
             return
 
+        warning = None
         if commit_hash:
             print("[process_command] Rebasing and pushing processed changes...", flush=True)
-            await asyncio.to_thread(push_processed_changes, REPO_PATH)
+            warning = await asyncio.to_thread(push_processed_changes, REPO_PATH)
             # Rebasing can change the commit ID used in the Telegram link.
             commit_hash = session_retrier.get_commit_hash()
 
@@ -933,6 +1076,8 @@ async def process_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
             msg += f"Commit: `{commit_hash[:8]}`\n"
         else:
             msg += "No commit made (nothing to process).\n"
+        if warning:
+            msg += f"\n{warning}\n"
 
         # Add summary content
         summaries_dir = REPO_PATH / "inbox" / "summaries"
@@ -944,10 +1089,7 @@ async def process_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
             print(f"[process_command] Reading summary: {latest_summary.name}", flush=True)
             with open(latest_summary, "r", encoding="utf-8") as f:
                 summary_content = f.read()
-            # Truncate if too long (Telegram limit is 4096 chars)
-            if len(summary_content) > 3800:
-                summary_content = summary_content[:3800] + "\n... (truncated)"
-            msg += f"\nSummary:\n\n{summary_content}"
+            msg += f"\nSummary:\n\n{fit_summary(summary_content, warning)}"
 
         print(f"[process_command] Sending summary message ({len(msg)} chars)", flush=True)
         # Send summary as direct message (not through queue)

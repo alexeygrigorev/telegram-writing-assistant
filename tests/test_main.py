@@ -1,6 +1,7 @@
 """Unit tests for main.py with mocks."""
 
 import base64
+import subprocess
 from datetime import datetime
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, Mock, patch
@@ -953,32 +954,263 @@ class TestWithRetries:
         mock_sleep.assert_not_called()
 
 
+ARTICLE = "base line 1\nline 2\nline 3\nline 4\nline 5\n"
+REMOTE_LINE_1 = "remote line 1\nline 2\nline 3\nline 4\nline 5\n"
+LOCAL_LINE_1 = "local line 1\nline 2\nline 3\nline 4\nline 5\n"
+LOCAL_LINE_5 = "base line 1\nline 2\nline 3\nline 4\nlocal line 5\n"
+
+
+def run_git(cwd, *args):
+    return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
+
+
+@pytest.fixture
+def hermetic_git(tmp_path, monkeypatch):
+    """Keep test repositories independent of the developer's git configuration."""
+    empty_config = tmp_path / "empty-gitconfig"
+    empty_config.write_text("")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty_config))
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    for role in ("AUTHOR", "COMMITTER"):
+        monkeypatch.setenv(f"GIT_{role}_NAME", "Bot Test")
+        monkeypatch.setenv(f"GIT_{role}_EMAIL", "bot@example.com")
+
+
+def publishing_repo(root):
+    """A clone that tracks a bare remote, like the server checkout."""
+    run_git(root, "init", "--bare", "-b", "master", "--quiet", "origin")
+    run_git(root, "clone", "--quiet", "origin", "repo")
+    repo = root / "repo"
+    (repo / "code.py").write_text("print('bot')\n")
+    (repo / "article.md").write_text(ARTICLE)
+    run_git(repo, "add", ".")
+    run_git(repo, "commit", "--quiet", "-m", "Initial")
+    run_git(repo, "push", "--quiet", "-u", "origin", "master")
+    return repo
+
+
+def commit_in(cwd, message, files):
+    for name, content in files.items():
+        path = cwd / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content)
+    run_git(cwd, "add", "-A")
+    run_git(cwd, "commit", "--quiet", "-m", message)
+    return run_git(cwd, "rev-parse", "HEAD").stdout.strip()
+
+
+def remote_commit(root, message, files):
+    """Land a commit on the remote through another clone, like a merged pull request."""
+    other = root / "other"
+    if not other.exists():
+        run_git(root, "clone", "--quiet", "origin", "other")
+    sha = commit_in(other, message, files)
+    run_git(other, "push", "--quiet", "origin", "master")
+    return sha
+
+
+def remote_head(repo):
+    return run_git(repo, "ls-remote", "origin", "refs/heads/master").stdout.split()[0]
+
+
 class TestPushProcessedChanges:
-    def test_rebases_before_each_push_and_retries_once(self, tmp_path):
+    def test_uncommitted_edits_do_not_block_push_when_up_to_date(self, tmp_path, hermetic_git):
+        """The 29 Nov failure: a permanently dirty server tree with nothing to rebase."""
         from main import push_processed_changes
 
-        with patch("main.subprocess.run", side_effect=[Mock(returncode=n) for n in [0, 1, 0, 0]]) as run:
+        repo = publishing_repo(tmp_path)
+        note = "inbox/raw/20261129_185811_AlexeyDTC_msg5085_transcript.txt"
+        commit_in(repo, "Process inbox: notes", {"inbox/used/note.md": "processed\n"})
+        (repo / "code.py").write_text("uncommitted vision edit\n")
+        (repo / "article.md").unlink()
+        (repo / note).parent.mkdir(parents=True, exist_ok=True)
+        (repo / note).write_text("saved note, not processed yet\n")
+
+        assert push_processed_changes(repo) is None
+
+        assert remote_head(repo) == run_git(repo, "rev-parse", "HEAD").stdout.strip()
+        assert (repo / "code.py").read_text() == "uncommitted vision edit\n"
+        assert not (repo / "article.md").exists()
+        assert (repo / note).read_text() == "saved note, not processed yet\n"
+        assert run_git(repo, "stash", "list").stdout == ""
+
+    def test_uncommitted_edits_survive_rebasing_onto_new_remote_commits(self, tmp_path, hermetic_git):
+        from main import push_processed_changes
+
+        repo = publishing_repo(tmp_path)
+        remote_sha = remote_commit(tmp_path, "Merged fix", {"process/process.md": "new instructions\n"})
+        commit_in(repo, "Process inbox: notes", {"inbox/used/note.md": "processed\n"})
+        (repo / "code.py").write_text("uncommitted vision edit\n")
+
+        assert push_processed_changes(repo) is None
+
+        assert run_git(repo, "rev-parse", "HEAD").stdout.strip() == remote_head(repo)
+        assert run_git(repo, "merge-base", "--is-ancestor", remote_sha, "HEAD").returncode == 0
+        assert (repo / "process/process.md").read_text() == "new instructions\n"
+        assert (repo / "code.py").read_text() == "uncommitted vision edit\n"
+        assert run_git(repo, "stash", "list").stdout == ""
+
+    def test_only_remote_commits_arrive_under_uncommitted_edits(self, tmp_path, hermetic_git):
+        """A deploy: the server has no local commits and its edits sit in changed files."""
+        from main import push_processed_changes
+
+        repo = publishing_repo(tmp_path)
+        remote_sha = remote_commit(tmp_path, "Merged fix", {"article.md": REMOTE_LINE_1})
+        (repo / "article.md").write_text(LOCAL_LINE_5)
+
+        assert push_processed_changes(repo) is None
+
+        assert run_git(repo, "rev-parse", "HEAD").stdout.strip() == remote_sha
+        assert (repo / "article.md").read_text() == "remote line 1\nline 2\nline 3\nline 4\nlocal line 5\n"
+        assert run_git(repo, "stash", "list").stdout == ""
+
+    def test_clean_tree_is_rebased_without_the_stash(self, tmp_path, hermetic_git):
+        from main import push_processed_changes
+
+        repo = publishing_repo(tmp_path)
+        remote_commit(tmp_path, "Merged fix", {"process/process.md": "new instructions\n"})
+        commit_in(repo, "Process inbox: notes", {"inbox/used/note.md": "processed\n"})
+        commands = []
+        real_run = subprocess.run
+
+        def recording_run(args, **kwargs):
+            commands.append(args)
+            return real_run(args, **kwargs)
+
+        with patch("main.subprocess.run", side_effect=recording_run):
+            assert push_processed_changes(repo) is None
+
+        assert ["git", "pull", "--rebase"] in commands
+        assert not any("--autostash" in args for args in commands)
+        assert run_git(repo, "status", "--porcelain").stdout == ""
+
+    def test_conflicting_uncommitted_edits_are_parked_and_commits_still_push(self, tmp_path, hermetic_git):
+        """Conflict markers must not stay in a live bot directory."""
+        from main import push_processed_changes
+
+        repo = publishing_repo(tmp_path)
+        remote_sha = remote_commit(tmp_path, "Merged fix", {"article.md": REMOTE_LINE_1})
+        commit_in(repo, "Process inbox: notes", {"inbox/used/note.md": "processed\n"})
+        (repo / "article.md").write_text(LOCAL_LINE_1)
+
+        warning = push_processed_changes(repo)
+
+        assert "article.md" in warning and "stash@{0}" in warning
+        assert run_git(repo, "rev-parse", "HEAD").stdout.strip() == remote_head(repo)
+        assert run_git(repo, "merge-base", "--is-ancestor", remote_sha, "HEAD").returncode == 0
+        assert (repo / "article.md").read_text() == REMOTE_LINE_1
+        assert run_git(repo, "status", "--porcelain").stdout == ""
+        assert "article.md" in run_git(repo, "stash", "show", "--name-only", "stash@{0}").stdout
+
+    def test_conflicting_commits_undo_the_rebase_and_never_push(self, tmp_path, hermetic_git):
+        from main import push_processed_changes
+
+        repo = publishing_repo(tmp_path)
+        remote_sha = remote_commit(tmp_path, "Merged fix", {"article.md": REMOTE_LINE_1})
+        local_sha = commit_in(repo, "Process inbox: notes", {
+            "inbox/used/note.md": "processed\n", "article.md": LOCAL_LINE_1,
+        })
+
+        with pytest.raises(RuntimeError, match="article.md") as error:
+            push_processed_changes(repo)
+
+        assert "nothing was pushed" in str(error.value)
+        assert run_git(repo, "rev-parse", "HEAD").stdout.strip() == local_sha
+        assert remote_head(repo) == remote_sha
+        assert run_git(repo, "status", "--porcelain").stdout == ""
+        assert not (repo / ".git" / "rebase-merge").exists()
+        assert not (repo / ".git" / "rebase-apply").exists()
+
+    def test_unfinished_rebase_is_reported_and_left_alone(self, tmp_path, hermetic_git):
+        """State left by an interrupted run is named, never forced or discarded."""
+        from main import push_processed_changes
+
+        repo = publishing_repo(tmp_path)
+        remote_sha = remote_commit(tmp_path, "Merged fix", {"article.md": REMOTE_LINE_1})
+        commit_in(repo, "Process inbox: notes", {
+            "inbox/used/note.md": "processed\n", "article.md": LOCAL_LINE_1,
+        })
+        run_git(repo, "fetch", "--quiet", "origin")
+        stopped = subprocess.run(["git", "rebase", "origin/master"], cwd=repo, capture_output=True, text=True)
+        assert stopped.returncode != 0
+        head = run_git(repo, "rev-parse", "HEAD").stdout
+
+        with pytest.raises(RuntimeError, match="git rebase --continue") as error:
+            push_processed_changes(repo)
+
+        assert "nothing was pushed" in str(error.value)
+        assert (repo / ".git" / "rebase-merge").exists()
+        assert run_git(repo, "rev-parse", "HEAD").stdout == head
+        assert remote_head(repo) == remote_sha
+
+    def test_pushes_again_after_a_rejected_push(self, tmp_path):
+        from main import push_processed_changes
+
+        answers = {
+            "fetch": Mock(returncode=0),
+            "rev-list": Mock(returncode=0, stdout="1\t0\n"),
+            "rev-parse": Mock(returncode=0, stdout=".git\n"),
+            "ls-files": Mock(returncode=0, stdout=""),
+        }
+        pushes = iter([Mock(returncode=1, stderr=""), Mock(returncode=0)])
+        with patch("main.subprocess.run", side_effect=lambda args, **kwargs: (
+            next(pushes) if args[1] == "push" else answers[args[1]]
+        )) as run:
             push_processed_changes(tmp_path)
-        assert [call.args[0] for call in run.call_args_list] == [
-            ["git", "pull", "--rebase"], ["git", "push"],
-            ["git", "pull", "--rebase"], ["git", "push"],
-        ]
+        assert [call.args[0][1] for call in run.call_args_list].count("push") == 2
 
-    def test_failed_rebase_never_pushes(self, tmp_path):
+    def test_failed_pull_never_pushes_and_names_the_cause(self, tmp_path):
         from main import push_processed_changes
 
-        with patch("main.subprocess.run", return_value=Mock(returncode=1)) as run:
-            with pytest.raises(RuntimeError, match="preserved"):
+        answers = {
+            "fetch": Mock(returncode=0),
+            "rev-list": Mock(returncode=0, stdout="0\t2\n"),
+            "rev-parse": Mock(returncode=0, stdout=".git\n"),
+            "ls-files": Mock(returncode=0, stdout=""),
+            "status": Mock(returncode=0, stdout=" M main.py\n"),
+            "pull": Mock(returncode=128, stderr="secret-sentinel\ncannot pull with rebase: You have unstaged changes.\n"),
+        }
+        with patch("main.subprocess.run", side_effect=lambda args, **kwargs: answers[args[1]]) as run:
+            with pytest.raises(RuntimeError, match="uncommitted changes to tracked files") as error:
                 push_processed_changes(tmp_path)
-        run.assert_called_once()
+        assert "secret-sentinel" not in str(error.value)
+        commands = [call.args[0] for call in run.call_args_list]
+        assert ["git", "pull", "--rebase", "--autostash"] in commands
+        assert not any(args[1] == "push" for args in commands)
 
     def test_failed_push_does_not_report_success_or_expose_git_output(self, tmp_path):
         from main import push_processed_changes
 
-        with patch("main.subprocess.run", side_effect=[Mock(returncode=n, stderr="secret-sentinel") for n in [0, 1, 0, 1]]):
-            with pytest.raises(RuntimeError, match="preserved") as error:
+        answers = {
+            "fetch": Mock(returncode=0),
+            "rev-list": Mock(returncode=0, stdout="1\t0\n"),
+            "rev-parse": Mock(returncode=0, stdout=".git\n"),
+            "ls-files": Mock(returncode=0, stdout=""),
+            "push": Mock(returncode=128, stderr="fatal: unable to access 'https://user:secret-sentinel@github.com/x.git/': failed\n"),
+        }
+        with patch("main.subprocess.run", side_effect=lambda args, **kwargs: answers[args[1]]):
+            with pytest.raises(RuntimeError, match="GitHub is unreachable") as error:
                 push_processed_changes(tmp_path)
         assert "secret-sentinel" not in str(error.value)
+
+    def test_log_output_drops_url_credentials(self):
+        from main import _without_credentials
+
+        assert _without_credentials("fatal: unable to access 'https://user:token@github.com/x.git/'") == (
+            "fatal: unable to access 'https://github.com/x.git/'"
+        )
+        assert _without_credentials("git@github.com:alexeygrigorev/repo.git") == "git@github.com:alexeygrigorev/repo.git"
+
+    def test_summary_shrinks_to_make_room_for_a_warning(self):
+        from main import fit_summary
+
+        assert fit_summary("short", None) == "short"
+        marker = "\n... (truncated)"
+        assert fit_summary("x" * 5000, None) == "x" * (3800 - len(marker)) + marker
+        warning = "W" * 200
+        fitted = fit_summary("x" * 5000, warning)
+        assert len(f"\n{warning}\n" + fitted) <= 3800
+        assert fitted.endswith(marker)
 
 
 class TestDownloadFile:
