@@ -953,6 +953,34 @@ class TestWithRetries:
         mock_sleep.assert_not_called()
 
 
+class TestPushProcessedChanges:
+    def test_rebases_before_each_push_and_retries_once(self, tmp_path):
+        from main import push_processed_changes
+
+        with patch("main.subprocess.run", side_effect=[Mock(returncode=n) for n in [0, 1, 0, 0]]) as run:
+            push_processed_changes(tmp_path)
+        assert [call.args[0] for call in run.call_args_list] == [
+            ["git", "pull", "--rebase"], ["git", "push"],
+            ["git", "pull", "--rebase"], ["git", "push"],
+        ]
+
+    def test_failed_rebase_never_pushes(self, tmp_path):
+        from main import push_processed_changes
+
+        with patch("main.subprocess.run", return_value=Mock(returncode=1)) as run:
+            with pytest.raises(RuntimeError, match="preserved"):
+                push_processed_changes(tmp_path)
+        run.assert_called_once()
+
+    def test_failed_push_does_not_report_success_or_expose_git_output(self, tmp_path):
+        from main import push_processed_changes
+
+        with patch("main.subprocess.run", side_effect=[Mock(returncode=n, stderr="secret-sentinel") for n in [0, 1, 0, 1]]):
+            with pytest.raises(RuntimeError, match="preserved") as error:
+                push_processed_changes(tmp_path)
+        assert "secret-sentinel" not in str(error.value)
+
+
 class TestDownloadFile:
     """Tests for download_file."""
 

@@ -830,6 +830,24 @@ async def error_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     traceback.print_exc()
 
 
+def push_processed_changes(repo_path: Path) -> None:
+    """Rebase before each push; leave local notes intact on any failure."""
+    for attempt in range(2):
+        pull = subprocess.run(
+            ["git", "pull", "--rebase"], cwd=repo_path,
+            capture_output=True, text=True, timeout=30,
+        )
+        if pull.returncode:
+            raise RuntimeError("Git pull --rebase failed. Local notes and commits are preserved; resolve the repository state before retrying.")
+        push = subprocess.run(
+            ["git", "push"], cwd=repo_path,
+            capture_output=True, text=True, timeout=30,
+        )
+        if push.returncode == 0:
+            return
+    raise RuntimeError("Git push failed after retry. Local notes and commits are preserved.")
+
+
 async def process_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Handle /process command - analyze inbox and update articles."""
     if not is_allowed_chat(update):
@@ -871,21 +889,11 @@ async def process_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
             await bot.send_message(chat_id=chat_id, text=error_msg, parse_mode=None)
             return
 
-        # Success - do git push
-        print(f"[process_command] Starting git push...", flush=True)
-        try:
-            push_result = subprocess.run(
-                ["git", "push"],
-                cwd=REPO_PATH,
-                capture_output=True,
-                text=True,
-                timeout=30
-            )
-            print(f"[process_command] Git push return code: {push_result.returncode}")
-        except subprocess.TimeoutExpired:
-            print(f"[process_command] Git push timed out", flush=True)
-        except Exception as e:
-            print(f"[process_command] Git push error: {e}", flush=True)
+        if commit_hash:
+            print("[process_command] Rebasing and pushing processed changes...", flush=True)
+            await asyncio.to_thread(push_processed_changes, REPO_PATH)
+            # Rebasing can change the commit ID used in the Telegram link.
+            commit_hash = session_retrier.get_commit_hash()
 
         # Get remote URL to construct GitHub link
         print(f"[process_command] Getting remote URL...", flush=True)
@@ -948,6 +956,7 @@ async def process_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
 
     except Exception as e:
         print(f"[process_command] Error: {type(e).__name__}: {e}")
+        await queue.stop()
         # Try to send error message
         try:
             await bot.send_message(chat_id=chat_id, text=f"Error: {type(e).__name__}: {e}", parse_mode=None)
