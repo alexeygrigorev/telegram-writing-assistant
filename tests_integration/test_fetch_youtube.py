@@ -6,7 +6,7 @@ Tests that a Claude session can fetch a YouTube transcript end-to-end:
 3. The Oxylabs proxy routes the request successfully
 4. A valid timestamped transcript is returned and cached
 
-Run: uv run pytest tests/test_fetch_youtube.py -v -s --timeout=300
+Run: uv run pytest tests_integration/test_fetch_youtube.py -v -s --timeout=300
 """
 
 import os
