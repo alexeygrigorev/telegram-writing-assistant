@@ -82,6 +82,37 @@ class SessionRetrier:
                 pass
         return None
 
+    async def report_run_result(self, stdout: str, chat_id: int, bot) -> None:
+        """Forward final explanations and permission denials as plain Telegram text."""
+        results = []
+        denied_tools = set()
+        for line in stdout.splitlines():
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(event, dict) or event.get("type") != "result":
+                continue
+            if event.get("parent_tool_use_id"):
+                continue
+            result = event.get("result")
+            if isinstance(result, str) and result.strip() and result not in results:
+                results.append(result)
+            for denial in event.get("permission_denials") or []:
+                if isinstance(denial, dict) and denial.get("tool_name"):
+                    denied_tools.add(denial["tool_name"])
+
+        reports = []
+        if denied_tools:
+            # Tool inputs can contain credentials; report only tool names.
+            reports.append("Permission denied for: " + ", ".join(sorted(denied_tools)))
+        reports.extend(results)
+        for report in reports:
+            for offset in range(0, len(report), 3500):
+                await bot.send_message(
+                    chat_id=chat_id, text=report[offset:offset + 3500], parse_mode=None
+                )
+
     async def run_with_auto_retry(
         self,
         chat_id: int,
@@ -115,6 +146,8 @@ class SessionRetrier:
 
         if authentication_failed(stdout, stderr):
             return False, None, AUTH_ERROR
+
+        await self.report_run_result(stdout, chat_id, bot)
 
         if returncode == 0:
             commit_after = self.get_commit_hash()
@@ -177,6 +210,8 @@ class SessionRetrier:
 
             if authentication_failed(stdout, stderr):
                 return False, None, AUTH_ERROR
+
+            await self.report_run_result(stdout, chat_id, bot)
 
             if returncode == 0:
                 commit_after = self.get_commit_hash()

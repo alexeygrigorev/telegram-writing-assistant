@@ -83,6 +83,7 @@ General marketing, distribution, social-content, SEO, and search-visibility mate
 
 | Title | Status | Last Updated | Description |
 |-------|--------|--------------|-------------|
+| [Building Backlinks for DataTalks.Club](marketing/datatalks-club-backlinks.md) | draft | 2026-11-26 | Backlink building tasks for DataTalks.Club course listings, speaker profiles, and resource pages across external platforms. |
 | [Course Promotion Through Podcast Guests](marketing/course-promotion-through-podcast-guests.md) | draft | 2026-10-01 | Plan to invite course-topic practitioners to the podcast and register listeners through Maven. |
 | [Social Post Ideas](marketing/social-post-ideas.md) | draft | 2026-03-12 | Curated social media content ideas and inspiration |
 | [Ranking for AI Search: LinkedIn Visibility and AI Overview Tracking](marketing/ai-search-visibility.md) | draft | 2026-03-10 | LinkedIn AI visibility study findings and AI Overview Tracker concept for monitoring brand presence in AI search |
@@ -116,7 +117,8 @@ Recorded content, project, and workflow ideas for later development.
 
 | Title | Status | Last Updated | Description |
 |-------|--------|--------------|-------------|
-| [Product Shipping Course (January 2027)](ideas/content/product-shipping-course.md) | draft | 2026-11-25 | Idea collection page for a course on shipping products, focused on the operational side: promotion, niche selection, Reddit analysis, content plans. |
+| [Product Shipping Course (January 2027)](ideas/content/product-shipping-course.md) | draft | 2026-11-29 | Idea collection page for a course on shipping products, focused on the operational side: promotion, niche selection, Reddit analysis, content plans. |
+| [SaaS Zero to Ten Million: Adam Robinson's Complete Playbook](ideas/content/saas-zero-to-ten-million-course.md) | draft | 2026-11-29 | Detailed structured notes from Adam Robinson's YouTube course on bootstrapping SaaS from zero to $10M ARR. |
 | [Million Dollar Weekend - Book Notes](ideas/million-dollar-weekend-book-notes.md) | draft | 2026-10-01 | Notes on committing to 100 repetitions, making repetition easy, and choosing a marketing goal. |
 | [ChatGPT for Kleinanzeigen Listings](ideas/content/chatgpt-kleinanzeigen-listings.md) | draft | 2026-10-01 | A friend asks ChatGPT to create second-hand listings from photos and choose prices. |
 | [Personal Scheduler Deployment](ideas/projects/personal-scheduler-deployment.md) | draft | 2026-10-01 | Agent deployment report covering shared authentication and TLS certificate fixes. |

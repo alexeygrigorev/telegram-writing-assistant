@@ -1,7 +1,7 @@
 ---
 title: "Product Shipping Course (January 2027)"
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-11-29
 tags: [course, product-shipping]
 status: draft
 ---
@@ -36,6 +36,41 @@ Students need a way to record a voice message or note at any moment and save it.
 
 The structure should include plans, content plans, and everything related to the specific project being shipped - tracking, SEO tracking, and so on. All in text files, all links collected in one place.
 
+## How to Choose an Idea
+
+When teaching how to choose an idea, students will likely already have some idea in mind. But finding a good idea often starts with finding a problem in your own life [^2].
+
+### The "Zero to Sold" Approach
+
+The book "Zero to Sold" covers how to find ideas well. One example from the book: a startup began because the founder's wife, an English teacher, had a specific problem. She was solving that problem, and that became their startup, which they later sold for a lot of money [^3].
+
+The pattern: you are an expert in something, and you have a problem. Even if you solve the problem just for yourself, you are already ahead. But often other people have the same problem too [^3].
+
+### Domain Expertise Over Programming
+
+For programmers, it is better to find a problem outside of programming. The best approach is being a domain expert in something and looking for problems in that domain that can be fixed with code [^3].
+
+Selling tools to programmers is not great right now. It is better to have something so specific that competitors cannot easily replicate it with a vibe-coding session [^3].
+
+### Example: Anusha and Finance
+
+About a year ago, Alexey interviewed a woman named Anusha who was a domain expert in finance. She had a problem in her domain. This is the best kind of setup - a domain expert with a real problem outside of programming [^4].
+
+### Reputation Matters for the Domain
+
+When going into a new domain, reputation matters. Alexey tried to launch a project called "AI Business Native Operational Systems" (the exact name is uncertain). After talking to potential customers, the feedback was: they would buy technical content from him, but for business content they would not come to him because he does not have enough reputation in that area yet [^4].
+
+This does not mean it should not be done, but it requires more effort to prove credibility. Some people also said they did not have the budget for it. The idea was shelved for now and will be revisited later [^4].
+
+### Reference Material
+
+Adam Robinson's "SaaS Zero to Ten Million" course covers similar ground from a SaaS bootstrapping perspective - the elite founder framework, finding buyers before building, MVP prioritization, and manual one-to-one growth tactics. Detailed notes from this course are in a separate article [^5] [^6].
+
 ## Sources
 
 [^1]: [20261125_153914_AlexeyDTC_msg5066_transcript.txt](../../../inbox/used/20261125_153914_AlexeyDTC_msg5066_transcript.txt)
+[^2]: [20261127_065757_AlexeyDTC_msg5077_transcript.txt](../../../inbox/used/20261127_065757_AlexeyDTC_msg5077_transcript.txt)
+[^3]: [20261127_070028_AlexeyDTC_msg5079_transcript.txt](../../../inbox/used/20261127_070028_AlexeyDTC_msg5079_transcript.txt)
+[^4]: [20261127_070307_AlexeyDTC_msg5081_transcript.txt](../../../inbox/used/20261127_070307_AlexeyDTC_msg5081_transcript.txt)
+[^5]: [YouTube: SaaS Zero to Ten Million](https://youtu.be/VaJ6IK7YeNs)
+[^6]: [20261129_185811_AlexeyDTC_msg5085_transcript.txt](../../../inbox/used/20261129_185811_AlexeyDTC_msg5085_transcript.txt)
