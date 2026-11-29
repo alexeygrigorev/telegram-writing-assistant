@@ -18,10 +18,12 @@ If the user asks you to update, fix, or extend any of these instructions (for ex
 
 Before processing anything, ALWAYS run:
 ```bash
-git pull
+git pull --rebase --autostash
 ```
 
-If there are merge conflicts, resolve them by keeping the most recent and correct version before proceeding with any processing.
+The server keeps uncommitted edits in its working tree, so `git pull` and a plain `git pull --rebase` are refused with "unstaged changes". `--autostash` parks those edits for the pull and puts them back afterwards. Never stash, reset or discard them by hand.
+
+If the rebase stops with conflicts, resolve them keeping both sides' content (inbox files never collide by name), then run `git rebase --continue`. If it ends with "Applying autostash resulted in conflicts", the commits are already in place: resolve only the listed files and leave the stash entry alone.
 
 # INPUT
 
