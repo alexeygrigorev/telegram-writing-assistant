@@ -7,6 +7,7 @@ When a Claude session is interrupted (non-zero exit code), this class:
 4. Sends user feedback via Telegram about the retry
 """
 
+import json
 import subprocess
 from pathlib import Path
 from typing import Callable, Optional
@@ -23,9 +24,22 @@ AUTH_ERROR = (
 
 def authentication_failed(stdout: str, stderr: str) -> bool:
     """Recognize CLI auth failures in either stream, including JSON events."""
-    output = (stdout + "\n" + stderr).lower()
+    # Tool results and successful prose may quote an authentication error (for
+    # example in an article about OAuth). Only inspect CLI failure events.
+    failures = [stderr]
+    for line in stdout.splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            failures.append(line)
+            continue
+        if isinstance(event, dict) and (
+            event.get("error") or event.get("is_error") or event.get("type") == "error"
+        ):
+            failures.append(json.dumps(event))
+    output = "\n".join(failures).lower()
     return any(marker in output for marker in (
-        "failed to authenticate", "oauth session expired", "authentication_error",
+        "failed to authenticate", "oauth session expired", "authentication_error", "authentication_failed",
         "invalid_api_key", "invalid api key", "please run /login",
         "not logged in", "invalid_grant",
     ))
