@@ -14,6 +14,23 @@ from typing import Callable, Optional
 from claude_runner import ClaudeRunner
 
 
+AUTH_ERROR = (
+    "Claude authentication failed. Renew the bot account's Claude login with "
+    "`claude auth login` on the server, then run /process again. "
+    "Inbox notes are preserved. Authentication failures are not retried."
+)
+
+
+def authentication_failed(stdout: str, stderr: str) -> bool:
+    """Recognize CLI auth failures in either stream, including JSON events."""
+    output = (stdout + "\n" + stderr).lower()
+    return any(marker in output for marker in (
+        "failed to authenticate", "oauth session expired", "authentication_error",
+        "invalid_api_key", "invalid api key", "please run /login",
+        "not logged in", "invalid_grant",
+    ))
+
+
 class SessionRetrier:
     """Handles automatic retry of crashed Claude sessions."""
 
@@ -82,6 +99,9 @@ class SessionRetrier:
             on_progress=on_progress
         )
 
+        if authentication_failed(stdout, stderr):
+            return False, None, AUTH_ERROR
+
         if returncode == 0:
             commit_after = self.get_commit_hash()
             print(f"[SessionRetrier] Commit after: {commit_after[:8]}", flush=True)
@@ -140,6 +160,9 @@ class SessionRetrier:
                 runner.run_process_command,
                 on_progress=on_progress
             )
+
+            if authentication_failed(stdout, stderr):
+                return False, None, AUTH_ERROR
 
             if returncode == 0:
                 commit_after = self.get_commit_hash()

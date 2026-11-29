@@ -120,6 +120,17 @@ tail -n 50 /home/alexey/bots/bot-master/logs/writing-assistant.log
 Do not run `uv run python main.py` alongside Bot Master in production, because
 that would start a second Telegram poller using the same bot token.
 
+Keep the running bot's `.venv` directory in place. If it disappears, restore it
+with `uv sync --locked` in the deployment checkout, then restart only
+`writing-assistant` through Bot Master. Downloads retain their HTTPS trust roots
+in memory so they can continue if the on-disk CA bundle disappears.
+
+Claude authentication failures stop processing immediately without resuming the
+failed session. Run `claude auth login` as the bot's operating-system account,
+using the same `CLAUDE_CONFIG_DIR` as the bot if configured, then retry `/process`.
+An access token without a refresh token cannot renew itself. Never paste tokens
+into Telegram or logs. Authentication failure leaves inbox notes in place.
+
 ## Bot Commands
 
 - `/start` - Start the bot
