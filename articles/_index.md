@@ -72,6 +72,7 @@ DataTalks.Club platform, event, publishing, and product-planning material.
 
 | Title | Status | Last Updated | Description |
 |-------|--------|--------------|-------------|
+| [DataTalks.Club Migration to the New Website](datatalksclub/dtc-new-site-migration.md) | draft | 2026-12-07 | Comprehensive migration log: consolidating Jekyll/CMP/Academy/Luma/Mailchimp onto a single Django app on Contabo, two-phase cutover, post-launch incidents, and lessons learned |
 | [DataTalks.Club Unified Platform](datatalksclub/datatalks-club-unified-platform.md) | draft | 2026-08-11 | Planning document for consolidating DataTalks.Club's fragmented surfaces (course repos, docs, FAQ, course management platform) into one unified portal - problem statement, vision, how to approach the redesign, and a map of the current org |
 | [Playbooks and Agents for DataTalks.Club Events and Content](datatalksclub/datatalks-club-playbooks-and-agents.md) | draft | 2026-07-20 | Ideas for extending the course promotion playbooks to events and other recurring activities, handing post creation to agents, and replacing the podcast guest back-and-forth with a form |
 | [Product Shipping Zoomcamp](datatalksclub/product-shipping-zoomcamp.md) | draft | 2026-10-16 | Concept for an end-to-end product development Zoomcamp - six modules plus midterm and capstone, taking students from idea to a deployed, measured, publicly launched, peer-reviewed product, with build-in-public starting from Module 1 |
@@ -94,6 +95,7 @@ Draft articles and talk material whose core substance has already been collected
 
 | Title | Status | Last Updated | Description |
 |-------|--------|--------------|-------------|
+| [Slack Moderation: How the Current System Works](raw-articles/slack-moderation-current-setup.md) | draft | 2026-12-03 | How the DataTalks.Club Slack moderation bot works: five-stage pipeline, deterministic rules plus LLM decider, ban candidate identification, test case management |
 | [GitHub Actions Minutes Ran Out, So We're Putting Runners on a Contabo VPS](raw-articles/github-actions-minutes-self-hosted-runners.md) | draft | 2026-11-23 | GitHub Actions minutes hit 100%, DataTalksClub CI stopped, and a Contabo VPS was bought for free self-hosted runners instead of paying GitHub. |
 | [Roles in an AI Team](raw-articles/roles-in-ai-team.md) | draft | 2026-09-03 | Updated version of the Data Team Roles article with the AI Engineer role added |
 | [Interview Experiment](raw-articles/interview-experiment.md) | draft | 2026-08-11 | Running log of the experiment of interviewing at different companies, starting with the first interview at Deriv |
@@ -117,7 +119,9 @@ Recorded content, project, and workflow ideas for later development.
 
 | Title | Status | Last Updated | Description |
 |-------|--------|--------------|-------------|
-| [Product Shipping Course (January 2027)](ideas/content/product-shipping-course.md) | draft | 2026-11-29 | Idea collection page for a course on shipping products, focused on the operational side: promotion, niche selection, Reddit analysis, content plans. |
+| [Product Shipping Course (January 2027)](ideas/content/product-shipping-course.md) | draft | 2026-12-09 | Idea collection page for a course on shipping products, focused on the operational side: promotion, niche selection, Reddit analysis, content plans. |
+| [Case Study Factory](ideas/content/case-study-factory.md) | draft | 2026-12-03 | The case study factory concept applied to online courses, sponsors, and community building |
+| [Product Shipping Course Video Notes](ideas/content/product-shipping-course-notes/_index.md) | draft | 2026-12-09 | Detailed notes from 6 reference videos for the product shipping course: first customers, SaaS truths, stair-step method, AI coding, sales discovery, UGC campaigns |
 | [SaaS Zero to Ten Million: Adam Robinson's Complete Playbook](ideas/content/saas-zero-to-ten-million-course.md) | draft | 2026-11-29 | Detailed structured notes from Adam Robinson's YouTube course on bootstrapping SaaS from zero to $10M ARR. |
 | [Million Dollar Weekend - Book Notes](ideas/million-dollar-weekend-book-notes.md) | draft | 2026-10-01 | Notes on committing to 100 repetitions, making repetition easy, and choosing a marketing goal. |
 | [ChatGPT for Kleinanzeigen Listings](ideas/content/chatgpt-kleinanzeigen-listings.md) | draft | 2026-10-01 | A friend asks ChatGPT to create second-hand listings from photos and choose prices. |

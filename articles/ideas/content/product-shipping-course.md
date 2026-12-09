@@ -1,7 +1,7 @@
 ---
 title: "Product Shipping Course (January 2027)"
 created: 2026-11-25
-updated: 2026-11-29
+updated: 2026-12-09
 tags: [course, product-shipping]
 status: draft
 ---
@@ -66,6 +66,26 @@ This does not mean it should not be done, but it requires more effort to prove c
 
 Adam Robinson's "SaaS Zero to Ten Million" course covers similar ground from a SaaS bootstrapping perspective - the elite founder framework, finding buyers before building, MVP prioritization, and manual one-to-one growth tactics. Detailed notes from this course are in a separate article [^5] [^6].
 
+## Distribution Strategy: Channel Stacking from $0 to $45k MRR
+
+Filip Panoski (Bazzly) shared his full distribution strategy, every channel in the order he added it [^7]:
+
+At $0 - DMs. No content or launch. Found people on Reddit and X already describing the problem and messaged them. One short DM, no pitch. That is where the first customers came from.
+
+At $100 - added Reddit. Helpful comments in threads where people ask for tools like his. Comments started compounding into consistent weekly traffic.
+
+At $1k - added X posts. Creating valuable content. Then no new channels until $15k. All growth came from existing channels plus improving the funnel.
+
+At $15k - added LinkedIn and SEO. LinkedIn: reposted the content that already worked on X. SEO: content that ranks on Google and getting backlinks.
+
+At $25k - added Affiliates and AI. Affiliates: other people sell Bazzly for a commission. AI recommendations: Reddit threads and listicles that mention Bazzly, which AI tools pull from.
+
+The full stack at $45k MRR: DMs, Reddit, X, LinkedIn, SEO, Affiliates, AI recommendations. He never dropped a channel that worked. He stacked the next one on top [^7].
+
+## Video Course Notes
+
+Detailed notes from reference videos for this course are in [product-shipping-course-notes/](product-shipping-course-notes/). These cover topics like getting first customers, SaaS truths, the stair-step method, sales discovery, case studies, UGC campaigns, and AI-assisted coding [^8] [^9].
+
 ## Sources
 
 [^1]: [20261125_153914_AlexeyDTC_msg5066_transcript.txt](../../../inbox/used/20261125_153914_AlexeyDTC_msg5066_transcript.txt)
@@ -74,3 +94,6 @@ Adam Robinson's "SaaS Zero to Ten Million" course covers similar ground from a S
 [^4]: [20261127_070307_AlexeyDTC_msg5081_transcript.txt](../../../inbox/used/20261127_070307_AlexeyDTC_msg5081_transcript.txt)
 [^5]: [YouTube: SaaS Zero to Ten Million](https://youtu.be/VaJ6IK7YeNs)
 [^6]: [20261129_185811_AlexeyDTC_msg5085_transcript.txt](../../../inbox/used/20261129_185811_AlexeyDTC_msg5085_transcript.txt)
+[^7]: [20261203_182751_AlexeyDTC_msg5138.md](../../../inbox/used/20261203_182751_AlexeyDTC_msg5138.md) (Filip Panoski, [X post](https://x.com/FilipPanoski/status/2128504638504620279))
+[^8]: [20261129_213939_AlexeyDTC_msg5124_transcript.txt](../../../inbox/used/20261129_213939_AlexeyDTC_msg5124_transcript.txt)
+[^9]: [20261203_072925_AlexeyDTC_msg5134_transcript.txt](../../../inbox/used/20261203_072925_AlexeyDTC_msg5134_transcript.txt)
