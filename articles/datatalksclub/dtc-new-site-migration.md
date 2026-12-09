@@ -1,7 +1,7 @@
 ---
 title: "DataTalks.Club Migration to the New Website (September-December 2026)"
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 tags: [datatalksclub, migration, infrastructure]
 status: draft
 ---
@@ -171,7 +171,109 @@ The October hosting move from AWS to Contabo is left out on purpose, because Ale
 6. Serialize or guard parallel agent sessions on `main`. Uncoordinated parallel sessions and direct pushes to `main` caused seven unintended rollbacks across 245 commits (`3e09165f`) and blocked emergency recovery deploys behind broken CI (`7452af92`, `63728db6`) [`hub/intakes-dump.md` `3e09165f`; `reports/prod-outage-2026-12-07/recovery-progress.md`].
 7. Measure real-traffic p95 and fix cookie hygiene before blaming templates. Synthetic edge hits (28 ms) hid 2–3 s real-user origin latency caused by `csrftoken`/`browser_timezone` cookies bypassing CloudFront, cross-host WireGuard DB RTT, Postgres JIT, and 11 MB BYTEA banners [`reports/site-speed/plan-2026-12-07.md`; `grok/grok-migration-messages.md` `msg#207892`].
 
-## 9. Sources
+## 9. Post-Launch Performance Work (8–9 December)
+
+Added on 2026-12-09 from the Developer orchestrator session on Hetzner (Claude Code, session `speedup`), which ran the speed work for two days: it measured production, had Fable subagents analyse the slow routes, filed Hub intakes with acceptance criteria and started Opus sessions on them. Numbers come from the production access log in VictoriaLogs on `contabo-a` (filter `label.coolify.resourceName:~"website-production"`), from the Google Cloud probe described below, and from `DataTalksClub/website` git history. Times are Europe/Berlin unless marked `UTC`/`Z`. The target for the whole effort: origin p95 under 300 ms for all, anonymous and signed-in requests.
+
+### 9.1 Where it started and where it stands
+
+| When | All p95 | Anonymous p95 | Signed-in p95 | Note |
+| --- | --- | --- | --- | --- |
+| Dec 7, 19:15–20:15 | 2.10 s | 1.42 s | 3.14 s | From §7, before this work |
+| Dec 8, 07:05–08:05 | 371 ms | 196 ms | 575 ms | Baseline of this session, release `9fa865d` |
+| Dec 9, morning | 40–90 ms | 30–70 ms | 90–220 ms | After Contabo live-migrated both servers at night |
+| Dec 9, 16:24 (30 min) | 146 ms | 125 ms | 207 ms | Under target |
+| Dec 9, 20:24 (30 min) | 1,067 ms | 849 ms | 2,128 ms | Web server in its slow state, see 9.4 |
+| Dec 8 18:41 – Dec 9 18:41 (24 h) | 205 ms | 182 ms | 443 ms | 189,602 requests, 10 5xx |
+
+The site is fast when the web server is healthy and misses the target when it is not. Most of the two days went into finding out which of the two was the case at any given moment.
+
+### 9.2 What was changed
+
+The work ran as rounds. Each round: measure per route (requests, p50, p95, count over 300 ms, statements in total and on the primary, CPU, cache calls), give each group of slow routes to a Fable analysis that reads the code and the logs, turn each analysis into a Hub intake, start an Opus session on it. 191 commits landed on `main` between Dec 8 and the evening of Dec 9.
+
+Measurement first:
+
+- The access log got per-request phases: thread wait, CPU, SQL count and time, statements on the primary separately, Redis calls, render time, outbound calls, GC pauses (`e0a0a015`, `1cd5148a`). Later the crawler family, the edge partition and whether the request had a query string (`ec57fdcc`). Without these fields none of the later findings would have been possible: the log said where each request spent its time.
+- A probe tool on Google Cloud (`tools/site-speed-probe` in bots-management, commit `c63aa8ff` for the crawler mode). It starts small VMs in six regions (Berlin, London, New York, San Francisco, Singapore, Sydney), loads four pages in a browser, fetches 150 sitemap URLs the way Googlebot does, and deletes the VMs. Hetzner was too close to Contabo to say anything about real visitors.
+
+Database round trips. The primary Postgres is on `contabo-b`, the web server on `contabo-a`, with WireGuard between them, so every statement on the primary is a network round trip:
+
+- A streaming standby on the web server itself, and a read alias so that reads go there. Reads are pinned to the primary only after a request that really wrote, and the pin is released once the standby has replayed the write (`64a41360`, `23651733`, `ea7b0937`).
+- PgBouncer in transaction mode in front of the primary (`2cf65dbb`, `24bd8a49`), with a 24-hour soak afterwards.
+- Signed-in course pages no longer send any statement to the primary (`26dbbbf7`). Homework save sends only its write (`bd0ef54a`, `a758ecbf`). Sign-in callbacks read the standby until the session write (`465f1e83`). Registration, newsletter signup and Slack forms moved mail and follow-up work to a job on the worker (`30ce3947`, `4fbee0a9`, `039943dc`, `2c8abad1`).
+- Password hashing moved to Argon2id at the fastest OWASP configuration (`f8afc8aa`).
+
+Caching:
+
+- A shared cache for the public half of signed-in pages: course, cohort, lesson, projects, member home (`21dd2d9f`, `294f840d`), then `/courses`, the dashboard context and homework statistics (`171004a7`, `c57aaeaf`, `8f76dd05`).
+- The anonymous page cache is warmed per release (`cce9a030`), visitors who only carry a session cookie share the anonymous event page (`f1259e1e`), every `?t=` cue on a podcast page shares the cached episode (`84150c3d`), anonymous leaderboard pages are cached (`e20f7b40`).
+- Two models were silently wiping the whole page cache. Saving an `EmailVerification` row or a `CourseCurriculumImportRun` row bumped the global cache generation, which orphans every cached page. One import job did it 1,299 times in ten minutes. After the fix (`24962dad`, `47ec3c2e`) invalidations went from 523 per 30 minutes to 0, and the cohort page p95 went from 564 ms to 276 ms.
+- CloudFront: edge refresh after a release purges only what the release can have changed, never `/*` (`1cd15153`, `811ae88c`); quiet pages are kept at the edge for 24 hours (`7fe46722`); conditional requests get a 304 and `robots.txt` is cacheable (`497dbdee`); sitemaps carry `lastmod` (`ea680f07`).
+- CloudFront price class changed to all edge locations (aws-infra `1d4221c`). Before it, visitors in Singapore were served from Marseille and visitors in Sydney from Los Angeles.
+
+Bugs found on the way, fixed because they were in the logs:
+
+- A browser script posted the visitor's timezone in a loop and got 400 each time (`0ac90bbe`).
+- The project results page and the Studio submissions page returned 500 (`1836a9d6`, `15ec0259`).
+- Anonymous requests bypassing the page cache: about 60% of them at 16:24 on Dec 9. The breakdown: something walking `/courses/<course>/<n>/leaderboard/<n>` across six courses, lesson pages with query strings, the sign-up form, FAQ data and old-URL redirects. After the fix the share was 3.6% over two hours.
+- Old CSS and JavaScript file names returning 404: a page cached before a release still pointed at files the release had removed, and with 24-hour edge retention and about 20 releases a day that became a real risk. The deploy now carries earlier releases' static files.
+
+### 9.3 What the numbers say per change
+
+| Change | Before | After |
+| --- | --- | --- |
+| Models wiping the page cache | 523 invalidations per 30 min | 0 |
+| Cohort page p95 (same fix) | 564 ms | 276 ms |
+| Timezone POST loop | Failing requests all day | 0 |
+| Anonymous cache bypass share | about 60% | 3.6% |
+| Singapore, browser time to first byte on an edge hit | about 200 ms | 11–14 ms |
+| Sydney, same | about 185 ms | 9 ms |
+| Crawler view, London edge hit rate (150 URLs) | 47% | 93% |
+| Crawler view, conditional requests answered 304 | 1% | 99–100% |
+| Sign-in callback for returning members | 22 statements | about 10, 6 on the primary |
+| Sign-in callback overall | median about 1 s in the slow hours | not moved |
+
+Not every fix moved its number. The sign-in fix covered returning members, who are 8% of callbacks; 64% are new sign-ups (13 statements on the primary) and 22% are first links of an imported account (21). Registration POST still ran 20 statements, all on the primary. A 45-second member-home cache had 0 hits in an hour, because every release reset it. These went into the next round instead of being reported as done.
+
+### 9.4 The web server itself
+
+Contabo live-migrated both VPS in the night of Dec 9 (01:14–02:19), after a support ticket. The morning after was the fastest the site has been. From about 13:00 the web server `contabo-a` slowed down again while `contabo-b` did not.
+
+A canary now runs every minute on both servers: the same fixed single-thread loop pinned to one vCPU, plus a Redis PING, a `SELECT 1` and pings. On Dec 9 between 15:20 and 18:33 `contabo-a` had 12 slow episodes covering 80 of 193 minutes and `contabo-b` had none. From 18:30 it was continuous: the loop took 55–78 ms of CPU against 11–14 ms before, while on `contabo-b` it stayed at 17 ms. The share of time missing from `/proc/stat` was 31–40% against 2–4%, with reported steal at 0. Disk write latency went from 0.55 ms to 12–17 ms at lower volume. The guest itself used about 3 of 16 vCPUs. The same request cost 4–6 times more CPU in the evening than in the afternoon: a page-cache hit took 3 ms of CPU at 16:30 and 19–29 ms at 19:30.
+
+So the evening slowdown is CPU taken from the VM below the guest, which the guest cannot see as steal. The evidence went to the DataOps task for the reply to Contabo, asking to move `vmd210004` to a less loaded node.
+
+Moving the database next to the web server was prepared (backup, PgBouncer with PAUSE, a rehearsed cutover) and then paused by Alexey on Dec 9: no move until every other option is tried. The measurements also argued for holding: if the web server itself is the slow machine, putting the primary on it moves the database onto the bad host.
+
+### 9.5 What the fix sessions did to the site
+
+On Dec 9 about twelve Opus sessions were pushing small commits straight to `main` all afternoon. From 15:00 there were 18–28 deploy runs an hour and about 6 of them reached production each hour. Each release restarted both web replicas (20–26 worker boots an hour against 4 in the morning) and re-rendered about 2,500 pages to warm the page cache. That warm took 48 seconds in the morning and 8–10 minutes in the evening, longer than the gap between releases, so the cache never got warm: misses went from 16–19% of anonymous requests at midday to 35–38%. The edge warm repeated the same work on request threads, 4,394 cache misses in one hour. Every cache was keyed by release, which is why the member-home cache never hit. Staging, on the same server, re-rendered 1,378 pages on every commit.
+
+One release also exposed a rollout order bug: the replica that does not run migrations started first on an image that needed a new table, and its readiness check returned 503 531 times until the other replica had migrated.
+
+The work to speed the site up was itself slowing it down. Round 2 on Dec 9 evening went after exactly that: production promotion every 30 minutes with the newest certified release instead of per commit, the migrating replica first, a quiet staging, a warm that a newer release cancels, caches that survive a release when nothing they depend on changed. New sessions are told to push two or three times per task.
+
+Round 2 also covers the management API (every call paid about 230 ms of CPU for a PBKDF2 check and 7 rate-limit statements on the primary before the view ran; one 790 KB picture upload from the `dtc` CLI became 194 requests because of 4 KB chunks; the full event list ran 810–822 statements) and the sign-up, first-link and registration writes.
+
+### 9.6 Mistakes in this stretch
+
+- I told Alexey at 20:45 on Dec 9 that the evening slowdown was mainly caused by our own releases. An hour later the CPU analysis showed the provider host was the main cause and the releases the smaller one. My per-container CPU figures were 2–3 times too high (a rate over a container that lived four minutes), and builds did not run on the web server as I had assumed. I corrected it in the next report.
+- I reported the timezone fix as live while deploys were blocked. Since then: check the deployed commit before saying something is live.
+- New test files that were not registered with the CI adoption gate made `main` red three times on Dec 9 and blocked deploys for about half an hour. In the evening the full Django suite on `main` was red from other sessions' commits, and seven sessions whose code was already live showed as failed in Hub because their merge gate could not go green.
+- The support ticket to Contabo went out from Alexey's account signed as Orin. The rule is now in the email skill (bots-management `721f9a42`).
+- Restarting two failed intakes, I took the first hit of a search by id prefix and started sessions on two unrelated intakes. They ran 50 seconds and changed nothing. The rule is in the Hub commands reference (bots-management `6518dfdf`).
+
+### 9.7 What I would keep from this
+
+1. Log where a request spends its time before optimising anything. Statement counts on the primary, CPU and cache calls per request turned every later question into a query.
+2. Check each fix with your own before and after numbers. Several fixes that passed their tests and their review did nothing in production, because they covered the minority case.
+3. Run a fixed-work canary on every host. Without it, "the site is slow" and "the host is slow" look the same from inside the application, and a provider problem sends you optimising routes.
+4. Count the cost of a release. With agents pushing all day, a release that re-renders the site and empties the caches is a performance problem by itself.
+5. Measure from where the visitors and the crawlers are. Six cheap VMs for ten minutes showed that Asia-Pacific was served from Europe and the US, which no log on our side would have shown.
+6. A global cache invalidation needs a counter in the log. Two models wiped the cache hundreds of times an hour for days and nothing alerted.
+
+## 10. Sources
 
 ### Migration Log Bundle (`dtc-site-migration-log-bundle.tar.gz`, fetched from Hetzner `~/tmp/agent-reports/dtc-site-migration-log/`)
 - `bundle/00-README.md`, `bundle/01-chronological-raw-log.md`
@@ -191,11 +293,12 @@ The October hosting move from AWS to Contabo is left out on purpose, because Ale
 - `C:\Users\User\git\dtc-website\.tmp\2026-12-04-cmp-website-parity-audit.md` (Dec 4 pre-cutover CMP parity audit & live S3 proof)
 - `C:\Users\User\git\dtc-website` git `HEAD` (`_docs/runbooks/zero-downtime-deploys.md`, `_docs/runbooks/seo-cutover.md`) and `.local\hub2-output\` session records
 
-## 10. Open Questions / Uncertain Points
+## 11. Open Questions / Uncertain Points
 
 - Pre-July 2026 registration history (uncertain): Alexey expected 150–200k total course registrations (`grok` `msg#164690`), whereas CMP held 44,564+ registrations (since July 2026) and 29,649+ enrollments (2024–2026). Whether pre-July 2026 Google Forms / Mailchimp registration archives will be imported into `DataTalksClub/website` is unconfirmed in the logs.
 - 20 post-fork CMP parity gaps & GenMedia referral bonuses (open): The Dec 4 audit (`15779627`) logged 20 feature gaps vs CMP (including `#522–#525`), and GenMedia referral-bonus reconciliation (`59191401`, 75 positive balances / 4 score gaps) was prepared on branch `c5b04ab5` but held from `main`/prod.
 - `llm-zoomcamp` webhook live sync & SEO Phase 1 deploy verification (open): Repointing `COURSE_REPOSITORY_WEBHOOK_URL` (`e43a0cd7`) returned HTTP 202, but `llm-zoomcamp` live homework sync was unconfirmed; SEO cannibalization Phase 1 (`2e866577`, 17 cohort 301s + 54 dead-URL 301s) landed on `main` but was blocked on the Dec 7 Coolify 422 deploy bug (`63728db6`, later fixed by `5d22cce3`) and still needs post-deploy verification.
+- Site-speed work after Dec 7 (see §9): the database move is paused by Alexey, the reply to Contabo about the slow host node has not been sent, and the round 2 sessions were still running on the evening of Dec 9. Earlier state of this item follows.
 - Site-speed Round 2 & structural DB topology (in progress): Roughly half of the 25-item Dec 7 speed plan (including BYTEA banners → S3 `1d456396`, PgBouncer/co-located Postgres `84d6231c`, Gunicorn rebalance `88992490`, and CloudFront leftovers `534e270c`) remained actively running at the time of this snapshot.
 - Weekly #304 send duration discrepancy (uncertain): Developer reported ~1 hour at 37/s (`grok` `msg#202411`), while Orin reported ">20 hours" (`grok` `msg#105015`), likely conflating total wall-clock retries or a different campaign.
 - Residual `_people/` authoring exception: 460 people profiles still sync from `datatalksclub.github.io` (`dtc-main-site`) as an interim exception until moved into `DataTalksClub/content` or DB-native authoring [`reports/2026-11-25-dtc-authoring-cutover.md`].
