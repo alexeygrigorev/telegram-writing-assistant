@@ -174,6 +174,7 @@ Articles drafted by Clo from topic research and voice templates.
 | [The Skeptic Scorecard: Dan Luu Audited Ed Zitron, and It Wasn't Close](claw-drafts/ai-skeptic-scorecard.md) | draft | 2026-09-03 | Reaction essay (~1,900 words). Zitron prediction audit + how to scorecard AI sources |
 | [AI Migrated My Apps from AWS to Bare Metal and Now I Pay 70% Less](raw-articles/aws-to-contabo-coolify.md) | draft | 2026-10-22 | Build Log. AWS cost dig (sandbox orphan KMS keys, main account $483.14 Oct 1-21) to 2x Contabo VPS + Coolify (EUR 70.44/mo): Relay-first cutover, ALBs/RDS/public IPv4 gone, observability, post-cutover incidents, costs through Nov 26 ($17.25/day to $3.78 + $2.60 Contabo; Relay Monday SES sends separate). Publishing notes in `aws-to-contabo-coolify-meta.md` |
 | [Making a Better Git](claw-drafts/making-a-better-git.md) | draft | 2026-11-12 | Build Log (~2,550 words). Cloudflare Git competition entry built by a team of coding agents, the problems along the way, the demo and the result |
+| [21 AI Projects from AI Engineering Buildcamp Cohort 4](claw-drafts/ai-engineering-buildcamp-cohort-4-projects.md) | draft | 2026-12-10 | Project showcase (~2,000 words). Six live Demo Day presentations and 15 additional AISL Cohort 4 capstone submissions, with links to Cohort 1, Cohort 2, and Cohort 3 posts |
 
 ## Interviews
 
