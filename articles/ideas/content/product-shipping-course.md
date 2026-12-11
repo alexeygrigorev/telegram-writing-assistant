@@ -1,7 +1,7 @@
 ---
 title: "Product Shipping Course (January 2027)"
 created: 2026-11-25
-updated: 2026-12-09
+updated: 2026-12-11
 tags: [course, product-shipping]
 status: draft
 ---
@@ -82,6 +82,14 @@ At $25k - added Affiliates and AI. Affiliates: other people sell Bazzly for a co
 
 The full stack at $45k MRR: DMs, Reddit, X, LinkedIn, SEO, Affiliates, AI recommendations. He never dropped a channel that worked. He stacked the next one on top [^7].
 
+## Why This Course Exists
+
+Building things has never been easier. Everyone now has a Claude Code subscription and can build features as fast as anyone else. The time it takes to build something is predictable and measurable[^10].
+
+The bigger problem is what comes after. You build a feature, but does it solve a problem well enough that someone will pay for it? Building is simple. Solving real problems is hard. That gap is what this course is about - how to launch products that people actually need[^10].
+
+Rob Walling's book "Idea to Traction" (ideatotractionbook.com) makes the same point: "Don't tell me about your startup idea, tell me about the problem it solves." Detailed notes from this book are in [product-shipping-course-notes/](product-shipping-course-notes/) [^11].
+
 ## Video Course Notes
 
 Detailed notes from reference videos for this course are in [product-shipping-course-notes/](product-shipping-course-notes/). These cover topics like getting first customers, SaaS truths, the stair-step method, sales discovery, case studies, UGC campaigns, and AI-assisted coding [^8] [^9].
@@ -97,3 +105,5 @@ Detailed notes from reference videos for this course are in [product-shipping-co
 [^7]: [20261203_182751_AlexeyDTC_msg5138.md](../../../inbox/used/20261203_182751_AlexeyDTC_msg5138.md) (Filip Panoski, [X post](https://x.com/FilipPanoski/status/2128504638504620279))
 [^8]: [20261129_213939_AlexeyDTC_msg5124_transcript.txt](../../../inbox/used/20261129_213939_AlexeyDTC_msg5124_transcript.txt)
 [^9]: [20261203_072925_AlexeyDTC_msg5134_transcript.txt](../../../inbox/used/20261203_072925_AlexeyDTC_msg5134_transcript.txt)
+[^10]: [20261211_073406_AlexeyDTC_msg5155_transcript.txt](../../../inbox/used/20261211_073406_AlexeyDTC_msg5155_transcript.txt)
+[^11]: [20261211_113221_AlexeyDTC_msg5157_transcript.txt](../../../inbox/used/20261211_113221_AlexeyDTC_msg5157_transcript.txt)

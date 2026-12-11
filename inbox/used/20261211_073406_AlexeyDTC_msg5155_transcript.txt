@@ -1,0 +1,17 @@
+---
+source: telegram_voice
+date: 2026-12-11T07:34:06+00:00
+user_id: 822266080
+username: AlexeyDTC
+audio_file: 20261211_073406_AlexeyDTC_msg5155.ogg
+---
+
+I am listening to a book from Idea2Direction and there's something I want to add to our course for
+product shipping with the AI is that building things is simple these days right so you it's easy to
+build a feature you can already time you can already measure how much time it will take more or less
+the bigger problem is now you build a feature but does it solve a problem of somebody enough that
+they can pay you this is the difficult part so building has never been easier than now but solving
+real problems is very difficult and that's why i want to to do this course where I share how you can
+launch products. Because it's not easy and everyone now has a Cloud Code subscription so they can
+build things as fast as anyone else. But the important part is how to make sure you build what
+people need.

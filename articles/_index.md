@@ -95,8 +95,8 @@ Draft articles and talk material whose core substance has already been collected
 
 | Title | Status | Last Updated | Description |
 |-------|--------|--------------|-------------|
+| [GitHub Actions Minutes Ran Out, So We're Putting Runners on a Contabo VPS](raw-articles/github-actions-minutes-self-hosted-runners.md) | draft | 2026-12-09 | GitHub Actions minutes hit 100%, DataTalksClub CI stopped, and a Contabo VPS was bought for free self-hosted runners instead of paying GitHub. |
 | [Slack Moderation: How the Current System Works](raw-articles/slack-moderation-current-setup.md) | draft | 2026-12-03 | How the DataTalks.Club Slack moderation bot works: five-stage pipeline, deterministic rules plus LLM decider, ban candidate identification, test case management |
-| [GitHub Actions Minutes Ran Out, So We're Putting Runners on a Contabo VPS](raw-articles/github-actions-minutes-self-hosted-runners.md) | draft | 2026-11-23 | GitHub Actions minutes hit 100%, DataTalksClub CI stopped, and a Contabo VPS was bought for free self-hosted runners instead of paying GitHub. |
 | [Roles in an AI Team](raw-articles/roles-in-ai-team.md) | draft | 2026-09-03 | Updated version of the Data Team Roles article with the AI Engineer role added |
 | [Interview Experiment](raw-articles/interview-experiment.md) | draft | 2026-08-11 | Running log of the experiment of interviewing at different companies, starting with the first interview at Deriv |
 | [Diagram Creator: Declarative SVG and PNG Workflows](raw-articles/diagram-generator.md) | complete | 2026-08-09 | How the deterministic diagram creator turns JSON specifications into editable SVG and PNG diagrams. |
@@ -119,9 +119,9 @@ Recorded content, project, and workflow ideas for later development.
 
 | Title | Status | Last Updated | Description |
 |-------|--------|--------------|-------------|
-| [Product Shipping Course (January 2027)](ideas/content/product-shipping-course.md) | draft | 2026-12-09 | Idea collection page for a course on shipping products, focused on the operational side: promotion, niche selection, Reddit analysis, content plans. |
+| [Product Shipping Course (January 2027)](ideas/content/product-shipping-course.md) | draft | 2026-12-11 | Idea collection page for a course on shipping products, focused on the operational side: promotion, niche selection, Reddit analysis, content plans. |
+| [Product Shipping Course Video Notes](ideas/content/product-shipping-course-notes/_index.md) | draft | 2026-12-11 | Detailed notes from reference videos and books for the product shipping course. |
 | [Case Study Factory](ideas/content/case-study-factory.md) | draft | 2026-12-03 | The case study factory concept applied to online courses, sponsors, and community building |
-| [Product Shipping Course Video Notes](ideas/content/product-shipping-course-notes/_index.md) | draft | 2026-12-09 | Detailed notes from 6 reference videos for the product shipping course: first customers, SaaS truths, stair-step method, AI coding, sales discovery, UGC campaigns |
 | [SaaS Zero to Ten Million: Adam Robinson's Complete Playbook](ideas/content/saas-zero-to-ten-million-course.md) | draft | 2026-11-29 | Detailed structured notes from Adam Robinson's YouTube course on bootstrapping SaaS from zero to $10M ARR. |
 | [Million Dollar Weekend - Book Notes](ideas/million-dollar-weekend-book-notes.md) | draft | 2026-10-01 | Notes on committing to 100 repetitions, making repetition easy, and choosing a marketing goal. |
 | [ChatGPT for Kleinanzeigen Listings](ideas/content/chatgpt-kleinanzeigen-listings.md) | draft | 2026-10-01 | A friend asks ChatGPT to create second-hand listings from photos and choose prices. |

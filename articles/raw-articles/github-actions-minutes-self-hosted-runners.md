@@ -1,7 +1,7 @@
 ---
 title: "GitHub Actions Minutes Ran Out, So We're Putting Runners on a Contabo VPS"
 created: 2026-11-23
-updated: 2026-11-28
+updated: 2026-12-09
 tags: [github-actions, ci, contabo, self-hosted-runners, datatalksclub]
 status: draft
 ---
@@ -121,6 +121,19 @@ GitHub starts all jobs of a run at the same time on separate machines. A repo wi
 
 And most of these repos are public. On GitHub's machines, their CI was free and didn't count toward the 2,000 minutes. Only the private repos needed to move. The public ones got slower without saving anything.
 
+## December: DataTalksClub account hit the limit too
+
+On 9 December 2026, the DataTalksClub organization account also used 100% of its 2,000 included Actions minutes. Only nine days into the billing cycle[^2].
+
+<figure>
+  <img src="../../assets/images/github-actions-minutes-self-hosted-runners/datatalksclub-actions-usage-100-percent.jpg" alt="GitHub Actions Usage alert: You have used 100% of the Actions minutes included for the DataTalksClub account. 2,000 min used / 2,000 min included">
+  <figcaption>DataTalksClub hit 100% of included Actions minutes on 9 December, only nine days into the cycle</figcaption>
+  <!-- Screenshot sent to the writing assistant Telegram bot on 9 December 2026 -->
+</figure>
+
+The alexeygrigorev account lasted until day 23 in November. The DataTalksClub account ran out by day 9 in December. GitHub may have reduced the effective free tier, or the agents are pushing more commits than before.
+
 ## Sources
 
 [^1]: [20261123_104222_AlexeyDTC_msg5064_photo.md](../../inbox/used/20261123_104222_AlexeyDTC_msg5064_photo.md)
+[^2]: [20261209_223055_AlexeyDTC_msg5147_photo.md](../../inbox/used/20261209_223055_AlexeyDTC_msg5147_photo.md)
