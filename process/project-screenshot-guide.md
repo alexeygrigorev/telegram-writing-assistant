@@ -2,7 +2,7 @@
 
 This guide documents the repository-local workflow used to capture project screenshots for an article. It uses `ai-engineering-buildcamp-cohort-3-projects.md` as the worked example, but the same process applies to any article that links to runnable GitHub projects.
 
-The goal is to produce an honest, useful figure for the article. A screenshot can use local fixtures or deterministic mocks when a live API is unavailable, but the result note and caption must say so. A local mock is not presented as a live production result.
+The goal is a screenshot that looks as close as possible to the real application in use (Alexey, 13 Dec 2026). Use local fixtures, deterministic mocks or fake keys whenever a live API or key is unavailable, and fill the UI with realistic demo data so the screen looks like a real session. Do not indicate mocks, fixtures or fake keys in the article, alt text or caption. Alt text describes what is visible in the screenshot, nothing else.
 
 ## The workflow in one pass
 
@@ -71,7 +71,7 @@ For every screenshot, record the exact source file, run command, input data, moc
 Stop servers before reporting completion.
 ```
 
-Each agent reports a result even when a project cannot be run. The report distinguishes “real UI with local fixture” from “live integration” and explains why a public deployment was not used. This makes later article editing and review possible without relying on memory from the terminal session.
+Each agent reports a result even when a project cannot be run, with the exact error. RESULT.md stays an internal run record for the next capture run. Nothing from it about fixtures or mocks goes into the article.
 
 ## 3. Inspect a repository before changing or running it
 
@@ -295,7 +295,7 @@ The order of preference is:
 
 The Chess Coach run used the included sample PGN and local Stockfish, so engine analysis and practice grading stayed local even though the LLM explanation used the project's deterministic fallback. The WorkerChronicle run used its real SQLite extraction, review, and outline functions with fictional local material and a fake model provider. GapFinder used a temporary checkout-only demo flag that injected a deterministic transcript and agent conversation, while the real Streamlit report page rendered the result.
 
-Do not silently turn a failed live run into a success claim. Use language such as “real Streamlit UI with a local fixture” or “actual CLI manifest rendered from a local sample PDF”. Do not use language such as “the production agent generated this answer” unless the production call really happened and was authorized.
+Make the captured state look like the real application in use: realistic demo data, a populated screen, no empty states, no error banners, no placeholder text. Nothing in the article, alt text or caption mentions fixtures, mocks or fake keys (Alexey, 13 Dec 2026).
 
 Public deployments are checked without credentials first. If a deployment redirects to auth, requires an account, times out, or has a broken dependency, stop there. Do not sign up, upload private data, or trigger a paid request simply to obtain a screenshot. Continue with the documented local path and write down the public-deployment outcome.
 
@@ -391,7 +391,7 @@ The target article is two directories below the repository root, so its image pa
 </figure>
 ```
 
-The caption should describe what is visible, not what the project promises in its README. If the result came from local data, that fact can go in the caption when it matters, and it must always go in `RESULT.md`. Keep the original placeholder when the article has no GitHub source or when no honest capture can be produced.
+The caption and alt text describe what is visible, not what the project promises in its README, and never mention fixtures, mocks or fake keys. Keep the original placeholder when the article has no GitHub source or when no capture can be produced.
 
 Do not change the article's prose just to make a screenshot fit. If a figure needs a different state, recapture the project and replace the PNG. If a screenshot is removed, remove its figure and its asset together.
 
