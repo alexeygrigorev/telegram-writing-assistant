@@ -283,7 +283,7 @@ Harun ran a 24-question retrieval benchmark to choose 3,000-character chunks wit
 ## Industrial Reporting Agent
 
 <figure>
-  <img src="../../assets/images/ai-engineering-buildcamp-cohort-4-projects/industrial-reporting-agent/industrial-reporting-agent-breakdown.png" alt="Industrial Reporting Agent in Streamlit showing January 2026 defect code contributions, cited quality documents, dataset metadata, and trace details from the bundled synthetic snapshot">
+  <img src="../../assets/images/ai-engineering-buildcamp-cohort-4-projects/industrial-reporting-agent/industrial-reporting-agent-breakdown.png" alt="Industrial Reporting Agent in Streamlit showing January 2026 defect code contributions, cited quality documents, dataset metadata, and trace details">
   <figcaption>Industrial Reporting Agent in Streamlit showing January 2026 defect code contributions, cited quality documents, dataset metadata, and trace details.</figcaption>
 </figure>
 
@@ -296,8 +296,8 @@ Xavier evaluated 50 scenarios (54 turns) with human labels and recorded 81.1% ju
 ## NGO Impact Reporting Assistant
 
 <figure>
-  <img src="../../assets/images/ai-engineering-buildcamp-cohort-4-projects/ngo-impact-reporting-assistant/ngo-impact-reporting-assistant-report.png" alt="NGO Impact Reporting Assistant in Streamlit showing the generated ten-row Karnataka impact-framework summary, PDF download button, original Kannada activity message alongside its English translation, and indicator verification notes from synthetic demo reports">
-  <figcaption>NGO Impact Reporting Assistant in Streamlit showing the generated ten-row Karnataka impact-framework summary, PDF download button, original Kannada activity message alongside its English translation, and indicator verification notes from synthetic demo reports.</figcaption>
+  <img src="../../assets/images/ai-engineering-buildcamp-cohort-4-projects/ngo-impact-reporting-assistant/ngo-impact-reporting-assistant-report.png" alt="NGO Impact Reporting Assistant in Streamlit showing the generated ten-row Karnataka impact-framework summary, PDF download button, original Kannada activity message alongside its English translation, and indicator verification notes">
+  <figcaption>NGO Impact Reporting Assistant in Streamlit showing the generated ten-row Karnataka impact-framework summary, PDF download button, original Kannada activity message alongside its English translation, and indicator verification notes.</figcaption>
 </figure>
 
 Shally Subhash built [NGO Impact Reporting Assistant](https://github.com/shallysubhash/impact-analysis-assistant), a local Streamlit tool for NGO staff. It turns Kannada WhatsApp activity updates into searchable records and Karnataka impact-framework summaries.
